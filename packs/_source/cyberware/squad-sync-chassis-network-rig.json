@@ -1,0 +1,94 @@
+{
+  "folder": "CzOn0jinDE1pcRMU",
+  "name": "\"Squad Sync Chassis\" Network Rig",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/d/d9/BloodPump.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Team coordination hardware with shared targeting data. You gain:</p><ul><li><strong>Targeting Broadcast:</strong> When you hit a creature with a Smart weapon, you can mark them until the start of your next turn. All allies have advantage on their first attack against marked creatures, and marked creatures cannot benefit from half or three-quarters cover against anyone.</li><li><strong>Network Rally (1/Short Rest):</strong> As a bonus action, you can broadcast a rally signal. All allies within 60 ft. gain temporary HP equal to 2d8 + your Intelligence modifier and have advantage on their next attack roll within the next minute.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-torso",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "q0AAFDYONWTUEFQL",
+  "sort": 0,
+  "_key": "!items!q0AAFDYONWTUEFQL"
+}

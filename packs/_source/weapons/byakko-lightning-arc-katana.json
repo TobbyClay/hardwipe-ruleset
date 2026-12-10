@@ -1,0 +1,267 @@
+{
+  "folder": "P0grKKPwvzlSnbJZ",
+  "name": "\"Byakko\" Lightning Arc Katana",
+  "type": "weapon",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/2/25/Katana_Neon_03.png",
+  "system": {
+    "activities": {
+      "5YfNwRrl4DIpqTLK": {
+        "_id": "5YfNwRrl4DIpqTLK",
+        "type": "attack",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "attack": {
+          "critical": {},
+          "flat": false,
+          "type": {}
+        },
+        "damage": {
+          "critical": {},
+          "includeBase": true,
+          "parts": []
+        }
+      },
+      "jLf4DCRThbC9XTux": {
+        "type": "save",
+        "_id": "jLf4DCRThbC9XTux",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 4,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "lightning"
+              ],
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "16"
+          }
+        },
+        "name": "Thunderclap Slash"
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p><strong>Chain Lightning Strike:</strong> When you hit a creature with this weapon, lightning arcs to up to 2 other creatures within 10 ft. of the target. Each secondary target takes 2d8 lightning damage.</p><p><strong>Thunderclap Slash (Recharge 5-6):</strong> You channel pure lightning into a devastating strike. Make one attack with this weapon against a creature within 5 ft. On a hit, the attack deals an extra 4d8 lightning damage, and the target must succeed on a DC 16 Con save or be paralyzed until the end of your next turn. Hit or miss, thunder booms - all creatures within 15 ft. of the target must succeed on a DC 14 Con save or be deafened and pushed 10 ft. away.</p><p><strong>Crew Hook:</strong> When you use Chain Lightning Strike, allies hit by <strong>Lag Spike</strong> against one of the arced targets deal an extra 2d8 lightning damage.</p>",
+      "chat": ""
+    },
+    "identifier": "mono-serration-katana",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "veryRare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "ammunition": {},
+    "armor": {},
+    "damage": {
+      "base": {
+        "types": [
+          "slashing"
+        ],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        },
+        "number": 2,
+        "denomination": 8,
+        "bonus": "+1d6"
+      },
+      "versatile": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        },
+        "number": 2,
+        "denomination": null,
+        "bonus": "+1d6"
+      }
+    },
+    "properties": [
+      "fin",
+      "lgt",
+      "ver"
+    ],
+    "proficient": 1,
+    "range": {
+      "units": "ft",
+      "reach": null
+    },
+    "type": {
+      "value": "martialM",
+      "baseItem": "longsword"
+    },
+    "mastery": "nick"
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "PnF5SizEIT4r3LGN",
+  "sort": 0,
+  "_key": "!items!PnF5SizEIT4r3LGN"
+}

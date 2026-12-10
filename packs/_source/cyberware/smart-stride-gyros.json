@@ -1,0 +1,89 @@
+{
+  "folder": "2tZRkZRg5tXGtdaC",
+  "name": "Smart-Stride Gyros",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/0/09/CatPaws.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Your gait is synced to Smart targeting pings. <strong>Once per turn</strong>, when you make an attack with a <strong>Smart weapon</strong>, you can move up to <strong>10 ft</strong> immediately before the attack <strong>without spending your movement</strong> (this movement can still provoke opportunity attacks normally).</p><p>If that attack hits, you may “lock the lane” until the start of your next turn: the next time you use <strong>Squad Up</strong> or <strong>Tactical Switch</strong>, you can do it even if you didn’t pass within 10 ft of the ally—<strong>20 ft</strong> works (your legs broadcast the timing cue).</p>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Starting equipment"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-legs",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "LSeJwZTZuEz0CAG1",
+  "sort": 0,
+  "_key": "!items!LSeJwZTZuEz0CAG1"
+}

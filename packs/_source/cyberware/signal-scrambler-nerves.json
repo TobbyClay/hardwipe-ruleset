@@ -1,0 +1,94 @@
+{
+  "folder": "VgGVDz6qnDXKT8JI",
+  "name": "Signal Scrambler Nerves",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/b/bb/VisualCortexSupport.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Your nervous system includes a low-grade jammer that makes tracking you annoying. You have advantage on <strong>Netrunning (Int)</strong> or <strong>Systems (Int)</strong> checks to detect when an area is <strong>being monitored</strong> or when you’re being <strong>traced</strong> (cameras, badge readers, RF triangulation).<br /></p><p><strong>Quickhack Twist (1/short rest):</strong> When you cast a Quickhack spell, you can “mask the spike.” For the next <strong>1 minute</strong>, any attempt to locate you using sensors, cameras, or network tracing requires a successful <strong>Systems (Int)</strong> check by the opposition (DC = 8 + PB + your Int mod). On a failure, they get a false location (nearby but wrong). This doesn’t stop eyes-on spotting; it messes with the <em>network</em>.</p>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Starting equipment"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-nervous",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "eqnewDbuN8PA9F0J",
+  "sort": 0,
+  "_key": "!items!eqnewDbuN8PA9F0J"
+}

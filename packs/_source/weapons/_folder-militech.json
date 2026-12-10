@@ -1,10 +1,10 @@
 {
-  "_id": "6goHyDsJAORINR8D",
+  "_id": "LBiVtTgb1dWBj3Vr",
   "name": "Militech",
   "type": "Item",
   "folder": null,
   "sorting": "a",
-  "sort": 200000,
+  "sort": 700000,
   "color": null,
   "description": "",
   "flags": {},
@@ -13,5 +13,5 @@
     "systemId": "dnd5e",
     "systemVersion": "6.0.6"
   },
-  "_key": "!folders!6goHyDsJAORINR8D"
+  "_key": "!folders!LBiVtTgb1dWBj3Vr"
 }

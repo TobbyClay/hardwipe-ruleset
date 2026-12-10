@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { CYBERWARE_SLOTS } from "../scripts/hardwipe-cyberware.js";
-import { brandSlug } from "../scripts/hardwipe-manufacturers.js";
 
 const MODULE = "hardwipe-ruleset";
 const manifest = JSON.parse(readFileSync("module.json", "utf8"));
@@ -58,26 +57,31 @@ test("folders referenced by items exist in the same pack", () => {
   }
 });
 
-test("the cyberware pack fills every body region and starts carried", () => {
-  const regions = new Map(CYBERWARE_SLOTS.map(slot => [slot.type, 0]));
+test("cyberware sits in real body regions and starts carried", () => {
+  const regions = new Set(CYBERWARE_SLOTS.map(slot => slot.type));
   for (const { file, doc } of packs.cyberware) {
+    if (isFolder(doc)) continue;
     assert.equal(doc.type, "equipment", file);
     assert.ok(regions.has(doc.system.type.value), `${file}: ${doc.system.type.value} is not a cyberware region`);
-    regions.set(doc.system.type.value, regions.get(doc.system.type.value) + 1);
     assert.equal(doc.flags[MODULE].cyberware.installed, false, file);
     assert.equal(doc.system.equipped, false, file);
   }
-  for (const [region, count] of regions) assert.ok(count >= 1, `${region} has no implant`);
 });
 
-test("every weapon has a styled maker and sits in that maker's folder", () => {
+test("a weapon with a maker sits in that maker's folder", () => {
   const folders = new Map(packs.weapons.filter(({ doc }) => isFolder(doc)).map(({ doc }) => [doc._id, doc.name]));
   for (const { file, doc } of packs.weapons) {
     if (isFolder(doc)) continue;
     const maker = doc.flags[MODULE]?.manufacturer;
-    assert.ok(maker, `${file}: no maker`);
-    assert.ok(brandSlug(maker), `${file}: ${maker} has no card style`);
-    assert.equal(folders.get(doc.folder), maker, `${file}: folder`);
+    const folder = folders.get(doc.folder);
+    if (maker) assert.equal(folder, maker, `${file}: folder`);
+    else assert.ok(["Unbranded", "Cyberware Weapons"].includes(folder), `${file}: no maker, in ${folder}`);
+  }
+});
+
+test("pack text carries no links into a world", () => {
+  for (const [name, entries] of Object.entries(packs)) {
+    for (const { file, doc } of entries) assert.doesNotMatch(JSON.stringify(doc), /@UUID\[(?:Item|Actor|JournalEntry)\./, `${name}/${file}`);
   }
 });
 

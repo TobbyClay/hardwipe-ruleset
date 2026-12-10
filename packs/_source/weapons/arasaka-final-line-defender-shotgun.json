@@ -1,0 +1,167 @@
+{
+  "folder": "blNddkWksfq5LXWC",
+  "name": "Arasaka \"Final Line\" Defender Shotgun",
+  "type": "weapon",
+  "img": "https://cyberpunk2077.wiki.fextralife.com/file/Cyberpunk-2077/bloody-maria-iconic-power-weapon-cyberpunk-2077-wiki-guide.png",
+  "system": {
+    "activities": {
+      "1h5Qg78FfJWNvBCQ": {
+        "_id": "1h5Qg78FfJWNvBCQ",
+        "type": "attack",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "attack": {
+          "critical": {},
+          "flat": false,
+          "type": {}
+        },
+        "damage": {
+          "critical": {},
+          "includeBase": true,
+          "parts": []
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p><strong>The Last Stand (Passive).</strong> This weapon was built for holding positions against overwhelming odds. While you hold this weapon:</p><ul><li>You have advantage on saves against being pushed, knocked prone, or moved against your will</li><li>Allies within 10 ft. of you gain +1 AC</li><li>You can use your reaction to impose disadvantage on attacks targeting allies within 10 ft. of you.</li></ul><p><strong>Suppressive Fire (Action - Recharge 5-6).</strong> You fire a devastating spread. Choose a 20 ft. cone. All creatures in the cone must make DC 17 Dexterity save or take 5d8 piercing damage and be knocked prone (half damage, not prone on success). The area becomes difficult terrain until the start of your next turn as debris and buckshot scatter everywhere.</p><p><strong>Breach and Clear (1/Short Rest).</strong> When you hit a creature with this weapon, you can activate breach protocols. The target must make DC 17 Constitution save or be stunned until the end of their next turn as the round's impact disorients them. Additionally, all allies have advantage on attacks against the target until the end of your next turn.</p><p><strong>Veteran's Resolve (Special).</strong> When you drop to 0 HP while holding this weapon, you can choose to drop to 1 HP instead (1/long rest). When you do, you gain 25 temporary HP and your next attack with this weapon automatically critical hits. This represents the veteran's \"not on my watch\" moment.</p>",
+      "chat": ""
+    },
+    "identifier": "arasaka-final-line-defender-shotgun",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "ammunition": {},
+    "armor": {},
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        },
+        "number": 3,
+        "denomination": 8,
+        "bonus": ""
+      },
+      "versatile": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "properties": [
+      "rel",
+      "two"
+    ],
+    "proficient": null,
+    "range": {
+      "units": "ft",
+      "reach": null,
+      "value": 30,
+      "long": 90
+    },
+    "type": {
+      "value": "martialR",
+      "baseItem": ""
+    },
+    "mastery": ""
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "manufacturer": "Arasaka"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "tFaagsTccKpOKY3F",
+  "sort": 0,
+  "_key": "!items!tFaagsTccKpOKY3F"
+}

@@ -1,0 +1,167 @@
+{
+  "folder": "P0grKKPwvzlSnbJZ",
+  "name": "Stun-Knucks “Rattle”",
+  "type": "weapon",
+  "img": "https://cdna.artstation.com/p/assets/images/images/025/862/680/4k/edward-denton-20180525-20180525-knuckles-v2.jpg",
+  "system": {
+    "activities": {
+      "5YfNwRrl4DIpqTLK": {
+        "_id": "5YfNwRrl4DIpqTLK",
+        "type": "attack",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "attack": {
+          "critical": {},
+          "flat": false,
+          "type": {}
+        },
+        "damage": {
+          "critical": {},
+          "includeBase": true,
+          "parts": []
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p><strong>Bell-Ring (1/turn):</strong> Instead of Sap, you can force the target to make a <strong>Con save</strong> (DC = 8 + PB + Str or Dex mod). On a fail, it can’t take the <strong>Help</strong> action and can’t take any reactions until the start of your next turn.</p><p><strong>Cross Fire Cover:</strong> If you used <strong>Cross Fire </strong>since your last turn, you also grant the protected ally <strong>+2 AC</strong> against the next ranged attack that targets them before the start of your next turn.</p><p></p><p><strong>MASTERY</strong></p><p><strong>Sap:</strong> On a hit, the target has <strong>disadvantage</strong> on its next attack roll before your next turn.</p>",
+      "chat": ""
+    },
+    "identifier": "mono-serration-katana",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "ammunition": {},
+    "armor": {},
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        },
+        "number": 1,
+        "denomination": 10,
+        "bonus": ""
+      },
+      "versatile": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "properties": [
+      "fin",
+      "lgt"
+    ],
+    "proficient": 1,
+    "range": {
+      "units": "ft",
+      "reach": 5
+    },
+    "type": {
+      "value": "martialM",
+      "baseItem": "longsword"
+    },
+    "mastery": "sap"
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "4v34IqMZ01CjklSZ",
+  "sort": 0,
+  "_key": "!items!4v34IqMZ01CjklSZ"
+}

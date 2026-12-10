@@ -1,0 +1,94 @@
+{
+  "folder": "Tu4xCa7pwnl2OUfC",
+  "name": "\"God's Eye\" Omniscient Targeting Array",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/d/df/Iconic_KiroshiOpticsBare.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Perfect battlefield awareness and targeting. You gain:</p><ul><li><strong>Total Vision:</strong> You can see invisible creatures and objects. You have truesight out to 120 ft. You cannot be blinded by any means.</li><li><strong>Impossible Shots:</strong> When you attack with a Smart weapon, you ignore all cover including total cover (as long as you know the target's approximate location). Additionally, your attacks with Smart weapons cannot have disadvantage for any reason.</li><li><strong>Kill Chain (1/Short Rest):</strong> When you reduce a creature to 0 HP with a Smart weapon, you can immediately make another Smart weapon attack against a different creature within 60 ft. as a free action. This can chain up to 5 times, ending when you miss or don't reduce a target to 0 HP.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-eyes",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "1WmYRNy7a0Q6qSYd",
+  "sort": 0,
+  "_key": "!items!1WmYRNy7a0Q6qSYd"
+}

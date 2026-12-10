@@ -1,10 +1,10 @@
 {
-  "_id": "ZUiAcpMfiTKCe9ME",
+  "_id": "mLcTjej8wIkSHE5p",
   "name": "Kang Tao",
   "type": "Item",
   "folder": null,
   "sorting": "a",
-  "sort": 300000,
+  "sort": 500000,
   "color": null,
   "description": "",
   "flags": {},
@@ -13,5 +13,5 @@
     "systemId": "dnd5e",
     "systemVersion": "6.0.6"
   },
-  "_key": "!folders!ZUiAcpMfiTKCe9ME"
+  "_key": "!folders!mLcTjej8wIkSHE5p"
 }

@@ -1,0 +1,175 @@
+{
+  "folder": "CzOn0jinDE1pcRMU",
+  "name": "\"Warmaster Chassis\" Command Platform",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/d/d9/BloodPump.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Ultimate team coordination and battlefield control system. You gain:</p><ul><li><strong>Commander's Aegis (Passive):</strong> All allies within 30 ft. of you have +2 AC and advantage on saving throws. When you hit a creature with a Smart weapon, all allies within 30 ft. can use their reaction to move up to 15 ft. without provoking opportunity attacks.</li><li><p><strong>Tactical Override (1/Short Rest):</strong> As a bonus action, you designate up to 5 allies you can see within 60 ft. For the next minute:</p><ul><li>They can use any Crew Maneuver as a free action (doesn't cost reaction or movement)</li><li>They have advantage on all attack rolls</li><li>They gain temporary HP equal to your level at the start of each of their turns</li><li>They can reroll any failed saving throw (they must use the new roll)</li></ul></li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-torso",
+      "baseItem": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "\"Warmaster Chassis\" Command Platform",
+      "img": "https://static.wikia.nocookie.net/cyberpunk/images/d/d9/BloodPump.png",
+      "origin": null,
+      "_id": "tlT8vme9xKc0SQMB",
+      "type": "auraeffects.aura",
+      "system": {
+        "applyToSelf": true,
+        "collisionTypes": [],
+        "disableOnHidden": false,
+        "distanceFormula": "30",
+        "disposition": 1,
+        "evaluatePreApply": true,
+        "overrideName": "",
+        "script": "",
+        "bestFormula": "",
+        "canStack": false,
+        "color": null,
+        "combatOnly": false,
+        "opacity": 0.25,
+        "stashedChanges": [],
+        "stashedStatuses": [],
+        "showRadius": false,
+        "changes": [
+          {
+            "key": "system.attributes.ac.bonus",
+            "value": "+2",
+            "priority": 20,
+            "type": "add",
+            "phase": "initial",
+            "_id": "bqjxZgSBBeMNcCGg",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "item": "Compendium.world.cyberpunk-items.Item.COrLUGTHxgFGnLv8"
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {
+            "statuses": []
+          }
+        },
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": false,
+          "disableIncapacitated": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!MRdoHBh60fGQ84p2.tlT8vme9xKc0SQMB"
+    }
+  ],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "MRdoHBh60fGQ84p2",
+  "sort": 0,
+  "_key": "!items!MRdoHBh60fGQ84p2"
+}

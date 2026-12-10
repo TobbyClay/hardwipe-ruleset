@@ -1,0 +1,176 @@
+{
+  "folder": "TupXWxxj5blD04Ye",
+  "name": "Gorilla Arm Mk0",
+  "type": "weapon",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/3/35/StrongArms.png",
+  "system": {
+    "activities": {
+      "FpYV44AotmnJR6RD": {
+        "_id": "FpYV44AotmnJR6RD",
+        "type": "attack",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "attack": {
+          "critical": {},
+          "flat": false,
+          "type": {}
+        },
+        "damage": {
+          "critical": {},
+          "includeBase": true,
+          "parts": []
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p><strong>Unarmed strikes</strong> you make deal <strong>1d8 bludgeoning</strong> (instead of 1 + Str mod). Your unarmed strikes count as <strong>melee weapons</strong> for features that care about weapon attacks.</p><p><strong>Industrial Leverage:</strong> You have <strong>advantage</strong> on <strong>Strength (Athletics)</strong> checks to <strong>grapple, shove, break free</strong>, or force open stuck doors/panels.</p>",
+      "chat": ""
+    },
+    "identifier": "street-talons",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "ammunition": {},
+    "armor": {},
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        },
+        "number": 1,
+        "denomination": 8,
+        "bonus": ""
+      },
+      "versatile": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        },
+        "number": null,
+        "denomination": null,
+        "bonus": ""
+      }
+    },
+    "properties": [
+      "hvy",
+      "lgt",
+      "spc"
+    ],
+    "proficient": null,
+    "range": {
+      "units": "ft",
+      "reach": 5
+    },
+    "type": {
+      "value": "simpleM",
+      "baseItem": "club"
+    },
+    "mastery": ""
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "Bj5DHDz7ssmmIkH6",
+  "sort": 0,
+  "_key": "!items!Bj5DHDz7ssmmIkH6"
+}

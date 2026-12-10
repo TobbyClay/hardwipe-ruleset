@@ -1,0 +1,94 @@
+{
+  "folder": "VgGVDz6qnDXKT8JI",
+  "name": "\"Lightning Reflex\" Combat Accelerator",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/a/ad/OilDispenser.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Neural enhancement that pushes reaction speed to superhuman levels. You gain:</p><ul><li><strong>Combat Priority:</strong> You have advantage on all initiative rolls. Additionally, once per combat when initiative is rolled, you can choose to go first automatically (if multiple creatures have this ability, they roll initiative normally among themselves).</li><li><strong>Reaction Boost (Recharge 5-6):</strong> Once per short rest, when you use a Crew Maneuver that requires a reaction, you can use it without expending your reaction. You can still use your normal reaction this round.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-nervous",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "TigfzAhMeI1rdcE7",
+  "sort": 0,
+  "_key": "!items!TigfzAhMeI1rdcE7"
+}

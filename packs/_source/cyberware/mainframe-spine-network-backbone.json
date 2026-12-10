@@ -1,0 +1,94 @@
+{
+  "folder": "LuoJR8v5biIGrBgo",
+  "name": "\"Mainframe Spine\" Network Backbone ⚡",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/3/34/BoneMarrowCells.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Your spine becomes a mobile network hub and hacking platform. You gain:</p><ul><li><strong>Mobile Server:</strong> You can be hardlined into up to 5 devices simultaneously (within 30 ft. using retractable cables). While connected, you have advantage on all Netrunning checks, and you can cast Quickhacks targeting any connected device or anything on their networks without expending spell slots (you still have normal daily spell limits, but don't expend slots when casting through hardline).</li><li><strong>Network Takeover (1/Long Rest):</strong> When hardlined into a network, you can attempt a takeover. Make a DC 18 Netrunning check. On a success, you gain administrative control of the entire network for 10 minutes. You can see through all cameras, open all doors, disable all security, and redirect all networked devices. Security systems cannot detect this takeover unless they succeed on a DC 20 Systems check.</li><li><strong>Quickhack Router:</strong> When you cast a Quickhack while hardlined, you can cast it through any device on the network, effectively giving your Quickhacks unlimited range as long as the target is connected to the same network.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-spine",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "4YuyQ12dSXQquZvM",
+  "sort": 0,
+  "_key": "!items!4YuyQ12dSXQquZvM"
+}

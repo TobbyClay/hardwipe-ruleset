@@ -1,10 +1,10 @@
 {
-  "_id": "78aU2m13kJvCRNp5",
+  "_id": "Rew5zc6F7q0zReng",
   "name": "Constitutional Arms",
   "type": "Item",
   "folder": null,
   "sorting": "a",
-  "sort": 700000,
+  "sort": 200000,
   "color": null,
   "description": "",
   "flags": {},
@@ -13,5 +13,5 @@
     "systemId": "dnd5e",
     "systemVersion": "6.0.6"
   },
-  "_key": "!folders!78aU2m13kJvCRNp5"
+  "_key": "!folders!Rew5zc6F7q0zReng"
 }
