@@ -1,7 +1,7 @@
 {
-  "folder": "TupXWxxj5blD04Ye",
+  "folder": "CgEOnNgFhjUi1bYj",
   "name": "Monowire Trainer Coil",
-  "type": "weapon",
+  "type": "equipment",
   "img": "https://static.wikia.nocookie.net/cyberpunk/images/d/d6/NanoWires.png",
   "system": {
     "activities": {
@@ -29,8 +29,10 @@
         "effects": [],
         "flags": {},
         "range": {
-          "units": "self",
-          "override": false
+          "value": "10",
+          "units": "ft",
+          "special": "",
+          "override": true
         },
         "target": {
           "template": {
@@ -56,12 +58,32 @@
         "attack": {
           "critical": {},
           "flat": false,
-          "type": {}
+          "type": {
+            "value": "melee",
+            "classification": "weapon"
+          },
+          "ability": "dex"
         },
         "damage": {
           "critical": {},
-          "includeBase": true,
-          "parts": []
+          "includeBase": false,
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 4,
+              "bonus": "@mod",
+              "types": [
+                "slashing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
         }
       },
       "xibWr7Y0569XUXNu": {
@@ -91,8 +113,10 @@
         "effects": [],
         "flags": {},
         "range": {
-          "units": "self",
-          "override": false
+          "value": "10",
+          "units": "ft",
+          "special": "",
+          "override": true
         },
         "target": {
           "template": {
@@ -150,7 +174,8 @@
     "identifier": "street-talons",
     "source": {
       "revision": 1,
-      "rules": "2024"
+      "rules": "2024",
+      "custom": "Hardwipe · Starting equipment"
     },
     "identified": true,
     "unidentified": {
@@ -173,50 +198,16 @@
     "crew": {
       "value": []
     },
-    "ammunition": {},
-    "armor": {},
-    "damage": {
-      "base": {
-        "types": [],
-        "custom": {
-          "enabled": false
-        },
-        "scaling": {
-          "number": 1
-        },
-        "number": 1,
-        "denomination": 4,
-        "bonus": ""
-      },
-      "versatile": {
-        "types": [],
-        "custom": {
-          "enabled": false
-        },
-        "scaling": {
-          "number": 1
-        },
-        "number": null,
-        "denomination": null,
-        "bonus": ""
-      }
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
     },
-    "properties": [
-      "fin",
-      "lgt",
-      "rch",
-      "spc"
-    ],
-    "proficient": null,
-    "range": {
-      "units": "ft",
-      "reach": 10
-    },
+    "properties": [],
     "type": {
-      "value": "simpleM",
-      "baseItem": "club"
-    },
-    "mastery": ""
+      "value": "hardwipe-arms",
+      "baseItem": ""
+    }
   },
   "effects": [],
   "flags": {
@@ -233,6 +224,15 @@
     "dnd5e": {
       "riders": {
         "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
       }
     }
   },

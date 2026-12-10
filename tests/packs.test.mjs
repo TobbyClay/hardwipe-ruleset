@@ -75,7 +75,7 @@ test("a weapon with a maker sits in that maker's folder", () => {
     const maker = doc.flags[MODULE]?.manufacturer;
     const folder = folders.get(doc.folder);
     if (maker) assert.equal(folder, maker, `${file}: folder`);
-    else assert.ok(["Unbranded", "Cyberware Weapons"].includes(folder), `${file}: no maker, in ${folder}`);
+    else assert.ok(["Unbranded"].includes(folder), `${file}: no maker, in ${folder}`);
   }
 });
 

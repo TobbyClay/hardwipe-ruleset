@@ -72,7 +72,7 @@
     },
     "details": {
       "biography": {
-        "value": "<p>More machine than manners. Industrial arms, anchored legs and a shotgun for doors and people alike.</p><p>Installed: Gorilla Arm Mk0 is carried as a weapon; Anchor Spurs (legs) and Pain Editor (nervous system) are installed.</p>",
+        "value": "<p>More machine than manners. Industrial arms, anchored legs and a shotgun for doors and people alike.</p><p>Installed: Gorilla Arm Mk0, Anchor Spurs and Pain Editor.</p>",
         "public": ""
       },
       "alignment": "",
@@ -121,7 +121,7 @@
     {
       "folder": null,
       "name": "Gorilla Arm Mk0",
-      "type": "weapon",
+      "type": "equipment",
       "img": "https://static.wikia.nocookie.net/cyberpunk/images/3/35/StrongArms.png",
       "system": {
         "activities": {
@@ -149,8 +149,10 @@
             "effects": [],
             "flags": {},
             "range": {
-              "units": "self",
-              "override": false
+              "value": "5",
+              "units": "ft",
+              "special": "",
+              "override": true
             },
             "target": {
               "template": {
@@ -176,12 +178,32 @@
             "attack": {
               "critical": {},
               "flat": false,
-              "type": {}
+              "type": {
+                "value": "melee",
+                "classification": "weapon"
+              },
+              "ability": "str"
             },
             "damage": {
               "critical": {},
-              "includeBase": true,
-              "parts": []
+              "includeBase": false,
+              "parts": [
+                {
+                  "number": 1,
+                  "denomination": 8,
+                  "bonus": "@mod",
+                  "types": [
+                    "bludgeoning"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "number": 1
+                  }
+                }
+              ]
             }
           }
         },
@@ -197,7 +219,8 @@
         "identifier": "street-talons",
         "source": {
           "revision": 1,
-          "rules": "2024"
+          "rules": "2024",
+          "custom": "Hardwipe · Starting equipment"
         },
         "identified": true,
         "unidentified": {
@@ -220,49 +243,16 @@
         "crew": {
           "value": []
         },
-        "ammunition": {},
-        "armor": {},
-        "damage": {
-          "base": {
-            "types": [],
-            "custom": {
-              "enabled": false
-            },
-            "scaling": {
-              "number": 1
-            },
-            "number": 1,
-            "denomination": 8,
-            "bonus": ""
-          },
-          "versatile": {
-            "types": [],
-            "custom": {
-              "enabled": false
-            },
-            "scaling": {
-              "number": 1
-            },
-            "number": null,
-            "denomination": null,
-            "bonus": ""
-          }
+        "armor": {
+          "value": null,
+          "dex": null,
+          "magicalBonus": null
         },
-        "properties": [
-          "hvy",
-          "lgt",
-          "spc"
-        ],
-        "proficient": null,
-        "range": {
-          "units": "ft",
-          "reach": 5
-        },
+        "properties": [],
         "type": {
-          "value": "simpleM",
-          "baseItem": "club"
-        },
-        "mastery": ""
+          "value": "hardwipe-arms",
+          "baseItem": ""
+        }
       },
       "effects": [],
       "flags": {
@@ -280,13 +270,22 @@
           "riders": {
             "activity": []
           }
+        },
+        "hardwipe-ruleset": {
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
         }
       },
       "_stats": {
         "coreVersion": "14.367",
         "systemId": "dnd5e",
         "systemVersion": "6.0.6",
-        "compendiumSource": "Compendium.hardwipe-ruleset.weapons.Item.Bj5DHDz7ssmmIkH6"
+        "compendiumSource": "Compendium.hardwipe-ruleset.cyberware.Item.Bj5DHDz7ssmmIkH6"
       },
       "ownership": {
         "default": 0

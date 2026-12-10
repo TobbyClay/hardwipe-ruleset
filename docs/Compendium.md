@@ -8,13 +8,17 @@ Hardwipe ships three compendium packs in a **Hardwipe** folder: **Hardwipe Cyber
 
 One folder per region. Each item has its **Cyberware: …** category set and starts carried: queue the install and rest, or use the GM's bolt. Items keep their descriptions, rarity and any effects or activities from the world; most are written as rules text, so their benefits still need effects or activities before Hardwipe can apply them.
 
-The world's **Operating System** items are in the Brain region. Arms, Audio and Dermal have no items yet.
+The world's **Operating System** items are in the Brain region. Audio and Dermal have no items yet.
+
+Gorilla Arm Mk0, Mantis Blade Lite, Monowire Trainer Coil and THE Silverhand were weapons in the world. They are Arms equipment here, because Hardwipe's slots only hold Equipment: their strike is the attack activity (Strength for the Gorilla Arm and Silverhand, Dexterity for the blade and the monowire, plus the modifier), and the world copies had no damage type, so bludgeoning and slashing are guesses. Their weapon properties, such as Finesse and Light, don't carry over.
 
 **Brain** (16): "Battlemaster OS" Tactical Superiority (Common), "Blackwall Interface" Beyond-Protocol Processor (Rare), "Flux OS" Reality Manipulation System ⚡ (Common), "Maestro OS" Inspiration Engine (Common), "Neural Daemon Suite" ICE-Breaker Chip ⚡ (Rare), "Omniscient Network" Threat Assessment AI (Rare), "Oracle OS" Predictive Intelligence (Legendary), "Overdrive OS" Combat Surge System (Rare), "SightLink Pro" Targeting Interface (Rare), "Warlord Cortex" Strategic Command Processor (Very rare), Civilian Fire Filter (Common), Hotshot Heuristics Chip (Common), Kerenzikov Lite (Uncommon), Playback Overlay (Uncommon), “Ghost Deck” OS (Common), “Sandbox” OS (Uncommon)
 
 **Spine** (7): "Mainframe Spine" Network Backbone ⚡ (Uncommon), "Neural Uplink" Direct Interface Spine ⚡ (Rare), "Titan Spine" Heavy Load Frame (Rare), "Warbringer Spine" Siege Platform (Uncommon), Hardline Spine Tap (Uncommon), Load-Bearing Vertebrae “Mule Frame” (Common), Recoil Counterweight Spine (Uncommon)
 
 **Torso** (7): "Aegis Weave" Kinetic Barrier Vest (Rare), "Fortress Protocol" Adaptive Armor System (Very rare), "Squad Sync Chassis" Network Rig (Rare), "Warmaster Chassis" Command Platform (Common), Subdermal Cache “Dead Drop Cavity” (Common), Team Mesh Chest Rig (Uncommon), Trauma Sponge Organkit (Common)
+
+**Arms** (4): Gorilla Arm Mk0 (Common), Mantis Blade Lite (Common), Monowire Trainer Coil (Common), THE Silverhand (Artifact)
 
 **Hands** (2): MagPalm Lattice (Rare), Micro-Tool Hands “Field Tech Suite” (Common)
 
@@ -26,13 +30,12 @@ The world's **Operating System** items are in the Brain region. Arms, Audio and 
 
 ## Weapons by maker
 
-One folder per maker. A weapon whose name starts with a maker has its **Manufacturer** set, so its attack card takes that maker's style; Tsukasa and IEC have no style yet, so their cards show the name on the bar. Weapons with no maker in the name are in **Unbranded**. The four cyberware items built as weapons (Gorilla Arm Mk0, Mantis Blade Lite, Monowire Trainer Coil, THE Silverhand) are in **Cyberware Weapons**: Hardwipe's slots only hold Equipment, so they stay weapons.
+One folder per maker. A weapon whose name starts with a maker has its **Manufacturer** set, so its attack card takes that maker's style; Tsukasa and IEC have no style yet, so their cards show the name on the bar. Weapons with no maker in the name are in **Unbranded**.
 
 **Arasaka** (14): Arasaka "Blackwall Breach" ICE-Killer Rifle ⚡, Arasaka "Cascader" Smart Targeting Rifle, Arasaka "Daemon Link" Netrunner Pistol ⚡, Arasaka "Dragon's Breath" Incendiary Shotgun, Arasaka "Executive" Suppression Pistol, Arasaka "Final Line" Defender Shotgun, Arasaka "Ghost Protocol" ICE-Breaker Pistol ⚡, Arasaka "Homing Dart" Tracker Pistol, Arasaka "Narrative Edge" Executive Blade, Arasaka "Onyx Fang" Executive Eliminator, Arasaka "Ricochet King" Ballistic Rifle, Arasaka "Stagger Frame" Control Pistol, Arasaka “Hushhound” Smart Shotgun, Arasaka “Viper” Power Pistol
 
 **Constitutional Arms** (2): Constitution Arms “Blackout Protocol” EMP Rifle, Constitution Arms “Foamfang” Riot Shotgun
 
-**Cyberware Weapons** (4): Gorilla Arm Mk0, Mantis Blade Lite, Monowire Trainer Coil, THE Silverhand
 
 **IEC** (4): IEC "AutoTrack Elite" Smart Pistol, IEC "Ghost Wire" Neural Rifle ⚡, IEC "Smartlink Compact" Auto-Aim Pistol, IEC "Swarm Intelligence" Neural Pistol
 
@@ -55,7 +58,7 @@ New stat blocks. They carry copies of the pack items, with their implants instal
 | Street Ganger | 1/2 | 13 | 16 | Concrete Homer, Ghostpin Mk.2 |
 | Back-Alley Ripperdoc | 1/4 | 11 | 22 | Daemon-Handshake Sidearm, Micro-Tool Hands (installed); Patch Up heals 2d4 + 3 |
 | Corporate Security Officer | 2 | 15 | 33 | Arasaka “Viper”, Grip-Lock Knuckledusters, “Smartlane” Targeting Optics (installed); Multiattack |
-| Chrome Bruiser | 3 | 14 | 58 | Gorilla Arm Mk0, Militech “Doorbell”, Anchor Spurs and Pain Editor (installed); Multiattack |
+| Chrome Bruiser | 3 | 14 | 58 | Militech “Doorbell”, Gorilla Arm Mk0, Anchor Spurs and Pain Editor (installed); Multiattack |
 | Corporate Tactical Lead | 5 | 16 | 78 | Militech “Rail Choir”, Arasaka “Viper”, Reflex Governor, “Ranger Glass” and Recoil Counterweight Spine (installed); Multiattack |
 
 Their numbers are first guesses and haven't been playtested.
