@@ -1,0 +1,132 @@
+{
+  "_id": "LyIiGrrO3Jy3gbSI",
+  "name": "Forearm Blades",
+  "type": "equipment",
+  "img": "icons/skills/melee/strike-blade-hooked-orange-blue.webp",
+  "folder": null,
+  "sort": 4007,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "identified": true,
+    "quantity": 1,
+    "description": {
+      "value": "<p>Twin blades fold out of the forearms along a sprung rail. Fast, quiet, and always on you.</p><p><strong>Blade Strike.</strong> Melee weapon attack using Dexterity, reach 5 ft. Hit: 1d10 + your Dexterity modifier slashing damage.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Hardwipe starter compendium",
+      "rules": "2024"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "type": {
+      "value": "hardwipe-arms",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "H3QepDueOF9hm0lP": {
+        "_id": "H3QepDueOF9hm0lP",
+        "type": "attack",
+        "sort": 0,
+        "name": "Blade Strike",
+        "img": "",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "range": {
+          "value": "5",
+          "units": "ft",
+          "special": "",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "count": "1",
+            "type": "creature"
+          },
+          "override": false
+        },
+        "attack": {
+          "ability": "dex",
+          "bonus": "",
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {
+            "value": "melee",
+            "classification": "weapon"
+          }
+        },
+        "damage": {
+          "critical": {
+            "bonus": ""
+          },
+          "includeBase": false,
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 10,
+              "bonus": "@mod",
+              "types": [
+                "slashing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    "identifier": "forearm-blades"
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!LyIiGrrO3Jy3gbSI"
+}

@@ -1,0 +1,159 @@
+{
+  "_id": "yszNTGK8dbFzAcxO",
+  "name": "Threat Analysis Coprocessor",
+  "type": "equipment",
+  "img": "icons/magic/perception/third-eye-blue-red.webp",
+  "folder": null,
+  "sort": 1001,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "identified": true,
+    "quantity": 1,
+    "description": {
+      "value": "<p>Runs a predictive model of everyone in the room and paints their next move on your vision.</p><p><strong>Analyze (bonus action, 2 per short rest).</strong> For 1 round, you have advantage on attack rolls.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Hardwipe starter compendium",
+      "rules": "2024"
+    },
+    "price": {
+      "value": 4000,
+      "denomination": "gp"
+    },
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "type": {
+      "value": "hardwipe-brain",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "properties": [],
+    "uses": {
+      "max": "2",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "activities": {
+      "eiKFiWqFXszJC7W7": {
+        "_id": "eiKFiWqFXszJC7W7",
+        "type": "utility",
+        "sort": 0,
+        "name": "Analyze",
+        "img": "",
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "k1GIC0DziBGUcrh7"
+          }
+        ],
+        "target": {
+          "affects": {
+            "type": "self"
+          },
+          "override": false
+        },
+        "consumption": {
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": ""
+            }
+          ],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        }
+      }
+    },
+    "identifier": "threat-analysis-coprocessor"
+  },
+  "effects": [
+    {
+      "_id": "k1GIC0DziBGUcrh7",
+      "name": "Threat Analysis",
+      "img": "icons/magic/perception/third-eye-blue-red.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "origin": null,
+      "sort": 0,
+      "flags": {},
+      "showIcon": 2,
+      "start": null,
+      "folder": null,
+      "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": null,
+        "expired": false
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.advantage.attack.all",
+            "type": "override",
+            "value": "1",
+            "phase": "initial",
+            "priority": null
+          }
+        ]
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!yszNTGK8dbFzAcxO.k1GIC0DziBGUcrh7"
+    }
+  ],
+  "flags": {
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!yszNTGK8dbFzAcxO"
+}

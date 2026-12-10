@@ -1,0 +1,111 @@
+{
+  "_id": "eCs6pm4g2H5WwLXO",
+  "name": "Heat-Sink Weave",
+  "type": "equipment",
+  "img": "icons/commodities/tech/plating-metal-armor-piston-tech-red.webp",
+  "folder": null,
+  "sort": 10019,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "identified": true,
+    "quantity": 1,
+    "description": {
+      "value": "<p>A copper mesh under the skin spreads heat across the whole body.</p><p><strong>Passive.</strong> You have resistance to fire damage.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Hardwipe starter compendium",
+      "rules": "2024"
+    },
+    "price": {
+      "value": 500,
+      "denomination": "gp"
+    },
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "type": {
+      "value": "hardwipe-dermal",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {},
+    "identifier": "heat-sink-weave"
+  },
+  "effects": [
+    {
+      "_id": "WsuJyDCn4c3MFo1z",
+      "name": "Heat-Sink Weave",
+      "img": "icons/commodities/tech/plating-metal-armor-piston-tech-red.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "origin": null,
+      "sort": 0,
+      "flags": {},
+      "showIcon": 0,
+      "start": null,
+      "folder": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "fire",
+            "phase": "initial",
+            "priority": null
+          }
+        ]
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!eCs6pm4g2H5WwLXO.WsuJyDCn4c3MFo1z"
+    }
+  ],
+  "flags": {
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!eCs6pm4g2H5WwLXO"
+}

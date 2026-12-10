@@ -1,0 +1,748 @@
+{
+  "_id": "4rkbzzYwroN0ZS56",
+  "name": "Chrome Bruiser",
+  "type": "npc",
+  "img": "icons/environment/people/charge.webp",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "system": {
+    "abilities": {
+      "str": {
+        "value": 18,
+        "proficient": 1
+      },
+      "dex": {
+        "value": 12,
+        "proficient": 0
+      },
+      "con": {
+        "value": 16,
+        "proficient": 1
+      },
+      "int": {
+        "value": 8,
+        "proficient": 0
+      },
+      "wis": {
+        "value": 10,
+        "proficient": 0
+      },
+      "cha": {
+        "value": 9,
+        "proficient": 0
+      }
+    },
+    "skills": {
+      "ath": {
+        "value": 1
+      },
+      "itm": {
+        "value": 1
+      }
+    },
+    "attributes": {
+      "ac": {
+        "calc": "natural",
+        "flat": 14
+      },
+      "hp": {
+        "value": 58,
+        "max": 58,
+        "temp": null,
+        "tempmax": null,
+        "formula": "9d8 + 18"
+      },
+      "movement": {
+        "walk": "30",
+        "units": null,
+        "hover": false
+      },
+      "senses": {
+        "units": null,
+        "special": "",
+        "ranges": {
+          "darkvision": 60
+        }
+      }
+    },
+    "details": {
+      "biography": {
+        "value": "<p>More machine than manners. Hydraulic arms, eyes that glow in the dark and a saw that never stops spinning.</p><p>Installed: Hydraulic Forearms and Low-Light Optics.</p>",
+        "public": ""
+      },
+      "alignment": "",
+      "type": {
+        "value": "humanoid",
+        "subtype": ""
+      },
+      "cr": 3,
+      "habitat": {
+        "value": [
+          {
+            "type": "urban"
+          }
+        ],
+        "custom": ""
+      }
+    },
+    "traits": {
+      "size": "med",
+      "languages": {
+        "value": [
+          "common"
+        ],
+        "custom": ""
+      }
+    },
+    "source": {
+      "custom": "Hardwipe starter compendium",
+      "rules": "2024"
+    }
+  },
+  "prototypeToken": {
+    "name": "Chrome Bruiser",
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 20,
+    "displayBars": 20,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
+    "texture": {
+      "src": "icons/environment/people/charge.webp"
+    }
+  },
+  "items": [
+    {
+      "_id": "FG7RBJZskp2A2FRJ",
+      "name": "Maelstrom Chop-Saw",
+      "type": "weapon",
+      "img": "icons/weapons/hammers/hammer-drilling-spiked.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "system": {
+        "identified": true,
+        "quantity": 1,
+        "description": {
+          "value": "<p>An industrial cutting wheel welded to a pipe and a battery pack. Loud, ugly, and it works.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Hardwipe starter compendium",
+          "rules": "2024"
+        },
+        "price": {
+          "value": 250,
+          "denomination": "gp"
+        },
+        "weight": {
+          "value": 15,
+          "units": "lb"
+        },
+        "rarity": "",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "range": {
+          "value": null,
+          "long": null,
+          "units": "ft",
+          "reach": null
+        },
+        "damage": {
+          "base": {
+            "number": 2,
+            "denomination": 6,
+            "bonus": "",
+            "types": [
+              "slashing"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "number": 1
+            }
+          },
+          "versatile": {
+            "number": null,
+            "denomination": null,
+            "bonus": "",
+            "types": [],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "type": {
+          "value": "martialM",
+          "baseItem": ""
+        },
+        "properties": [
+          "hvy",
+          "two"
+        ],
+        "mastery": "cleave",
+        "proficient": null,
+        "magicalBonus": null,
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "activities": {
+          "arnJvYmjHpFlqmcq": {
+            "_id": "arnJvYmjHpFlqmcq",
+            "type": "attack",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "override": false
+            },
+            "attack": {
+              "ability": "",
+              "bonus": "",
+              "critical": {
+                "threshold": null
+              },
+              "flat": false,
+              "type": {
+                "value": "melee",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            }
+          }
+        },
+        "identifier": "maelstrom-chop-saw"
+      },
+      "effects": [],
+      "flags": {
+        "hardwipe-ruleset": {
+          "manufacturer": "Maelstrom"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.weapons.Item.X1c9k1sdwLnvBUH0"
+      },
+      "_key": "!actors.items!4rkbzzYwroN0ZS56.FG7RBJZskp2A2FRJ"
+    },
+    {
+      "_id": "NKsQR1jo2mBlJQsX",
+      "name": "Maelstrom Scrap Pistol",
+      "type": "weapon",
+      "img": "icons/weapons/guns/gun-purple.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "system": {
+        "identified": true,
+        "quantity": 1,
+        "description": {
+          "value": "<p>Three dead guns made into one living one. Short range, big holes, no two alike.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Hardwipe starter compendium",
+          "rules": "2024"
+        },
+        "price": {
+          "value": 40,
+          "denomination": "gp"
+        },
+        "weight": {
+          "value": 3,
+          "units": "lb"
+        },
+        "rarity": "",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "range": {
+          "value": 20,
+          "long": 60,
+          "units": "ft",
+          "reach": null
+        },
+        "damage": {
+          "base": {
+            "number": 1,
+            "denomination": 8,
+            "bonus": "",
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "number": 1
+            }
+          },
+          "versatile": {
+            "number": null,
+            "denomination": null,
+            "bonus": "",
+            "types": [],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "type": {
+          "value": "simpleR",
+          "baseItem": ""
+        },
+        "properties": [
+          "fir"
+        ],
+        "mastery": "vex",
+        "proficient": null,
+        "magicalBonus": null,
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "activities": {
+          "O2C8FVDCSNB6as7c": {
+            "_id": "O2C8FVDCSNB6as7c",
+            "type": "attack",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "override": false
+            },
+            "attack": {
+              "ability": "",
+              "bonus": "",
+              "critical": {
+                "threshold": null
+              },
+              "flat": false,
+              "type": {
+                "value": "ranged",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            }
+          }
+        },
+        "identifier": "maelstrom-scrap-pistol"
+      },
+      "effects": [],
+      "flags": {
+        "hardwipe-ruleset": {
+          "manufacturer": "Maelstrom"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.weapons.Item.uCj5PnJD4f8cz021"
+      },
+      "_key": "!actors.items!4rkbzzYwroN0ZS56.NKsQR1jo2mBlJQsX"
+    },
+    {
+      "_id": "SRB21a0s4Qo80v9X",
+      "name": "Hydraulic Forearms",
+      "type": "equipment",
+      "img": "icons/weapons/fist/claw-gauntlet-gray.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "system": {
+        "identified": true,
+        "quantity": 1,
+        "description": {
+          "value": "<p>Pistons replace the forearm muscles. Doors, skulls and car hoods all give way the same.</p><p><strong>Passive.</strong> You gain a +2 bonus to Strength (Athletics) checks.</p><p><strong>Piston Punch.</strong> Melee weapon attack using Strength, reach 5 ft. Hit: 1d8 + your Strength modifier bludgeoning damage.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Hardwipe starter compendium",
+          "rules": "2024"
+        },
+        "price": {
+          "value": 500,
+          "denomination": "gp"
+        },
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "rarity": "uncommon",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "type": {
+          "value": "hardwipe-arms",
+          "baseItem": ""
+        },
+        "armor": {
+          "value": null,
+          "dex": null,
+          "magicalBonus": null
+        },
+        "properties": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "activities": {
+          "UHQjUerA4WeR2xdw": {
+            "_id": "UHQjUerA4WeR2xdw",
+            "type": "attack",
+            "sort": 0,
+            "name": "Piston Punch",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "value": "5",
+              "units": "ft",
+              "special": "",
+              "override": true
+            },
+            "target": {
+              "affects": {
+                "count": "1",
+                "type": "creature"
+              },
+              "override": false
+            },
+            "attack": {
+              "ability": "str",
+              "bonus": "",
+              "critical": {
+                "threshold": null
+              },
+              "flat": false,
+              "type": {
+                "value": "melee",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": false,
+              "parts": [
+                {
+                  "number": 1,
+                  "denomination": 8,
+                  "bonus": "@mod",
+                  "types": [
+                    "bludgeoning"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "number": 1
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "identifier": "hydraulic-forearms"
+      },
+      "effects": [
+        {
+          "_id": "cwFZXieMl2YHp82z",
+          "name": "Hydraulic Forearms",
+          "img": "icons/weapons/fist/claw-gauntlet-gray.webp",
+          "type": "base",
+          "transfer": true,
+          "disabled": false,
+          "description": "",
+          "tint": "#ffffff",
+          "statuses": [],
+          "origin": null,
+          "sort": 0,
+          "flags": {},
+          "showIcon": 0,
+          "start": null,
+          "folder": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "system": {
+            "changes": [
+              {
+                "key": "system.skills.ath.bonuses.check",
+                "type": "add",
+                "value": "+2",
+                "phase": "initial",
+                "priority": null
+              }
+            ]
+          },
+          "_stats": {
+            "coreVersion": "14.367",
+            "systemId": "dnd5e",
+            "systemVersion": "6.0.6"
+          },
+          "_key": "!actors.items.effects!4rkbzzYwroN0ZS56.SRB21a0s4Qo80v9X.cwFZXieMl2YHp82z"
+        }
+      ],
+      "flags": {
+        "hardwipe-ruleset": {
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.cyberware.Item.ye0fc5barGMrw8Ww"
+      },
+      "_key": "!actors.items!4rkbzzYwroN0ZS56.SRB21a0s4Qo80v9X"
+    },
+    {
+      "_id": "XeaXgtIc3AP4Dbi2",
+      "name": "Low-Light Optics",
+      "type": "equipment",
+      "img": "icons/magic/perception/eye-ringed-green.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "system": {
+        "identified": true,
+        "quantity": 1,
+        "description": {
+          "value": "<p>Amplified rods and an infrared band. The alley is never as dark as the other guy thinks.</p><p><strong>Passive.</strong> You have darkvision out to 60 feet.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Hardwipe starter compendium",
+          "rules": "2024"
+        },
+        "price": {
+          "value": 100,
+          "denomination": "gp"
+        },
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "rarity": "common",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "type": {
+          "value": "hardwipe-eyes",
+          "baseItem": ""
+        },
+        "armor": {
+          "value": null,
+          "dex": null,
+          "magicalBonus": null
+        },
+        "properties": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "activities": {},
+        "identifier": "low-light-optics"
+      },
+      "effects": [
+        {
+          "_id": "fbg6vPtFVUlbN5Pd",
+          "name": "Low-Light Optics",
+          "img": "icons/magic/perception/eye-ringed-green.webp",
+          "type": "base",
+          "transfer": true,
+          "disabled": false,
+          "description": "",
+          "tint": "#ffffff",
+          "statuses": [],
+          "origin": null,
+          "sort": 0,
+          "flags": {},
+          "showIcon": 0,
+          "start": null,
+          "folder": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "system": {
+            "changes": [
+              {
+                "key": "system.attributes.senses.ranges.darkvision",
+                "type": "upgrade",
+                "value": "60",
+                "phase": "initial",
+                "priority": null
+              }
+            ]
+          },
+          "_stats": {
+            "coreVersion": "14.367",
+            "systemId": "dnd5e",
+            "systemVersion": "6.0.6"
+          },
+          "_key": "!actors.items.effects!4rkbzzYwroN0ZS56.XeaXgtIc3AP4Dbi2.fbg6vPtFVUlbN5Pd"
+        }
+      ],
+      "flags": {
+        "hardwipe-ruleset": {
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.cyberware.Item.nlyppSdnw8wyUE1U"
+      },
+      "_key": "!actors.items!4rkbzzYwroN0ZS56.XeaXgtIc3AP4Dbi2"
+    },
+    {
+      "_id": "cOxg4LSDMUaKdyRX",
+      "name": "Multiattack",
+      "type": "feat",
+      "img": "icons/skills/melee/weapons-crossed-swords-black.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "effects": [],
+      "flags": {
+        "hardwipe-ruleset": {
+          "attacksPerAction": 2
+        }
+      },
+      "system": {
+        "description": {
+          "value": "<p>The bruiser makes two attacks: two with its Chop-Saw, or one Chop-Saw and one Piston Punch.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activities": {
+          "8CudOkkutrPjVaPa": {
+            "_id": "8CudOkkutrPjVaPa",
+            "type": "utility",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "units": "self",
+              "override": false
+            }
+          }
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "identifier": "multiattack",
+        "properties": []
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!actors.items!4rkbzzYwroN0ZS56.cOxg4LSDMUaKdyRX"
+    }
+  ],
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!actors!4rkbzzYwroN0ZS56"
+}

@@ -1,0 +1,460 @@
+{
+  "_id": "1ZJAHzdlaicloVhn",
+  "name": "Back-Alley Ripperdoc",
+  "type": "npc",
+  "img": "icons/environment/people/cleric-grey.webp",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "system": {
+    "abilities": {
+      "str": {
+        "value": 9,
+        "proficient": 0
+      },
+      "dex": {
+        "value": 13,
+        "proficient": 0
+      },
+      "con": {
+        "value": 11,
+        "proficient": 0
+      },
+      "int": {
+        "value": 16,
+        "proficient": 0
+      },
+      "wis": {
+        "value": 14,
+        "proficient": 0
+      },
+      "cha": {
+        "value": 12,
+        "proficient": 0
+      }
+    },
+    "skills": {
+      "med": {
+        "value": 2
+      },
+      "inv": {
+        "value": 1
+      },
+      "ins": {
+        "value": 1
+      }
+    },
+    "attributes": {
+      "ac": {
+        "calc": "natural",
+        "flat": 11
+      },
+      "hp": {
+        "value": 22,
+        "max": 22,
+        "temp": null,
+        "tempmax": null,
+        "formula": "5d8"
+      },
+      "movement": {
+        "walk": "30",
+        "units": null,
+        "hover": false
+      },
+      "senses": {
+        "units": null,
+        "special": "",
+        "ranges": {
+          "darkvision": null
+        }
+      }
+    },
+    "details": {
+      "biography": {
+        "value": "<p>Installs chrome by the hour from a dentist's chair behind a noodle bar. Cash up front, no questions, and the anaesthetic is optional.</p><p>Turn on the Ripperdoc service on the party's Cyberware tab while they rest here.</p>",
+        "public": ""
+      },
+      "alignment": "",
+      "type": {
+        "value": "humanoid",
+        "subtype": ""
+      },
+      "cr": 0.25,
+      "habitat": {
+        "value": [
+          {
+            "type": "urban"
+          }
+        ],
+        "custom": ""
+      }
+    },
+    "traits": {
+      "size": "med",
+      "languages": {
+        "value": [
+          "common"
+        ],
+        "custom": ""
+      }
+    },
+    "source": {
+      "custom": "Hardwipe starter compendium",
+      "rules": "2024"
+    }
+  },
+  "prototypeToken": {
+    "name": "Back-Alley Ripperdoc",
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 20,
+    "displayBars": 20,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
+    "texture": {
+      "src": "icons/environment/people/cleric-grey.webp"
+    }
+  },
+  "items": [
+    {
+      "_id": "15mglvOWJwtHS4DA",
+      "name": "Budget Arms Pal-9 Pocket Pistol",
+      "type": "weapon",
+      "img": "icons/weapons/guns/gun-purple.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "system": {
+        "identified": true,
+        "quantity": 1,
+        "description": {
+          "value": "<p>Polymer frame, vending-machine price, no warranty worth the paper. It still goes bang most of the time.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Hardwipe starter compendium",
+          "rules": "2024"
+        },
+        "price": {
+          "value": 60,
+          "denomination": "gp"
+        },
+        "weight": {
+          "value": 1,
+          "units": "lb"
+        },
+        "rarity": "",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "range": {
+          "value": 30,
+          "long": 90,
+          "units": "ft",
+          "reach": null
+        },
+        "damage": {
+          "base": {
+            "number": 1,
+            "denomination": 6,
+            "bonus": "",
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "number": 1
+            }
+          },
+          "versatile": {
+            "number": null,
+            "denomination": null,
+            "bonus": "",
+            "types": [],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "type": {
+          "value": "simpleR",
+          "baseItem": ""
+        },
+        "properties": [
+          "fir",
+          "lgt"
+        ],
+        "mastery": "vex",
+        "proficient": null,
+        "magicalBonus": null,
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "activities": {
+          "B5wN1dbhJauee6HT": {
+            "_id": "B5wN1dbhJauee6HT",
+            "type": "attack",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "override": false
+            },
+            "attack": {
+              "ability": "",
+              "bonus": "",
+              "critical": {
+                "threshold": null
+              },
+              "flat": false,
+              "type": {
+                "value": "ranged",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            }
+          }
+        },
+        "identifier": "budget-arms-pal-9-pocket-pistol"
+      },
+      "effects": [],
+      "flags": {
+        "hardwipe-ruleset": {
+          "manufacturer": "Budget Arms"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.weapons.Item.JuG3DjOtu3DrrIke"
+      },
+      "_key": "!actors.items!1ZJAHzdlaicloVhn.15mglvOWJwtHS4DA"
+    },
+    {
+      "_id": "eUrIoO8iCcuf4fK8",
+      "name": "Voice Stress Analyzer",
+      "type": "equipment",
+      "img": "icons/magic/control/mouth-smile-deception-purple.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "system": {
+        "identified": true,
+        "quantity": 1,
+        "description": {
+          "value": "<p>Listens for the micro-tremor in a voice that means somebody is lying, or scared.</p><p><strong>Passive.</strong> You gain a +2 bonus to Wisdom (Insight) checks.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Hardwipe starter compendium",
+          "rules": "2024"
+        },
+        "price": {
+          "value": 500,
+          "denomination": "gp"
+        },
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "rarity": "uncommon",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "type": {
+          "value": "hardwipe-audio",
+          "baseItem": ""
+        },
+        "armor": {
+          "value": null,
+          "dex": null,
+          "magicalBonus": null
+        },
+        "properties": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "activities": {},
+        "identifier": "voice-stress-analyzer"
+      },
+      "effects": [
+        {
+          "_id": "lLdTeeabXDYcIXgq",
+          "name": "Voice Stress Analyzer",
+          "img": "icons/magic/control/mouth-smile-deception-purple.webp",
+          "type": "base",
+          "transfer": true,
+          "disabled": false,
+          "description": "",
+          "tint": "#ffffff",
+          "statuses": [],
+          "origin": null,
+          "sort": 0,
+          "flags": {},
+          "showIcon": 0,
+          "start": null,
+          "folder": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "system": {
+            "changes": [
+              {
+                "key": "system.skills.ins.bonuses.check",
+                "type": "add",
+                "value": "+2",
+                "phase": "initial",
+                "priority": null
+              }
+            ]
+          },
+          "_stats": {
+            "coreVersion": "14.367",
+            "systemId": "dnd5e",
+            "systemVersion": "6.0.6"
+          },
+          "_key": "!actors.items.effects!1ZJAHzdlaicloVhn.eUrIoO8iCcuf4fK8.lLdTeeabXDYcIXgq"
+        }
+      ],
+      "flags": {
+        "hardwipe-ruleset": {
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.cyberware.Item.EMaDRE9EF0nTD72b"
+      },
+      "_key": "!actors.items!1ZJAHzdlaicloVhn.eUrIoO8iCcuf4fK8"
+    },
+    {
+      "_id": "OFIHfbjFXig5aStH",
+      "name": "Patch Up",
+      "type": "feat",
+      "img": "icons/magic/life/heart-cross-green.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "effects": [],
+      "flags": {},
+      "system": {
+        "description": {
+          "value": "<p><strong>Action.</strong> The ripperdoc touches a creature, which regains 2d4 + 3 hit points.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activities": {
+          "XdmytJiy2n1Q6tMI": {
+            "_id": "XdmytJiy2n1Q6tMI",
+            "type": "heal",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "value": "5",
+              "units": "ft",
+              "special": "",
+              "override": true
+            },
+            "target": {
+              "affects": {
+                "count": "1",
+                "type": "creature"
+              },
+              "override": false
+            },
+            "healing": {
+              "number": 2,
+              "denomination": 4,
+              "bonus": "3",
+              "types": [
+                "healing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "number": 1
+              }
+            }
+          }
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "identifier": "patch-up",
+        "properties": []
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!actors.items!1ZJAHzdlaicloVhn.OFIHfbjFXig5aStH"
+    }
+  ],
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!actors!1ZJAHzdlaicloVhn"
+}

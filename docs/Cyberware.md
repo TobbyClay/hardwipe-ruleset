@@ -84,4 +84,4 @@ Use a transparent PNG or WebP with the full figure visible; **1024 × 1536** is 
 
 The default scan has no continuous nose-to-pelvis line. Its region overlays highlight installed and selected equipment. Custom images hide those fixed-coordinate overlays because body proportions can differ; the slots, rarity frames, item controls, and selection still work. Changing the artwork never changes the character's equipment or effects.
 
-Hardwipe supplies the equipment framework, not a balanced implant compendium, universal EMP attack, humanity score, or cyberpsychosis system.
+Hardwipe supplies the equipment framework and a draft [starter compendium](Compendium.md) of twenty implants, not a balanced implant catalogue, universal EMP attack, humanity score, or cyberpsychosis system.

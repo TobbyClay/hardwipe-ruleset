@@ -1,0 +1,137 @@
+{
+  "_id": "HAgFPrbob9vdPLOu",
+  "name": "Constitutional Liberty Pump Shotgun",
+  "type": "weapon",
+  "img": "icons/weapons/guns/gun-blunderbuss-gold.webp",
+  "folder": "78aU2m13kJvCRNp5",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "identified": true,
+    "quantity": 1,
+    "description": {
+      "value": "<p>A pump-action that's been made the same way for longer than most of its owners have been alive. Up close, nothing argues with it.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Hardwipe starter compendium",
+      "rules": "2024"
+    },
+    "price": {
+      "value": 500,
+      "denomination": "gp"
+    },
+    "weight": {
+      "value": 7,
+      "units": "lb"
+    },
+    "rarity": "",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "range": {
+      "value": 15,
+      "long": 45,
+      "units": "ft",
+      "reach": null
+    },
+    "damage": {
+      "base": {
+        "number": 2,
+        "denomination": 6,
+        "bonus": "",
+        "types": [
+          "piercing"
+        ],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "number": 1
+        }
+      },
+      "versatile": {
+        "number": null,
+        "denomination": null,
+        "bonus": "",
+        "types": [],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "type": {
+      "value": "martialR",
+      "baseItem": ""
+    },
+    "properties": [
+      "fir",
+      "two"
+    ],
+    "mastery": "push",
+    "proficient": null,
+    "magicalBonus": null,
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {
+      "aOs1CmvMq9qknwhM": {
+        "_id": "aOs1CmvMq9qknwhM",
+        "type": "attack",
+        "sort": 0,
+        "name": "",
+        "img": "",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "range": {
+          "override": false
+        },
+        "attack": {
+          "ability": "",
+          "bonus": "",
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {
+            "value": "ranged",
+            "classification": "weapon"
+          }
+        },
+        "damage": {
+          "critical": {
+            "bonus": ""
+          },
+          "includeBase": true,
+          "parts": []
+        }
+      }
+    },
+    "identifier": "constitutional-liberty-pump-shotgun"
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "manufacturer": "Constitutional Arms"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!HAgFPrbob9vdPLOu"
+}

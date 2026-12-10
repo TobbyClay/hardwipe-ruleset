@@ -1,0 +1,111 @@
+{
+  "_id": "EMaDRE9EF0nTD72b",
+  "name": "Voice Stress Analyzer",
+  "type": "equipment",
+  "img": "icons/magic/control/mouth-smile-deception-purple.webp",
+  "folder": null,
+  "sort": 9017,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "identified": true,
+    "quantity": 1,
+    "description": {
+      "value": "<p>Listens for the micro-tremor in a voice that means somebody is lying, or scared.</p><p><strong>Passive.</strong> You gain a +2 bonus to Wisdom (Insight) checks.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Hardwipe starter compendium",
+      "rules": "2024"
+    },
+    "price": {
+      "value": 500,
+      "denomination": "gp"
+    },
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "type": {
+      "value": "hardwipe-audio",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {},
+    "identifier": "voice-stress-analyzer"
+  },
+  "effects": [
+    {
+      "_id": "lLdTeeabXDYcIXgq",
+      "name": "Voice Stress Analyzer",
+      "img": "icons/magic/control/mouth-smile-deception-purple.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "origin": null,
+      "sort": 0,
+      "flags": {},
+      "showIcon": 0,
+      "start": null,
+      "folder": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "system.skills.ins.bonuses.check",
+            "type": "add",
+            "value": "+2",
+            "phase": "initial",
+            "priority": null
+          }
+        ]
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!EMaDRE9EF0nTD72b.lLdTeeabXDYcIXgq"
+    }
+  ],
+  "flags": {
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!EMaDRE9EF0nTD72b"
+}

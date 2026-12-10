@@ -1,0 +1,17 @@
+{
+  "_id": "ugSfxVe3w4qsDoI2",
+  "name": "Maelstrom",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 900000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!ugSfxVe3w4qsDoI2"
+}

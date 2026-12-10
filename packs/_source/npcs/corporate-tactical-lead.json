@@ -1,0 +1,899 @@
+{
+  "_id": "zGW97GVMqknXzTzh",
+  "name": "Corporate Tactical Lead",
+  "type": "npc",
+  "img": "icons/environment/people/infantry-armored.webp",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "system": {
+    "abilities": {
+      "str": {
+        "value": 14,
+        "proficient": 0
+      },
+      "dex": {
+        "value": 16,
+        "proficient": 1
+      },
+      "con": {
+        "value": 14,
+        "proficient": 0
+      },
+      "int": {
+        "value": 12,
+        "proficient": 0
+      },
+      "wis": {
+        "value": 14,
+        "proficient": 1
+      },
+      "cha": {
+        "value": 12,
+        "proficient": 0
+      }
+    },
+    "skills": {
+      "prc": {
+        "value": 2
+      },
+      "ath": {
+        "value": 1
+      },
+      "ins": {
+        "value": 1
+      }
+    },
+    "attributes": {
+      "ac": {
+        "calc": "natural",
+        "flat": 15
+      },
+      "hp": {
+        "value": 78,
+        "max": 78,
+        "temp": null,
+        "tempmax": null,
+        "formula": "12d8 + 24"
+      },
+      "movement": {
+        "walk": "30",
+        "units": null,
+        "hover": false
+      },
+      "senses": {
+        "units": null,
+        "special": "",
+        "ranges": {
+          "darkvision": null
+        }
+      }
+    },
+    "details": {
+      "biography": {
+        "value": "<p>The one who walks in after the door is breached. Military reflexes in a corporate suit, and a rifle that has never jammed.</p><p>Installed: Combat Reflex Suite (two attacks per Attack action), Targeting Optics and Subdermal Plating (AC 16 with it).</p>",
+        "public": ""
+      },
+      "alignment": "",
+      "type": {
+        "value": "humanoid",
+        "subtype": ""
+      },
+      "cr": 5,
+      "habitat": {
+        "value": [
+          {
+            "type": "urban"
+          }
+        ],
+        "custom": ""
+      }
+    },
+    "traits": {
+      "size": "med",
+      "languages": {
+        "value": [
+          "common"
+        ],
+        "custom": ""
+      }
+    },
+    "source": {
+      "custom": "Hardwipe starter compendium",
+      "rules": "2024"
+    }
+  },
+  "prototypeToken": {
+    "name": "Corporate Tactical Lead",
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 20,
+    "displayBars": 20,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
+    "texture": {
+      "src": "icons/environment/people/infantry-armored.webp"
+    }
+  },
+  "items": [
+    {
+      "_id": "8DIBH9DHHIkO3GS1",
+      "name": "Militech M-40 Assault Rifle",
+      "type": "weapon",
+      "img": "icons/weapons/guns/gun-blunderbuss-gold.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "system": {
+        "identified": true,
+        "quantity": 1,
+        "description": {
+          "value": "<p>Rugged, over-engineered and everywhere. If there's a war, this is what's shooting in it.</p><p><strong>Burst Fire.</strong> As an action, spray a 10-foot cube within 40 feet. Each creature in it makes a Dexterity saving throw (DC 8 + your Dexterity modifier + your proficiency bonus), taking 2d10 piercing damage on a failure or half as much on a success.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Hardwipe starter compendium",
+          "rules": "2024"
+        },
+        "price": {
+          "value": 1500,
+          "denomination": "gp"
+        },
+        "weight": {
+          "value": 8,
+          "units": "lb"
+        },
+        "rarity": "",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "range": {
+          "value": 80,
+          "long": 240,
+          "units": "ft",
+          "reach": null
+        },
+        "damage": {
+          "base": {
+            "number": 1,
+            "denomination": 10,
+            "bonus": "",
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "number": 1
+            }
+          },
+          "versatile": {
+            "number": null,
+            "denomination": null,
+            "bonus": "",
+            "types": [],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "type": {
+          "value": "martialR",
+          "baseItem": ""
+        },
+        "properties": [
+          "fir",
+          "two"
+        ],
+        "mastery": "slow",
+        "proficient": null,
+        "magicalBonus": null,
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "activities": {
+          "ZNCVQOmlixOBwA6M": {
+            "_id": "ZNCVQOmlixOBwA6M",
+            "type": "attack",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "override": false
+            },
+            "attack": {
+              "ability": "",
+              "bonus": "",
+              "critical": {
+                "threshold": null
+              },
+              "flat": false,
+              "type": {
+                "value": "ranged",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            }
+          },
+          "BXTo9TBDFlx4i4d5": {
+            "_id": "BXTo9TBDFlx4i4d5",
+            "type": "save",
+            "sort": 0,
+            "name": "Burst Fire",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "value": "40",
+              "units": "ft",
+              "special": "",
+              "override": true
+            },
+            "target": {
+              "template": {
+                "count": "1",
+                "contiguous": false,
+                "type": "cube",
+                "size": "10",
+                "units": "ft"
+              },
+              "affects": {
+                "type": "creature"
+              },
+              "prompt": true,
+              "override": true
+            },
+            "save": {
+              "ability": [
+                "dex"
+              ],
+              "dc": {
+                "calculation": "dex",
+                "formula": ""
+              }
+            },
+            "damage": {
+              "onSave": "half",
+              "parts": [
+                {
+                  "number": 2,
+                  "denomination": 10,
+                  "bonus": "",
+                  "types": [
+                    "piercing"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "number": 1
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "identifier": "militech-m-40-assault-rifle"
+      },
+      "effects": [],
+      "flags": {
+        "hardwipe-ruleset": {
+          "manufacturer": "Militech"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.weapons.Item.aSCY2aCkAJy2Pe1G"
+      },
+      "_key": "!actors.items!zGW97GVMqknXzTzh.8DIBH9DHHIkO3GS1"
+    },
+    {
+      "_id": "rIg46dZ4CImV8uXL",
+      "name": "Arasaka Kiri-7 Service Pistol",
+      "type": "weapon",
+      "img": "icons/weapons/guns/gun-purple.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "system": {
+        "identified": true,
+        "quantity": 1,
+        "description": {
+          "value": "<p>The sidearm issued to every corporate guard in the district. Clean lines, a serial number on everything, and a trigger that never sticks.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Hardwipe starter compendium",
+          "rules": "2024"
+        },
+        "price": {
+          "value": 300,
+          "denomination": "gp"
+        },
+        "weight": {
+          "value": 3,
+          "units": "lb"
+        },
+        "rarity": "",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "range": {
+          "value": 30,
+          "long": 90,
+          "units": "ft",
+          "reach": null
+        },
+        "damage": {
+          "base": {
+            "number": 1,
+            "denomination": 10,
+            "bonus": "",
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "number": 1
+            }
+          },
+          "versatile": {
+            "number": null,
+            "denomination": null,
+            "bonus": "",
+            "types": [],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "type": {
+          "value": "martialR",
+          "baseItem": "pistol"
+        },
+        "properties": [
+          "fir"
+        ],
+        "mastery": "vex",
+        "proficient": null,
+        "magicalBonus": null,
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "activities": {
+          "0K54xZCcHEjVP1FF": {
+            "_id": "0K54xZCcHEjVP1FF",
+            "type": "attack",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "override": false
+            },
+            "attack": {
+              "ability": "",
+              "bonus": "",
+              "critical": {
+                "threshold": null
+              },
+              "flat": false,
+              "type": {
+                "value": "ranged",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            }
+          }
+        },
+        "identifier": "arasaka-kiri-7-service-pistol"
+      },
+      "effects": [],
+      "flags": {
+        "hardwipe-ruleset": {
+          "manufacturer": "Arasaka"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.weapons.Item.3zrdHzUgrDEyjNks"
+      },
+      "_key": "!actors.items!zGW97GVMqknXzTzh.rIg46dZ4CImV8uXL"
+    },
+    {
+      "_id": "uwPMsoZHYR0bUSCL",
+      "name": "Combat Reflex Suite",
+      "type": "equipment",
+      "img": "icons/magic/lightning/bolt-forked-blue.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "system": {
+        "identified": true,
+        "quantity": 1,
+        "description": {
+          "value": "<p>Military firmware that keeps the trigger finger a beat ahead of conscious thought.</p><p><strong>Passive.</strong> You can attack twice, instead of once, whenever you take the Attack action on your turn.</p><p>Hardwipe's Turn panel counts the second attack while the implant is installed and working.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Hardwipe starter compendium",
+          "rules": "2024"
+        },
+        "price": {
+          "value": 20000,
+          "denomination": "gp"
+        },
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "rarity": "veryRare",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "type": {
+          "value": "hardwipe-nervous",
+          "baseItem": ""
+        },
+        "armor": {
+          "value": null,
+          "dex": null,
+          "magicalBonus": null
+        },
+        "properties": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "activities": {},
+        "identifier": "combat-reflex-suite"
+      },
+      "effects": [],
+      "flags": {
+        "hardwipe-ruleset": {
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          },
+          "attacksPerAction": 2
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.cyberware.Item.KNkffJ9rqvDo9MPw"
+      },
+      "_key": "!actors.items!zGW97GVMqknXzTzh.uwPMsoZHYR0bUSCL"
+    },
+    {
+      "_id": "m9KBc7kDpVm2Qkxl",
+      "name": "Targeting Optics",
+      "type": "equipment",
+      "img": "icons/magic/perception/eye-ringed-glow-angry-red.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "system": {
+        "identified": true,
+        "quantity": 1,
+        "description": {
+          "value": "<p>Rangefinder, wind read-out and a zoom that pulls a face out of a crowd at two hundred metres.</p><p><strong>Passive.</strong> You gain a +2 bonus to Wisdom (Perception) checks and passive Perception.</p><p><strong>Zoom (bonus action).</strong> For 1 round, you have advantage on ranged attack rolls.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Hardwipe starter compendium",
+          "rules": "2024"
+        },
+        "price": {
+          "value": 4000,
+          "denomination": "gp"
+        },
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "rarity": "rare",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "type": {
+          "value": "hardwipe-eyes",
+          "baseItem": ""
+        },
+        "armor": {
+          "value": null,
+          "dex": null,
+          "magicalBonus": null
+        },
+        "properties": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "activities": {
+          "4h54J2mPZNTM9V76": {
+            "_id": "4h54J2mPZNTM9V76",
+            "type": "utility",
+            "sort": 0,
+            "name": "Zoom",
+            "img": "",
+            "activation": {
+              "type": "bonus",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "effects": [
+              {
+                "_id": "GfpxH0zyQpsg60Dj"
+              }
+            ],
+            "target": {
+              "affects": {
+                "type": "self"
+              },
+              "override": false
+            }
+          }
+        },
+        "identifier": "targeting-optics"
+      },
+      "effects": [
+        {
+          "_id": "9Rr3Xz8FiJPUFuBH",
+          "name": "Targeting Optics",
+          "img": "icons/magic/perception/eye-ringed-glow-angry-red.webp",
+          "type": "base",
+          "transfer": true,
+          "disabled": false,
+          "description": "",
+          "tint": "#ffffff",
+          "statuses": [],
+          "origin": null,
+          "sort": 0,
+          "flags": {},
+          "showIcon": 0,
+          "start": null,
+          "folder": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "system": {
+            "changes": [
+              {
+                "key": "system.skills.prc.bonuses.check",
+                "type": "add",
+                "value": "+2",
+                "phase": "initial",
+                "priority": null
+              },
+              {
+                "key": "system.skills.prc.bonuses.passive",
+                "type": "add",
+                "value": "+2",
+                "phase": "initial",
+                "priority": null
+              }
+            ]
+          },
+          "_stats": {
+            "coreVersion": "14.367",
+            "systemId": "dnd5e",
+            "systemVersion": "6.0.6"
+          },
+          "_key": "!actors.items.effects!zGW97GVMqknXzTzh.m9KBc7kDpVm2Qkxl.9Rr3Xz8FiJPUFuBH"
+        },
+        {
+          "_id": "GfpxH0zyQpsg60Dj",
+          "name": "Zoom",
+          "img": "icons/magic/perception/eye-ringed-glow-angry-red.webp",
+          "type": "base",
+          "transfer": false,
+          "disabled": false,
+          "description": "",
+          "tint": "#ffffff",
+          "statuses": [],
+          "origin": null,
+          "sort": 0,
+          "flags": {},
+          "showIcon": 2,
+          "start": null,
+          "folder": null,
+          "duration": {
+            "value": 1,
+            "units": "rounds",
+            "expiry": null,
+            "expired": false
+          },
+          "system": {
+            "changes": [
+              {
+                "key": "flags.midi-qol.advantage.attack.rwak",
+                "type": "override",
+                "value": "1",
+                "phase": "initial",
+                "priority": null
+              }
+            ]
+          },
+          "_stats": {
+            "coreVersion": "14.367",
+            "systemId": "dnd5e",
+            "systemVersion": "6.0.6"
+          },
+          "_key": "!actors.items.effects!zGW97GVMqknXzTzh.m9KBc7kDpVm2Qkxl.GfpxH0zyQpsg60Dj"
+        }
+      ],
+      "flags": {
+        "hardwipe-ruleset": {
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.cyberware.Item.3D3nWIrDHma3zi4M"
+      },
+      "_key": "!actors.items!zGW97GVMqknXzTzh.m9KBc7kDpVm2Qkxl"
+    },
+    {
+      "_id": "L1ABoEitF43Clqwp",
+      "name": "Subdermal Plating",
+      "type": "equipment",
+      "img": "icons/magic/defensive/armor-stone-skin.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "system": {
+        "identified": true,
+        "quantity": 1,
+        "description": {
+          "value": "<p>Overlapping polymer scales under the skin. It itches for a week, then it stops bullets.</p><p><strong>Passive.</strong> You gain a +1 bonus to Armor Class.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Hardwipe starter compendium",
+          "rules": "2024"
+        },
+        "price": {
+          "value": 500,
+          "denomination": "gp"
+        },
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "rarity": "uncommon",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "type": {
+          "value": "hardwipe-dermal",
+          "baseItem": ""
+        },
+        "armor": {
+          "value": null,
+          "dex": null,
+          "magicalBonus": null
+        },
+        "properties": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "activities": {},
+        "identifier": "subdermal-plating"
+      },
+      "effects": [
+        {
+          "_id": "UDDJZ4YmOBocIkjd",
+          "name": "Subdermal Plating",
+          "img": "icons/magic/defensive/armor-stone-skin.webp",
+          "type": "base",
+          "transfer": true,
+          "disabled": false,
+          "description": "",
+          "tint": "#ffffff",
+          "statuses": [],
+          "origin": null,
+          "sort": 0,
+          "flags": {},
+          "showIcon": 0,
+          "start": null,
+          "folder": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "system": {
+            "changes": [
+              {
+                "key": "system.attributes.ac.bonus",
+                "type": "add",
+                "value": "+1",
+                "phase": "initial",
+                "priority": null
+              }
+            ]
+          },
+          "_stats": {
+            "coreVersion": "14.367",
+            "systemId": "dnd5e",
+            "systemVersion": "6.0.6"
+          },
+          "_key": "!actors.items.effects!zGW97GVMqknXzTzh.L1ABoEitF43Clqwp.UDDJZ4YmOBocIkjd"
+        }
+      ],
+      "flags": {
+        "hardwipe-ruleset": {
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.cyberware.Item.1huA0XUSGNIusBAH"
+      },
+      "_key": "!actors.items!zGW97GVMqknXzTzh.L1ABoEitF43Clqwp"
+    },
+    {
+      "_id": "WHq1pSYnWMrF6qPO",
+      "name": "Multiattack",
+      "type": "feat",
+      "img": "icons/skills/melee/weapons-crossed-swords-black.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "effects": [],
+      "flags": {
+        "hardwipe-ruleset": {
+          "attacksPerAction": 2
+        }
+      },
+      "system": {
+        "description": {
+          "value": "<p>The tactical lead makes two attacks with its M-40 or Kiri-7, or uses Burst Fire once.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activities": {
+          "uD4Gxv9od6xK8GCk": {
+            "_id": "uD4Gxv9od6xK8GCk",
+            "type": "utility",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "units": "self",
+              "override": false
+            }
+          }
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "identifier": "multiattack",
+        "properties": []
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!actors.items!zGW97GVMqknXzTzh.WHq1pSYnWMrF6qPO"
+    }
+  ],
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!actors!zGW97GVMqknXzTzh"
+}

@@ -1,0 +1,17 @@
+{
+  "_id": "ZUiAcpMfiTKCe9ME",
+  "name": "Kang Tao",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 300000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!ZUiAcpMfiTKCe9ME"
+}

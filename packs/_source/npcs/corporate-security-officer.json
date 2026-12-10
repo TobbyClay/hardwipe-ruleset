@@ -1,0 +1,606 @@
+{
+  "_id": "edmKGB2J9pUNF7TR",
+  "name": "Corporate Security Officer",
+  "type": "npc",
+  "img": "icons/environment/people/infantry.webp",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "system": {
+    "abilities": {
+      "str": {
+        "value": 14,
+        "proficient": 0
+      },
+      "dex": {
+        "value": 14,
+        "proficient": 1
+      },
+      "con": {
+        "value": 14,
+        "proficient": 1
+      },
+      "int": {
+        "value": 11,
+        "proficient": 0
+      },
+      "wis": {
+        "value": 12,
+        "proficient": 0
+      },
+      "cha": {
+        "value": 10,
+        "proficient": 0
+      }
+    },
+    "skills": {
+      "prc": {
+        "value": 1
+      },
+      "ath": {
+        "value": 1
+      }
+    },
+    "attributes": {
+      "ac": {
+        "calc": "natural",
+        "flat": 14
+      },
+      "hp": {
+        "value": 33,
+        "max": 33,
+        "temp": null,
+        "tempmax": null,
+        "formula": "6d8 + 6"
+      },
+      "movement": {
+        "walk": "30",
+        "units": null,
+        "hover": false
+      },
+      "senses": {
+        "units": null,
+        "special": "",
+        "ranges": {
+          "darkvision": null
+        }
+      }
+    },
+    "details": {
+      "biography": {
+        "value": "<p>A badge, a pension plan and orders to keep the lobby clean. The plating under the uniform says the company expects trouble.</p><p>Installed: Subdermal Plating (AC 15 with it).</p>",
+        "public": ""
+      },
+      "alignment": "",
+      "type": {
+        "value": "humanoid",
+        "subtype": ""
+      },
+      "cr": 2,
+      "habitat": {
+        "value": [
+          {
+            "type": "urban"
+          }
+        ],
+        "custom": ""
+      }
+    },
+    "traits": {
+      "size": "med",
+      "languages": {
+        "value": [
+          "common"
+        ],
+        "custom": ""
+      }
+    },
+    "source": {
+      "custom": "Hardwipe starter compendium",
+      "rules": "2024"
+    }
+  },
+  "prototypeToken": {
+    "name": "Corporate Security Officer",
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 20,
+    "displayBars": 20,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
+    "texture": {
+      "src": "icons/environment/people/infantry.webp"
+    }
+  },
+  "items": [
+    {
+      "_id": "COpNKckKMCIzvGbp",
+      "name": "Arasaka Kiri-7 Service Pistol",
+      "type": "weapon",
+      "img": "icons/weapons/guns/gun-purple.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "system": {
+        "identified": true,
+        "quantity": 1,
+        "description": {
+          "value": "<p>The sidearm issued to every corporate guard in the district. Clean lines, a serial number on everything, and a trigger that never sticks.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Hardwipe starter compendium",
+          "rules": "2024"
+        },
+        "price": {
+          "value": 300,
+          "denomination": "gp"
+        },
+        "weight": {
+          "value": 3,
+          "units": "lb"
+        },
+        "rarity": "",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "range": {
+          "value": 30,
+          "long": 90,
+          "units": "ft",
+          "reach": null
+        },
+        "damage": {
+          "base": {
+            "number": 1,
+            "denomination": 10,
+            "bonus": "",
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "number": 1
+            }
+          },
+          "versatile": {
+            "number": null,
+            "denomination": null,
+            "bonus": "",
+            "types": [],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "type": {
+          "value": "martialR",
+          "baseItem": "pistol"
+        },
+        "properties": [
+          "fir"
+        ],
+        "mastery": "vex",
+        "proficient": null,
+        "magicalBonus": null,
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "activities": {
+          "0K54xZCcHEjVP1FF": {
+            "_id": "0K54xZCcHEjVP1FF",
+            "type": "attack",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "override": false
+            },
+            "attack": {
+              "ability": "",
+              "bonus": "",
+              "critical": {
+                "threshold": null
+              },
+              "flat": false,
+              "type": {
+                "value": "ranged",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            }
+          }
+        },
+        "identifier": "arasaka-kiri-7-service-pistol"
+      },
+      "effects": [],
+      "flags": {
+        "hardwipe-ruleset": {
+          "manufacturer": "Arasaka"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.weapons.Item.3zrdHzUgrDEyjNks"
+      },
+      "_key": "!actors.items!edmKGB2J9pUNF7TR.COpNKckKMCIzvGbp"
+    },
+    {
+      "_id": "qtR3J57yiRTNQhrn",
+      "name": "Militech Bulwark Riot Shield",
+      "type": "equipment",
+      "img": "icons/equipment/shield/heater-steel-segmented-purple.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "system": {
+        "identified": true,
+        "quantity": 1,
+        "description": {
+          "value": "<p>A ballistic composite slab with a view slit. It takes the hits so you don't, until it doesn't.</p><p>Hardwipe tracks its durability: 15 HP instead of the usual 10.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Hardwipe starter compendium",
+          "rules": "2024"
+        },
+        "price": {
+          "value": 400,
+          "denomination": "gp"
+        },
+        "weight": {
+          "value": 12,
+          "units": "lb"
+        },
+        "rarity": "",
+        "attunement": "",
+        "attuned": false,
+        "equipped": false,
+        "type": {
+          "value": "shield",
+          "baseItem": "shield"
+        },
+        "armor": {
+          "value": 2,
+          "dex": null,
+          "magicalBonus": null
+        },
+        "strength": null,
+        "properties": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "activities": {},
+        "identifier": "militech-bulwark-riot-shield"
+      },
+      "effects": [],
+      "flags": {
+        "hardwipe-ruleset": {
+          "manufacturer": "Militech",
+          "shield": {
+            "hp": 15,
+            "max": 15,
+            "broken": false
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.weapons.Item.TP3fqB2rU8vZJtBB"
+      },
+      "_key": "!actors.items!edmKGB2J9pUNF7TR.qtR3J57yiRTNQhrn"
+    },
+    {
+      "_id": "NroUqjv3vJcoO8t7",
+      "name": "Subdermal Plating",
+      "type": "equipment",
+      "img": "icons/magic/defensive/armor-stone-skin.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "system": {
+        "identified": true,
+        "quantity": 1,
+        "description": {
+          "value": "<p>Overlapping polymer scales under the skin. It itches for a week, then it stops bullets.</p><p><strong>Passive.</strong> You gain a +1 bonus to Armor Class.</p>",
+          "chat": ""
+        },
+        "source": {
+          "custom": "Hardwipe starter compendium",
+          "rules": "2024"
+        },
+        "price": {
+          "value": 500,
+          "denomination": "gp"
+        },
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "rarity": "uncommon",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "type": {
+          "value": "hardwipe-dermal",
+          "baseItem": ""
+        },
+        "armor": {
+          "value": null,
+          "dex": null,
+          "magicalBonus": null
+        },
+        "properties": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "activities": {},
+        "identifier": "subdermal-plating"
+      },
+      "effects": [
+        {
+          "_id": "UDDJZ4YmOBocIkjd",
+          "name": "Subdermal Plating",
+          "img": "icons/magic/defensive/armor-stone-skin.webp",
+          "type": "base",
+          "transfer": true,
+          "disabled": false,
+          "description": "",
+          "tint": "#ffffff",
+          "statuses": [],
+          "origin": null,
+          "sort": 0,
+          "flags": {},
+          "showIcon": 0,
+          "start": null,
+          "folder": null,
+          "duration": {
+            "value": null,
+            "units": "seconds",
+            "expiry": null,
+            "expired": false
+          },
+          "system": {
+            "changes": [
+              {
+                "key": "system.attributes.ac.bonus",
+                "type": "add",
+                "value": "+1",
+                "phase": "initial",
+                "priority": null
+              }
+            ]
+          },
+          "_stats": {
+            "coreVersion": "14.367",
+            "systemId": "dnd5e",
+            "systemVersion": "6.0.6"
+          },
+          "_key": "!actors.items.effects!edmKGB2J9pUNF7TR.NroUqjv3vJcoO8t7.UDDJZ4YmOBocIkjd"
+        }
+      ],
+      "flags": {
+        "hardwipe-ruleset": {
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.cyberware.Item.1huA0XUSGNIusBAH"
+      },
+      "_key": "!actors.items!edmKGB2J9pUNF7TR.NroUqjv3vJcoO8t7"
+    },
+    {
+      "_id": "ukiOf55qpcBuJaEB",
+      "name": "Knife",
+      "type": "weapon",
+      "img": "icons/weapons/daggers/knife-green.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "effects": [],
+      "flags": {},
+      "system": {
+        "description": {
+          "value": "",
+          "chat": ""
+        },
+        "quantity": 1,
+        "equipped": true,
+        "identified": true,
+        "range": {
+          "value": 20,
+          "long": 60,
+          "units": "ft",
+          "reach": null
+        },
+        "damage": {
+          "base": {
+            "number": 1,
+            "denomination": 4,
+            "bonus": "",
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "type": {
+          "value": "simpleM",
+          "baseItem": "dagger"
+        },
+        "properties": [
+          "fin",
+          "lgt",
+          "thr"
+        ],
+        "mastery": "nick",
+        "proficient": null,
+        "activities": {
+          "zK6Q47PcDZaAHRqo": {
+            "_id": "zK6Q47PcDZaAHRqo",
+            "type": "attack",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "override": false
+            },
+            "attack": {
+              "ability": "",
+              "bonus": "",
+              "critical": {
+                "threshold": null
+              },
+              "flat": false,
+              "type": {
+                "value": "melee",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            }
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!actors.items!edmKGB2J9pUNF7TR.ukiOf55qpcBuJaEB"
+    },
+    {
+      "_id": "bPDgAOEwLBkziMCw",
+      "name": "Multiattack",
+      "type": "feat",
+      "img": "icons/skills/melee/weapons-crossed-swords-black.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "effects": [],
+      "flags": {
+        "hardwipe-ruleset": {
+          "attacksPerAction": 2
+        }
+      },
+      "system": {
+        "description": {
+          "value": "<p>The officer makes two attacks with its Kiri-7 or Knife.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activities": {
+          "3216Dsw68T9qWqi2": {
+            "_id": "3216Dsw68T9qWqi2",
+            "type": "utility",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "units": "self",
+              "override": false
+            }
+          }
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "identifier": "multiattack",
+        "properties": []
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!actors.items!edmKGB2J9pUNF7TR.bPDgAOEwLBkziMCw"
+    }
+  ],
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!actors!edmKGB2J9pUNF7TR"
+}

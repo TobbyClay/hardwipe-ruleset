@@ -97,6 +97,56 @@
   "scripts": [
     "chat-portraits.js"
   ],
+  "packs": [
+    {
+      "name": "cyberware",
+      "label": "Hardwipe Cyberware",
+      "path": "packs/cyberware",
+      "type": "Item",
+      "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "weapons",
+      "label": "Hardwipe Weapons",
+      "path": "packs/weapons",
+      "type": "Item",
+      "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "npcs",
+      "label": "Hardwipe NPCs",
+      "path": "packs/npcs",
+      "type": "Actor",
+      "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Hardwipe",
+      "sorting": "m",
+      "color": "#1b1f2a",
+      "packs": [
+        "cyberware",
+        "weapons",
+        "npcs"
+      ]
+    }
+  ],
   "url": "https://github.com/TobbyClay/hardwipe-ruleset",
   "manifest": "https://github.com/TobbyClay/hardwipe-ruleset/releases/latest/download/module.json",
   "download": "https://github.com/TobbyClay/hardwipe-ruleset/releases/download/v0.7.51/hardwipe-ruleset-0.7.51.zip",

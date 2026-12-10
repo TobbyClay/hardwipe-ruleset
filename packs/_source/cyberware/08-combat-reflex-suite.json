@@ -1,0 +1,71 @@
+{
+  "_id": "KNkffJ9rqvDo9MPw",
+  "name": "Combat Reflex Suite",
+  "type": "equipment",
+  "img": "icons/magic/lightning/bolt-forked-blue.webp",
+  "folder": null,
+  "sort": 8015,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "identified": true,
+    "quantity": 1,
+    "description": {
+      "value": "<p>Military firmware that keeps the trigger finger a beat ahead of conscious thought.</p><p><strong>Passive.</strong> You can attack twice, instead of once, whenever you take the Attack action on your turn.</p><p>Hardwipe's Turn panel counts the second attack while the implant is installed and working.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Hardwipe starter compendium",
+      "rules": "2024"
+    },
+    "price": {
+      "value": 20000,
+      "denomination": "gp"
+    },
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "rarity": "veryRare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "type": {
+      "value": "hardwipe-nervous",
+      "baseItem": ""
+    },
+    "armor": {
+      "value": null,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {},
+    "identifier": "combat-reflex-suite"
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      },
+      "attacksPerAction": 2
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!KNkffJ9rqvDo9MPw"
+}

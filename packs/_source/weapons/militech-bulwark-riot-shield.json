@@ -1,0 +1,70 @@
+{
+  "_id": "TP3fqB2rU8vZJtBB",
+  "name": "Militech Bulwark Riot Shield",
+  "type": "equipment",
+  "img": "icons/equipment/shield/heater-steel-segmented-purple.webp",
+  "folder": "6goHyDsJAORINR8D",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "system": {
+    "identified": true,
+    "quantity": 1,
+    "description": {
+      "value": "<p>A ballistic composite slab with a view slit. It takes the hits so you don't, until it doesn't.</p><p>Hardwipe tracks its durability: 15 HP instead of the usual 10.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Hardwipe starter compendium",
+      "rules": "2024"
+    },
+    "price": {
+      "value": 400,
+      "denomination": "gp"
+    },
+    "weight": {
+      "value": 12,
+      "units": "lb"
+    },
+    "rarity": "",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "type": {
+      "value": "shield",
+      "baseItem": "shield"
+    },
+    "armor": {
+      "value": 2,
+      "dex": null,
+      "magicalBonus": null
+    },
+    "strength": null,
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {},
+    "identifier": "militech-bulwark-riot-shield"
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "manufacturer": "Militech",
+      "shield": {
+        "hp": 15,
+        "max": 15,
+        "broken": false
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!TP3fqB2rU8vZJtBB"
+}
