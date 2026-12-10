@@ -1,0 +1,94 @@
+{
+  "folder": "2tZRkZRg5tXGtdaC",
+  "name": "\"Atlas Frame\" Siege Legs",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/9/96/ReinforcedMuscles.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Titanium-reinforced hydraulics built for unstoppable assault. You gain:</p><ul><li><strong>Unstoppable Advance:</strong> You cannot be slowed, restrained, or have your movement reduced by any means. Difficult terrain doesn't affect you. You can move through enemy spaces as if they were difficult terrain, and when you do, they must succeed on a DC 16 Str save or be knocked prone.</li><li><strong>Earthquake Stomp (1/Short Rest):</strong> As an action, you can stomp the ground. All creatures of your choice within 20 ft. must succeed on a DC 17 Str save or take 6d10 bludgeoning damage, be knocked prone, and have their speed reduced to 0 until the end of their next turn. All cover and objects in the area are destroyed. After using this feature, your next Power weapon attack this turn deals double damage.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-legs",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "mrn1mfKZleYzlzrX",
+  "sort": 0,
+  "_key": "!items!mrn1mfKZleYzlzrX"
+}

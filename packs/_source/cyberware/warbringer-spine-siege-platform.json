@@ -1,0 +1,183 @@
+{
+  "folder": "LuoJR8v5biIGrBgo",
+  "name": "\"Warbringer Spine\" Siege Platform",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/3/34/BoneMarrowCells.png",
+  "system": {
+    "activities": {
+      "97BWkat049U1XR9m": {
+        "type": "save",
+        "_id": "97BWkat049U1XR9m",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "circle",
+            "size": "10",
+            "count": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 3,
+              "denomination": 10,
+              "bonus": "",
+              "types": [
+                "bludgeoning"
+              ],
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "16"
+          }
+        },
+        "name": "Overwhelming Force"
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Military-grade stabilization for maximum firepower. You gain:</p><ul><li><p><strong>Siege Mode (Bonus Action):</strong> You deploy micro-spikes into the ground and activate full stabilization. While in Siege Mode:</p><ul><li>You cannot be moved, knocked prone, or grappled by any means</li><li>You have resistance to all damage</li><li>Your Power weapon attacks deal double damage</li><li>You can make one additional Power weapon attack as a bonus action on each of your turns</li></ul><p> You can end Siege Mode as a bonus action. While in Siege Mode, your speed is 0 and you cannot take reactions. You can use Siege Mode a number of times equal to your proficiency bonus per long rest, each use lasting up to 1 minute.</p></li><li><strong>Overwhelming Force:</strong> When you destroy an object or cover with a Power weapon, all creatures within 15 ft. of it must succeed on a DC 16 Str save or take 3d10 bludgeoning damage and be knocked prone.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-spine",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {},
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "kUpA3qqFFwV6ekce",
+  "sort": 0,
+  "_key": "!items!kUpA3qqFFwV6ekce"
+}

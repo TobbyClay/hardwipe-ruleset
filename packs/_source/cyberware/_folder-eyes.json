@@ -1,0 +1,17 @@
+{
+  "_id": "Tu4xCa7pwnl2OUfC",
+  "name": "Eyes",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 700000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!Tu4xCa7pwnl2OUfC"
+}

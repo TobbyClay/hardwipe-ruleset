@@ -1,0 +1,176 @@
+{
+  "folder": "VgGVDz6qnDXKT8JI",
+  "name": "\"Sandevistan Mk.0.5\" Time Dilation System",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/a/ad/OilDispenser.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Military-grade combat reflex enhancement that slows your perception of time. You gain:</p><ul><li><p><strong>Time Dilation (1/Long Rest):</strong> As a bonus action, you can activate the Sandevistan for 1 minute. While active:</p><ul><li>You automatically go first in initiative</li><li>You can take one additional action on each of your turns</li><li>You have advantage on all attack rolls and Dex saves</li><li>Opportunity attacks against you have disadvantage</li><li>You can use one Crew Maneuver per turn without it requiring a reaction</li></ul><p> After the effect ends, you suffer one level of exhaustion (removed on short rest).</p></li><li><strong>Perfect Reflexes (Passive):</strong> You can't be surprised, and you have advantage on initiative rolls even when not using Time Dilation.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "veryRare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-nervous",
+      "baseItem": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Crowd Sync Node “Social Autopilot” (Copy) (Copy)",
+      "img": "https://static.wikia.nocookie.net/cyberpunk/images/a/ad/OilDispenser.png",
+      "origin": null,
+      "_id": "IrBzWq7HQdCWGcqv",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.dnd5e.initiativeDisadv",
+            "value": "+1",
+            "priority": 20,
+            "type": "add",
+            "phase": "initial",
+            "_id": "wY5AEXg0q4lyI7Na",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "item": "Compendium.world.cyberpunk-items.Item.5AhXjzymDk7r08SE"
+        }
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {
+            "statuses": []
+          }
+        },
+        "dae": {
+          "disableCondition": "",
+          "stackable": "noneName",
+          "showIcon": false,
+          "disableIncapacitated": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        },
+        "ActiveAuras": {
+          "isAura": false,
+          "aura": "All",
+          "nameOverride": "",
+          "radius": "",
+          "alignment": "",
+          "type": "",
+          "customCheck": "",
+          "ignoreSelf": false,
+          "height": false,
+          "hidden": false,
+          "displayTemp": false,
+          "hostile": false,
+          "onlyOnce": false,
+          "wallsBlock": "system",
+          "statuses": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!AlQtYgId4SX8weXS.IrBzWq7HQdCWGcqv"
+    }
+  ],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "AlQtYgId4SX8weXS",
+  "sort": 0,
+  "_key": "!items!AlQtYgId4SX8weXS"
+}

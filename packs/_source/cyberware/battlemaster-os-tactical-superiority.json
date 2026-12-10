@@ -1,0 +1,168 @@
+{
+  "folder": "psLdzllWoVlI08dN",
+  "name": "\"Battlemaster OS\" Tactical Superiority",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/c/ce/BiotechSigma.png",
+  "system": {
+    "activities": {
+      "NsScKGTtEz0O30Vj": {
+        "type": "damage",
+        "_id": "NsScKGTtEz0O30Vj",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": []
+        },
+        "name": "Maneuver"
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": "4"
+    },
+    "description": {
+      "value": "<p>Advanced combat algorithms provide tactical options. You gain:</p><ul><li><strong>Superiority Dice:</strong> You have four d10 superiority dice. When you expend a die, it's gone until you finish a short or long rest.</li><li><strong>Tactical Maneuvers:</strong> You learn four maneuvers from the Battlemaster Fighter list (Precision Attack, Riposte, Disarming Attack, Trip Attack, Menacing Attack, Commander's Strike, etc.). You can use these maneuvers in combat by expending superiority dice.</li><li><strong>Combat Analysis:</strong> As a bonus action, you can analyze one creature you can see within 60 ft. Until the end of your next turn, you and all allies have advantage on attacks against that creature, and you learn its AC, current HP, and any damage vulnerabilities or resistances.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-brain",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "JvpnejGubMAdy683",
+  "sort": 0,
+  "_key": "!items!JvpnejGubMAdy683"
+}

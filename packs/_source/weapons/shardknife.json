@@ -1,0 +1,175 @@
+{
+  "folder": "P0grKKPwvzlSnbJZ",
+  "name": "Shardknife",
+  "type": "weapon",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/2/25/Knife_Military.png",
+  "system": {
+    "activities": {
+      "5YfNwRrl4DIpqTLK": {
+        "_id": "5YfNwRrl4DIpqTLK",
+        "type": "attack",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "attack": {
+          "critical": {},
+          "flat": false,
+          "type": {}
+        },
+        "damage": {
+          "critical": {},
+          "includeBase": true,
+          "parts": []
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p><strong>Upload Spike:</strong> On a hit, you embed a data-shard until the start of your next turn. The next <strong>Quickhack</strong> cast against that target before then gets one benefit (caster’s choice): <strong>+1 to spell save DC</strong> <em>or</em> <strong>+1 to the spell attack roll</strong>.</p><p><strong>Lag Spike Sweet Spot:</strong> If you use <strong>Lag Spike</strong> on a shard-embedded target, the reaction attack granted by Lag Spike is made with <strong>advantage</strong></p><p></p><p><strong>MASTERY</strong></p><p><strong>Slow:</strong> On a hit, the target’s speed is reduced by <strong>10 ft</strong> until the start of your next turn.</p>",
+      "chat": ""
+    },
+    "identifier": "mono-serration-katana",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "ammunition": {},
+    "armor": {},
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        },
+        "number": 1,
+        "denomination": 6,
+        "bonus": ""
+      },
+      "versatile": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "properties": [
+      "fin",
+      "lgt",
+      "thr"
+    ],
+    "proficient": 1,
+    "range": {
+      "units": "ft",
+      "reach": 5,
+      "value": null,
+      "long": null
+    },
+    "type": {
+      "value": "martialM",
+      "baseItem": "longsword"
+    },
+    "mastery": "slow"
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "pZpYIhr4g1OOj7R4",
+  "sort": 0,
+  "_key": "!items!pZpYIhr4g1OOj7R4"
+}

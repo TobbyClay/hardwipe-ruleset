@@ -1,0 +1,196 @@
+{
+  "folder": "phMNl6dEyPHrJFws",
+  "name": "IEC \"Ghost Wire\" Neural Rifle ⚡",
+  "type": "weapon",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/f/f0/Masamune_Default.png",
+  "system": {
+    "activities": {
+      "uYUj0VzeD4eMIuYa": {
+        "_id": "uYUj0VzeD4eMIuYa",
+        "type": "attack",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "attack": {
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {
+            "value": "",
+            "classification": ""
+          },
+          "ability": "",
+          "bonus": ""
+        },
+        "damage": {
+          "critical": {
+            "bonus": ""
+          },
+          "includeBase": true,
+          "parts": []
+        },
+        "name": ""
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<div><div><p><strong>Daemon Upload Shot:</strong> When you hit a creature with this weapon, you can cast a Quickhack targeting that creature as a bonus action (if you haven't already used your bonus action this turn). The Quickhack's range is extended to match the range of your shot, and the target has disadvantage on the first save against it.</p></div></div><div><div><p><strong>Neural Feedback Loop:</strong> When a creature fails a save against your Quickhack while affected by Daemon Upload Shot, you immediately learn its current HP, AC, and damage vulnerabilities/resistances. Additionally, your next attack against that creature before the end of your next turn deals an extra 2d6 psychic damage.</p></div></div><div><div><p><strong>Crew Sync - System Cascade:</strong> When you use Daemon Upload Shot and the target fails their save, allies can use <strong>Dead Drop Protocol</strong> as a free action. If they plant or interact with an object near the affected target, the target doesn't notice (auto-fails Perception checks against the action).</p></div></div>",
+      "chat": ""
+    },
+    "identifier": "weapon",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "ammunition": {},
+    "armor": {},
+    "damage": {
+      "base": {
+        "types": [
+          "piercing"
+        ],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        },
+        "number": 1,
+        "denomination": 10,
+        "bonus": "3"
+      },
+      "versatile": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "properties": [],
+    "proficient": 1,
+    "range": {
+      "units": "ft",
+      "value": null,
+      "long": null,
+      "reach": null
+    },
+    "type": {
+      "value": "martialR",
+      "baseItem": "handcrossbow"
+    },
+    "mastery": ""
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "manufacturer": "IEC"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "wbcZhRvoGjIK7gc6",
+  "sort": 0,
+  "_key": "!items!wbcZhRvoGjIK7gc6"
+}

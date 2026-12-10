@@ -1,0 +1,94 @@
+{
+  "folder": "2tZRkZRg5tXGtdaC",
+  "name": "Parkour Myomers",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/6/65/JenkinsTendons.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Your legs are tuned for the city’s worst geometry. You ignore <strong>difficult terrain</strong> caused by rubble, crowds, broken flooring, rain-slick surfaces, and cluttered interiors.</p><p>You also have expertise on <strong>Machine Understanding (Wis)</strong> checks to pick safe routes, spot camera blind-walk paths, or improvise an escape line (fire stairs, maintenance ladders, service ducts).</p><p>Your long jump and high jump distances increase by <strong>1</strong><strong>0 ft</strong></p>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Starting equipment"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-legs",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "SpTLaSUquNLuJTs8",
+  "sort": 0,
+  "_key": "!items!SpTLaSUquNLuJTs8"
+}

@@ -1,0 +1,176 @@
+{
+  "folder": "P0grKKPwvzlSnbJZ",
+  "name": "\"Scalpel\" Surgical Precision Katana",
+  "type": "weapon",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/2/25/Katana_Neon_03.png",
+  "system": {
+    "activities": {
+      "5YfNwRrl4DIpqTLK": {
+        "_id": "5YfNwRrl4DIpqTLK",
+        "type": "attack",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "attack": {
+          "critical": {},
+          "flat": false,
+          "type": {}
+        },
+        "damage": {
+          "critical": {},
+          "includeBase": true,
+          "parts": []
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p><strong>Anatomical Strike (Passive):</strong> You have advantage on attack rolls against creatures that are below half their maximum HP. When you hit such a creature, you can choose one:</p><ul><li>They have disadvantage on attack rolls until the end of their next turn</li><li>Their speed is reduced to 0 until the end of their next turn</li><li>They can't take reactions until the end of their next turn</li></ul><p><strong>Execute (1/Short Rest):</strong> When you hit a creature that is below 25% of its maximum HP, you can attempt an execution. The target must make a DC 17 Con save. On a failure, they are reduced to 0 HP. On a success, they take an extra 6d8 slashing damage.If you succesfully kill a creature with this feature, you regain its use.</p><p><strong>Bleeding Edge (Passive):</strong> Whenever you deal damage with this weapon, the target bleeds. At the start of each of their turns, they take 1d6 slashing damage. This effect stacks - if you hit them again, the bleeding increases by 1d6 (max 5d6). The bleeding stops if they receive magical healing or if someone uses an action to staunch the wounds (DC 13 Medicine check).</p><p><strong>Crew Hook:</strong> When you successfully Execute a target, all allies within 30 ft. gain advantage on their next attack roll.</p>",
+      "chat": ""
+    },
+    "identifier": "mono-serration-katana",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "ammunition": {},
+    "armor": {},
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        },
+        "number": 1,
+        "denomination": 10,
+        "bonus": ""
+      },
+      "versatile": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        },
+        "number": 1,
+        "denomination": null,
+        "bonus": ""
+      }
+    },
+    "properties": [
+      "fin",
+      "lgt",
+      "ver"
+    ],
+    "proficient": 1,
+    "range": {
+      "units": "ft",
+      "reach": null
+    },
+    "type": {
+      "value": "martialM",
+      "baseItem": "longsword"
+    },
+    "mastery": "slow"
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "as5np9M1A2KdMA6v",
+  "sort": 0,
+  "_key": "!items!as5np9M1A2KdMA6v"
+}

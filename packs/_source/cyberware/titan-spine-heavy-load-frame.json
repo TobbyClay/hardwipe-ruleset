@@ -1,0 +1,94 @@
+{
+  "folder": "LuoJR8v5biIGrBgo",
+  "name": "\"Titan Spine\" Heavy Load Frame",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/3/34/BoneMarrowCells.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Reinforced vertebrae and power distribution for heavy weapons. You gain:</p><ul><li><strong>Heavy Weapons Platform:</strong> You can wield two-handed weapons in one hand (they still count as two-handed for damage dice purposes). When you make an attack with a Power weapon while not moving, you can brace as a free action - you gain +2 AC until the start of your next turn, and your Power weapon attack deals an extra 2d6 damage.</li><li><strong>Immovable Anchor:</strong> You have advantage on checks and saves to resist being moved, knocked prone, or grappled. Your carrying capacity doubles, and you can drag or carry creatures/objects up to one size larger than you without speed penalty.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-spine",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "5ZYQrAglFcb2VmAE",
+  "sort": 0,
+  "_key": "!items!5ZYQrAglFcb2VmAE"
+}

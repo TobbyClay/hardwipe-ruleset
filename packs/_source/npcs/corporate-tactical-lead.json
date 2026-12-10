@@ -1,0 +1,869 @@
+{
+  "_id": "zGW97GVMqknXzTzh",
+  "name": "Corporate Tactical Lead",
+  "type": "npc",
+  "img": "icons/environment/people/infantry-armored.webp",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "system": {
+    "abilities": {
+      "str": {
+        "value": 14,
+        "proficient": 0
+      },
+      "dex": {
+        "value": 16,
+        "proficient": 1
+      },
+      "con": {
+        "value": 14,
+        "proficient": 0
+      },
+      "int": {
+        "value": 12,
+        "proficient": 0
+      },
+      "wis": {
+        "value": 14,
+        "proficient": 1
+      },
+      "cha": {
+        "value": 12,
+        "proficient": 0
+      }
+    },
+    "skills": {
+      "prc": {
+        "value": 2
+      },
+      "ath": {
+        "value": 1
+      },
+      "ins": {
+        "value": 1
+      }
+    },
+    "attributes": {
+      "ac": {
+        "calc": "natural",
+        "flat": 16
+      },
+      "hp": {
+        "value": 78,
+        "max": 78,
+        "temp": null,
+        "tempmax": null,
+        "formula": "12d8 + 24"
+      },
+      "movement": {
+        "walk": "30",
+        "units": null,
+        "hover": false
+      },
+      "senses": {
+        "units": null,
+        "special": "",
+        "ranges": {
+          "darkvision": null
+        }
+      }
+    },
+    "details": {
+      "biography": {
+        "value": "<p>The one who walks in after the door is breached. Military reflexes in a corporate suit.</p><p>Installed: Reflex Governor, “Ranger Glass” Ballistic Readout and Recoil Counterweight Spine.</p>",
+        "public": ""
+      },
+      "alignment": "",
+      "type": {
+        "value": "humanoid",
+        "subtype": ""
+      },
+      "cr": 5,
+      "habitat": {
+        "value": [
+          {
+            "type": "urban"
+          }
+        ],
+        "custom": ""
+      }
+    },
+    "traits": {
+      "size": "med",
+      "languages": {
+        "value": [
+          "common"
+        ],
+        "custom": ""
+      }
+    },
+    "source": {
+      "custom": "Hardwipe starter compendium",
+      "rules": "2024"
+    }
+  },
+  "prototypeToken": {
+    "name": "Corporate Tactical Lead",
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 20,
+    "displayBars": 20,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
+    "texture": {
+      "src": "icons/environment/people/infantry-armored.webp"
+    }
+  },
+  "items": [
+    {
+      "folder": null,
+      "name": "Militech “Rail Choir” Coil Rifle",
+      "type": "weapon",
+      "img": "https://static.wikia.nocookie.net/cyberpunk/images/1/17/Hercules_Prototype.png",
+      "system": {
+        "activities": {
+          "uYUj0VzeD4eMIuYa": {
+            "_id": "uYUj0VzeD4eMIuYa",
+            "type": "attack",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "override": false,
+              "condition": ""
+            },
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "contiguous": false,
+                "units": "ft",
+                "type": ""
+              },
+              "affects": {
+                "choice": false,
+                "type": ""
+              },
+              "override": false,
+              "prompt": true
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": [],
+              "max": ""
+            },
+            "visibility": {
+              "level": {
+                "min": null,
+                "max": null
+              },
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false,
+              "identifier": ""
+            },
+            "attack": {
+              "critical": {
+                "threshold": null
+              },
+              "flat": false,
+              "type": {
+                "value": "",
+                "classification": ""
+              },
+              "ability": "",
+              "bonus": ""
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            },
+            "name": ""
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "description": {
+          "value": "<p><strong>Overpenetrate (1/turn):</strong> If your attack roll hits and exceeds the target’s AC by <strong>5 or more</strong>, you can choose a second creature directly behind the first within <strong>20 ft</strong> along the shot line. The second creature takes <strong>half</strong> the attack’s damage (same damage type), no extra attack roll.</p><p><strong>Crew Sync:</strong> During <strong>Entry Stack</strong>, the overpenetrate threshold drops to <strong>exceed AC by 2</strong>.</p>",
+          "chat": ""
+        },
+        "identifier": "weapon",
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "ep"
+        },
+        "rarity": "common",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "crew": {
+          "value": []
+        },
+        "ammunition": {},
+        "armor": {},
+        "damage": {
+          "base": {
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            },
+            "number": 1,
+            "denomination": 10,
+            "bonus": ""
+          },
+          "versatile": {
+            "types": [],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "properties": [],
+        "proficient": 1,
+        "range": {
+          "units": "ft",
+          "value": null,
+          "long": null,
+          "reach": null
+        },
+        "type": {
+          "value": "martialR",
+          "baseItem": "handcrossbow"
+        },
+        "mastery": ""
+      },
+      "effects": [],
+      "flags": {
+        "LocknKey": {
+          "PickPocketDCFlag": "0",
+          "IDKeysFlag": "",
+          "RemoveKeyonUseFlag": false,
+          "LPFormulaFlag": "",
+          "LPFormulaOverrideFlag": false,
+          "LBFormulaFlag": "",
+          "LBFormulaOverrideFlag": false,
+          "ReplacementItemFlag": ""
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        },
+        "hardwipe-ruleset": {
+          "manufacturer": "Militech"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.weapons.Item.Y41mlGsqZPusabn0"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "aup8PQ0ej99Y4IEF",
+      "sort": 0,
+      "_key": "!actors.items!zGW97GVMqknXzTzh.aup8PQ0ej99Y4IEF"
+    },
+    {
+      "folder": null,
+      "name": "Arasaka “Viper” Power Pistol",
+      "type": "weapon",
+      "img": "https://static.wikia.nocookie.net/cyberpunk/images/2/2b/Nue_Tamayura_2077.png",
+      "system": {
+        "activities": {
+          "uYUj0VzeD4eMIuYa": {
+            "_id": "uYUj0VzeD4eMIuYa",
+            "type": "attack",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "override": false,
+              "condition": ""
+            },
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "contiguous": false,
+                "units": "ft",
+                "type": ""
+              },
+              "affects": {
+                "choice": false,
+                "type": ""
+              },
+              "override": false,
+              "prompt": true
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": [],
+              "max": ""
+            },
+            "visibility": {
+              "level": {
+                "min": null,
+                "max": null
+              },
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false,
+              "identifier": ""
+            },
+            "attack": {
+              "critical": {
+                "threshold": null
+              },
+              "flat": false,
+              "type": {
+                "value": "",
+                "classification": ""
+              },
+              "ability": "",
+              "bonus": ""
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            },
+            "name": ""
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "description": {
+          "value": "<p><strong>Recoil Rhythm:</strong> If you hit a creature, your next attack with this weapon against the same creature before the end of your next turn gains <strong>+2 to hit</strong> (you pull the recoil in).</p><p><strong>Crew Sync:</strong> If you perform a <strong>Entry Stack</strong>, you can make an extra attack against a creature within 5 ft. of your first target in the room.</p>",
+          "chat": ""
+        },
+        "identifier": "weapon",
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "ep"
+        },
+        "rarity": "common",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "crew": {
+          "value": []
+        },
+        "ammunition": {},
+        "armor": {},
+        "damage": {
+          "base": {
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            },
+            "number": 1,
+            "denomination": 8,
+            "bonus": ""
+          },
+          "versatile": {
+            "types": [],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "properties": [],
+        "proficient": 1,
+        "range": {
+          "units": "ft",
+          "value": null,
+          "long": null,
+          "reach": null
+        },
+        "type": {
+          "value": "martialR",
+          "baseItem": "handcrossbow"
+        },
+        "mastery": ""
+      },
+      "effects": [],
+      "flags": {
+        "LocknKey": {
+          "PickPocketDCFlag": "0",
+          "IDKeysFlag": "",
+          "RemoveKeyonUseFlag": false,
+          "LPFormulaFlag": "",
+          "LPFormulaOverrideFlag": false,
+          "LBFormulaFlag": "",
+          "LBFormulaOverrideFlag": false,
+          "ReplacementItemFlag": ""
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        },
+        "hardwipe-ruleset": {
+          "manufacturer": "Arasaka"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.weapons.Item.O6Ri5Aeaqbjhjdo8"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "FBSfhHe45Yg7Bgdo",
+      "sort": 0,
+      "_key": "!actors.items!zGW97GVMqknXzTzh.FBSfhHe45Yg7Bgdo"
+    },
+    {
+      "folder": null,
+      "name": "Reflex Governor",
+      "type": "equipment",
+      "img": "https://static.wikia.nocookie.net/cyberpunk/images/0/03/DetectorRush.png",
+      "system": {
+        "activities": {},
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "description": {
+          "value": "<p>Your body stops wasting time on panic. <strong>When you roll initiative</strong>, you can choose to go after any ally you can see (your initiative becomes 1 lower than theirs). In addition, the first time each combat you would make a check at disadvantage due to being <strong>frightened or affected by a quickhack</strong>, you can ignore that disadvantage.</p>",
+          "chat": ""
+        },
+        "identifier": "equipment",
+        "source": {
+          "revision": 1,
+          "rules": "2024",
+          "custom": "Hardwipe · Starting equipment"
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "ep"
+        },
+        "rarity": "common",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "crew": {
+          "value": []
+        },
+        "armor": {
+          "value": null,
+          "dex": null
+        },
+        "proficient": null,
+        "properties": [],
+        "strength": null,
+        "type": {
+          "value": "hardwipe-nervous",
+          "baseItem": ""
+        }
+      },
+      "effects": [],
+      "flags": {
+        "LocknKey": {
+          "PickPocketDCFlag": "0",
+          "IDKeysFlag": "",
+          "RemoveKeyonUseFlag": false,
+          "LPFormulaFlag": "",
+          "LPFormulaOverrideFlag": false,
+          "LBFormulaFlag": "",
+          "LBFormulaOverrideFlag": false,
+          "ReplacementItemFlag": ""
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        },
+        "hardwipe-ruleset": {
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.cyberware.Item.vOUrtSQ4JitZkb2Q"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "rqNUrT08syXNHrno",
+      "sort": 0,
+      "_key": "!actors.items!zGW97GVMqknXzTzh.rqNUrT08syXNHrno"
+    },
+    {
+      "folder": null,
+      "name": "“Ranger Glass” Ballistic Readout",
+      "type": "equipment",
+      "img": "https://static.wikia.nocookie.net/cyberpunk/images/5/54/KiroshiOpticsHunter.png",
+      "system": {
+        "activities": {},
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "description": {
+          "value": "<p>Your optics show recoil arcs, ricochet angles, and breach points. When you make an attack with a <strong>Power weapon</strong>, you can choose to make it as a <strong>Breach Attack</strong>: you don’t deal extra damage, but if you hit, you may <strong>destroy</strong> one piece of flimsy cover the target is using (glass, drywall, cheap furniture, partitions) or punch a <strong>man-sized hole</strong> in it (GM call).<br /></p><p><strong>Once per round</strong>, if you participate in Entry Stack, you can treat your breach shot as “perfectly timed”: your ally’s reaction attack from the breach gains <strong>+1d4</strong> to hit (you’re calling the moment).</p>",
+          "chat": ""
+        },
+        "identifier": "equipment",
+        "source": {
+          "revision": 1,
+          "rules": "2024",
+          "custom": "Hardwipe · Starting equipment"
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "ep"
+        },
+        "rarity": "uncommon",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "crew": {
+          "value": []
+        },
+        "armor": {
+          "value": null,
+          "dex": null
+        },
+        "proficient": null,
+        "properties": [],
+        "strength": null,
+        "type": {
+          "value": "hardwipe-eyes",
+          "baseItem": ""
+        }
+      },
+      "effects": [],
+      "flags": {
+        "LocknKey": {
+          "PickPocketDCFlag": "0",
+          "IDKeysFlag": "",
+          "RemoveKeyonUseFlag": false,
+          "LPFormulaFlag": "",
+          "LPFormulaOverrideFlag": false,
+          "LBFormulaFlag": "",
+          "LBFormulaOverrideFlag": false,
+          "ReplacementItemFlag": ""
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        },
+        "hardwipe-ruleset": {
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.cyberware.Item.OMa3vP9J3ecvR5Vo"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "ulRhkA3FPOBS39SG",
+      "sort": 0,
+      "_key": "!actors.items!zGW97GVMqknXzTzh.ulRhkA3FPOBS39SG"
+    },
+    {
+      "folder": null,
+      "name": "Recoil Counterweight Spine",
+      "type": "equipment",
+      "img": "https://static.wikia.nocookie.net/cyberpunk/images/2/22/NoPainNoGain.png",
+      "system": {
+        "activities": {},
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "description": {
+          "value": "<p>When you use a <strong>Power weapon</strong>, you can choose to engage counterweight compensation. If you do, you gain one of the following:</p><p><strong>If you're wielding a ranged weapon,</strong> you can make that attack <strong>even while adjacent to an enemy</strong> without suffering disadvantage for being in close quarters (you’re braced and stabilized). </p><p><strong>If you're wielding a melee weapon, </strong>you can engage the counterweights forward, and suffer a -5 penalty to the attack roll, but gain a +10 to damage.</p><p>The tradeoff is loud and clunky: until the start of your next turn, your speed is reduced by <strong>10 ft</strong>, and you can’t take the <strong>Hide</strong> action.</p>",
+          "chat": ""
+        },
+        "identifier": "equipment",
+        "source": {
+          "revision": 1,
+          "rules": "2024",
+          "custom": "Hardwipe · Starting equipment"
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "ep"
+        },
+        "rarity": "uncommon",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "crew": {
+          "value": []
+        },
+        "armor": {
+          "value": null,
+          "dex": null
+        },
+        "proficient": null,
+        "properties": [],
+        "strength": null,
+        "type": {
+          "value": "hardwipe-spine",
+          "baseItem": ""
+        }
+      },
+      "effects": [],
+      "flags": {
+        "LocknKey": {
+          "PickPocketDCFlag": "0",
+          "IDKeysFlag": "",
+          "RemoveKeyonUseFlag": false,
+          "LPFormulaFlag": "",
+          "LPFormulaOverrideFlag": false,
+          "LBFormulaFlag": "",
+          "LBFormulaOverrideFlag": false,
+          "ReplacementItemFlag": ""
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        },
+        "hardwipe-ruleset": {
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.cyberware.Item.ilA6RXrOzxncP38h"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "afAYc5GeOvZwNB0b",
+      "sort": 0,
+      "_key": "!actors.items!zGW97GVMqknXzTzh.afAYc5GeOvZwNB0b"
+    },
+    {
+      "_id": "WHq1pSYnWMrF6qPO",
+      "name": "Multiattack",
+      "type": "feat",
+      "img": "icons/skills/melee/weapons-crossed-swords-black.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "effects": [],
+      "flags": {
+        "hardwipe-ruleset": {
+          "attacksPerAction": 2
+        }
+      },
+      "system": {
+        "description": {
+          "value": "<p>The tactical lead makes two attacks with its Rail Choir or Viper.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activities": {
+          "uD4Gxv9od6xK8GCk": {
+            "_id": "uD4Gxv9od6xK8GCk",
+            "type": "utility",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "units": "self",
+              "override": false
+            }
+          }
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "identifier": "multiattack",
+        "properties": []
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!actors.items!zGW97GVMqknXzTzh.WHq1pSYnWMrF6qPO"
+    }
+  ],
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!actors!zGW97GVMqknXzTzh"
+}

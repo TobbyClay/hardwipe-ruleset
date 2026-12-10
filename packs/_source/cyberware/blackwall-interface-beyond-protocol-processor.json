@@ -1,0 +1,94 @@
+{
+  "folder": "psLdzllWoVlI08dN",
+  "name": "\"Blackwall Interface\" Beyond-Protocol Processor",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/d/df/CamilloRamManager.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Your brain can touch the edge of the Blackwall and survive. You gain:</p><ul><li><strong>Master Netrunner:</strong> You gain expertise in Netrunning (Int). When you cast a Quickhack, you can choose to ignore any material components it requires. Additionally, you can cast Quickhacks through any electronic device you can see (cameras, speakers, screens) within 120 ft., extending your range.</li><li><strong>Daemon Cascade (1/Long Rest):</strong> When you cast a Quickhack of 5th level or lower, you can trigger a cascade. The Quickhack affects up to 3 targets instead of 1 (all within 30 ft. of each other). Each target makes their save separately. After using this feature, you can't cast Quickhacks of that level or higher until you finish a short rest.</li><li><strong>ICE Breaker:</strong> You can cast <em>Counterspell</em> and <em>Dispel Magic</em> (targeting only technological effects) at will without expending spell slots. When you successfully counter or dispel a Quickhack, you learn the caster's location and can immediately cast one Quickhack of your choice targeting them (this doesn't use your reaction or action).</li><li><strong>Neural Fortress:</strong> You have advantage on all saves against Quickhacks. When you succeed on a save against a Quickhack, you can use your reaction to reflect it back at the caster. They must make the save against their own Quickhack.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-brain",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "Yhy7MwKzLRQIPSgP",
+  "sort": 0,
+  "_key": "!items!Yhy7MwKzLRQIPSgP"
+}

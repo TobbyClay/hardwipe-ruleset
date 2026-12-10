@@ -2,6 +2,7 @@
 // - module.json parses, and every file it lists exists.
 // - Every language file it lists parses, and no key is also the start of another key: Foundry nests dotted keys, so
 //   "A.B" next to "A.B.c" makes it drop the whole file and every string shows as its key.
+// - Every pack it lists is compiled and has its JSON sources.
 // - Every module path written in the scripts (modules/hardwipe-ruleset/... or modules/${MODULE_ID}/...) exists.
 // File names are compared exactly, case included: Foundry servers on Linux are case-sensitive even when the
 // computer the module was written on is not.
@@ -46,6 +47,12 @@ if (manifest) {
     ...(manifest.languages ?? []).map(language => language.path)
   ];
   for (const path of listed) if (!existsExact(path)) problems.push(`module.json lists ${path}, which does not exist`);
+
+  // A pack needs its compiled LevelDB folder (what Foundry loads) and its JSON sources (what the repository edits).
+  for (const pack of manifest.packs ?? []) {
+    if (!existsExact(`${pack.path}/CURRENT`)) problems.push(`pack ${pack.name}: ${pack.path} is not a compiled pack (run npm run packs)`);
+    if (!existsExact(`packs/_source/${pack.name}`)) problems.push(`pack ${pack.name}: packs/_source/${pack.name} is missing`);
+  }
 
   for (const { path } of manifest.languages ?? []) {
     const strings = existsExact(path) ? readJSON(path) : null;
