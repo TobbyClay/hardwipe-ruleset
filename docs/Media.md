@@ -322,6 +322,8 @@ Captured on **2026-10-21** in the disposable QA world, as the QA Player: one liv
 | Published file | Subject |
 | --- | --- |
 | [weapon-makers.webp](media/weapon-makers.webp) | Unbranded, Arasaka, Militech, Kang Tao, Tsunami Defense Systems, Budget Arms, Malorian Arms, Constitutional Arms, Techtronika, PALE, ???? and Maelstrom. |
+| [weapon-makers-new.webp](media/weapon-makers-new.webp) | The twelve makers added in 0.7.52, one confirmed hit each, drawn by the module's own card code and styles in Chromium, outside Foundry (0.7.52, 2026-12-14). |
+| [maker-lines.webp](media/maker-lines.webp) | Twelve different takes on makers' cards, one confirmed hit each, drawn by the module's own card code and styles in Chromium, outside Foundry (0.7.52, 2026-12-14). |
 
 ## Legendary card capture
 

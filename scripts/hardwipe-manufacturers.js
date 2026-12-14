@@ -1,14 +1,19 @@
 import { MODULE_ID, escapeHTML } from "./hardwipe-state.js";
 import { hashSeed, seededRandom } from "./hardwipe-eye.js";
 import { rerenderCards } from "./hardwipe-attack-cards.js";
+import { LINES, NEW_BRANDS, PALE_HANDS } from "./hardwipe-maker-lines.js";
 
 /**
  * Manufacturers: an item's maker, set on its Details tab. A weapon from a known maker gets that maker's attack
  * card (the bar and wordmark, an emblem, the title's type, a serial plate); a maker without a style keeps the base
  * card with its name on the bar; an unbranded weapon keeps the base card. The outcome colours never change.
  * Makers come from Cyberpunk 2077 and Cyberpunk RED, plus the campaign's own: PALE, ???? and Maelstrom.
+ * A styled maker can also come in other cards, picked per weapon under Card (hardwipe-maker-lines.js): its lines,
+ * the same card in another dress, and its takes, the card rebuilt around another idea of the maker. Empty is the
+ * maker's own card.
  */
 const FLAG = "manufacturer";
+const LINE_FLAG = "makerLine";
 const SHEET_TYPES = new Set(["weapon", "equipment", "consumable", "tool"]);
 const CLASSES = ["hardwipe-branded", "hw-mfr-clean", "hw-mfr-damaged"];
 
@@ -16,9 +21,10 @@ const CLASSES = ["hardwipe-branded", "hw-mfr-clean", "hw-mfr-damaged"];
 export const MAKERS = [
   "Arasaka", "Militech", "Kang Tao", "Tsunami Defense Systems", "Budget Arms", "Malorian Arms", "Constitutional Arms",
   "Techtronika", "PALE", "????", "Maelstrom",
-  "Ameritech", "Chadran Arms", "Dai Lung", "Darra Polytechnic", "Fabrique Européenne", "Federated Arms", "GunMart",
-  "Midnight Arms", "Mustang Arms", "Nokota", "Nova Arms", "Rhinemetall", "Rostović", "Smith & Wesserman", "Sternmeyer",
-  "Stolbovoy", "Towa Manufacturing"
+  "Zetatech", "Rostović", "Darra Polytechnic", "Nokota", "Midnight Arms", "Sternmeyer", "Federated Arms", "Dai Lung",
+  "Towa Manufacturing", "Tsukasa", "IEC", "Kendachi",
+  "Ameritech", "Chadran Arms", "Fabrique Européenne", "GunMart", "Mustang Arms", "Nova Arms", "Rhinemetall",
+  "Smith & Wesserman", "Stolbovoy"
 ];
 
 /* Pure helpers (unit-tested) ----------------------------------------------------------------- */
@@ -33,7 +39,19 @@ const ALIASES = {
   constitutional: ["constitutional", "constitutionalarms", "constitutionarms"],
   techtronika: ["techtronika", "tekhtronika", "техтроника"],
   pale: ["pale"],
-  maelstrom: ["maelstrom"]
+  maelstrom: ["maelstrom"],
+  zetatech: ["zetatech"],
+  rostovic: ["rostovic"],
+  darra: ["darra", "darrapolytechnic"],
+  nokota: ["nokota", "nokotamanufacturing", "nokotamfg"],
+  midnight: ["midnightarms"],
+  sternmeyer: ["sternmeyer", "sternmeyerwaffenfabrik"],
+  federated: ["federatedarms"],
+  "dai-lung": ["dailung"],
+  towa: ["towa", "towamanufacturing"],
+  tsukasa: ["tsukasa"],
+  iec: ["iec", "internationalelectric", "internationalelectriccorporation"],
+  kendachi: ["kendachi"]
 };
 const BY_KEY = new Map(Object.entries(ALIASES).flatMap(([slug, keys]) => keys.map(key => [key, slug])));
 
@@ -98,9 +116,21 @@ const BRANDS = {
     clean: true, damaged: true },
   unknown: { mark: "????<small>no signature</small>", emblems: () => '<i class="hwm-emblem hwm-static"></i><i class="hwm-emblem hwm-dark"></i>',
     plate: "Signal 12% · <b>retry</b> <i></i>", clean: true, barEnd: '<i class="hwm-battery"></i>' },
-  maelstrom: { mark: "MAELSTROM", emblems: () => MAELSTROM, plate: "Maelstrom-made · no warranty", clean: true }
+  maelstrom: { mark: "MAELSTROM", emblems: () => MAELSTROM, plate: "Maelstrom-made · no warranty", clean: true },
+  ...NEW_BRANDS
 };
 export const STYLED = Object.keys(BRANDS);
+
+/** A maker's other cards, in the order the Card list offers them: its lines, then its takes. */
+export function makerLines(slug) {
+  return LINES[slug] ?? [];
+}
+
+/** The card a weapon asked for, or null when it is the maker's own card or not one of this maker's. */
+export function lineFor(slug, key) {
+  const wanted = String(key ?? "").trim();
+  return wanted ? makerLines(slug).find(line => line.key === wanted) ?? null : null;
+}
 
 /* PALE: a crowd of circuit hands forcing in through breaches on every edge, the traces dropping out and wobbling,
  * slices of the picture tearing sideways. Generated from the card's id, so every client draws the same one. */
@@ -131,7 +161,13 @@ export function circuitHand() {
 const HANDS = [[284, 112, 0, 0.82, 1, true], [226, -6, -90, 0.5, 0.7, false], [182, 222, 90, 0.46, 0.6, false],
   [284, 186, 14, 0.4, 0.48, false], [284, 34, -18, 0.36, 0.42, false], [-4, 150, 180, 0.36, 0.4, false], [120, -6, -70, 0.3, 0.33, false]];
 
-function paleCircuits(uid) {
+/** PALE's circuit hands for a line: its own set, or the PALE card's. */
+export function paleHands(name) {
+  if (name === "overrun") return [...HANDS, ...PALE_HANDS.overrunExtra];
+  return PALE_HANDS[name] ?? HANDS;
+}
+
+function paleCircuits(uid, hands = HANDS) {
   const random = seededRandom(hashSeed(`pale-${uid}`));
   const int = (min, max) => min + Math.floor(random() * (max - min + 1));
   const range = (min, max) => (min + random() * (max - min)).toFixed(1);
@@ -148,7 +184,7 @@ function paleCircuits(uid) {
       + `<g fill="#eafff1" opacity="0.8">${pads}</g>${tipsSVG}`;
   };
   let breaches = "", far = "", near = "";
-  HANDS.forEach(([x, y, rot, scale, opacity, pulse], i) => {
+  hands.forEach(([x, y, rot, scale, opacity, pulse], i) => {
     const move = `translate(${x} ${y}) rotate(${rot}) scale(${scale})`;
     const body = hand(pulse);
     breaches += `<ellipse cx="${x}" cy="${y}" rx="${Math.round(30 * scale)}" ry="${Math.round(58 * scale)}" transform="rotate(${rot} ${x} ${y})" fill="url(#pe-breach-${uid})" opacity="${opacity}"/>`;
@@ -180,15 +216,32 @@ export function itemMaker(item) {
   return String(item?.getFlag?.(MODULE_ID, FLAG) ?? item?.flags?.[MODULE_ID]?.[FLAG] ?? "").trim();
 }
 
+/** The card picked for an item under Card: a line or take key, or "" for the maker's own card. */
+export function itemLine(item) {
+  return String(item?.getFlag?.(MODULE_ID, LINE_FLAG) ?? item?.flags?.[MODULE_ID]?.[LINE_FLAG] ?? "").trim();
+}
+
+/** What a line draws on one card: its strings with the card's id filled in, PALE's hands, the Constitutional seal. */
+function lineParts(line, id) {
+  const fill = html => String(html ?? "").replaceAll("__UID__", id);
+  return {
+    ...line,
+    emblems: () => (line.pale ? paleCircuits(id, paleHands(line.pale)) : "") + fill(line.emblems),
+    plate: (line.seal ? caSeal(id) : "") + fill(line.plate),
+    clean: true
+  };
+}
+
 /**
  * Brand a weapon attack card after its head is drawn: the maker's style, the plain name for a maker without one,
  * nothing for an unbranded weapon. Safe to run on every render.
  * @param {HTMLElement} element  The message element.
  * @param {string} maker
  * @param {string} uid           Something unique to the card (its message id), for the SVG ids.
+ * @param {string} [lineKey]     The weapon's Card: one of the maker's lines or takes, or "" for the maker's own.
  */
-export function brandCard(element, maker, uid) {
-  element.classList.remove(...CLASSES, ...[...element.classList].filter(name => name.startsWith("hw-mfr-")));
+export function brandCard(element, maker, uid, lineKey = "") {
+  element.classList.remove(...CLASSES, ...[...element.classList].filter(name => name.startsWith("hw-mfr-") || name.startsWith("hw-line-")));
   const head = element.querySelector(".hardwipe-attack-head");
   const bar = head?.querySelector(".hardwipe-attack-namebar");
   if (!head || !bar || !maker) return;
@@ -199,14 +252,17 @@ export function brandCard(element, maker, uid) {
     return;
   }
   const id = String(uid ?? "x").replace(/[^A-Za-z0-9]/g, "");
+  const line = lineFor(slug, lineKey);
+  const style = line ? lineParts(line, id) : brand;
   element.classList.add("hardwipe-branded", `hw-mfr-${slug}`);
-  if (brand.clean) element.classList.add("hw-mfr-clean");
-  if (brand.damaged) element.classList.add("hw-mfr-damaged");
-  bar.insertAdjacentHTML("afterbegin", `<span class="hwm-mark" aria-label="${escapeHTML(maker)}">${brand.mark}</span>`);
-  if (brand.barEnd) bar.insertAdjacentHTML("beforeend", brand.barEnd);
-  if (brand.afterBar) bar.insertAdjacentHTML("afterend", brand.afterBar);
-  head.insertAdjacentHTML("afterbegin", brand.emblems(id));
-  const plate = typeof brand.plate === "function" ? brand.plate(id) : brand.plate;
+  if (line) element.classList.add(`hw-line-${line.key}`);
+  if (style.clean) element.classList.add("hw-mfr-clean");
+  if (style.damaged) element.classList.add("hw-mfr-damaged");
+  bar.insertAdjacentHTML("afterbegin", `<span class="hwm-mark" aria-label="${escapeHTML(maker)}">${style.mark}</span>`);
+  if (style.barEnd) bar.insertAdjacentHTML("beforeend", style.barEnd);
+  if (style.afterBar) bar.insertAdjacentHTML("afterend", style.afterBar);
+  head.insertAdjacentHTML("afterbegin", typeof style.emblems === "function" ? style.emblems(id) : style.emblems);
+  const plate = typeof style.plate === "function" ? style.plate(id) : style.plate;
   head.insertAdjacentHTML("beforeend", `<div class="hwm-plate">${plate}</div>`);
 }
 
@@ -227,14 +283,34 @@ function sheetField(app, html) {
       <div class="form-fields"><input type="text" name="flags.${MODULE_ID}.${FLAG}" value="${escapeHTML(itemMaker(item))}" list="${list}"
         placeholder="${escapeHTML(t("Placeholder"))}" ${app.isEditable ? "" : "disabled"}></div>
       <p class="hint">${escapeHTML(t("Hint"))}</p></div>
+    ${cardField(item, app.isEditable)}
     <datalist id="${list}">${MAKERS.map(name => `<option value="${escapeHTML(name)}"></option>`).join("")}</datalist>
   </fieldset>`);
 }
 
+/** The Card list: the maker's own card, its lines and its takes. Only for a weapon whose maker has any. */
+function cardField(item, editable) {
+  // Only weapons have attack cards to dress.
+  const lines = item.type === "weapon" ? makerLines(brandSlug(itemMaker(item))) : [];
+  if (!lines.length) return "";
+  const current = itemLine(item);
+  const options = group => lines.filter(line => line.group === group)
+    .map(line => `<option value="${escapeHTML(line.key)}" ${line.key === current ? "selected" : ""}>${escapeHTML(line.label)}</option>`).join("");
+  const lineOptions = options("line"), takeOptions = options("take");
+  return `<div class="form-group"><label>${escapeHTML(t("Line"))}</label>
+      <div class="form-fields"><select name="flags.${MODULE_ID}.${LINE_FLAG}" ${editable ? "" : "disabled"}>
+        <option value="">${escapeHTML(t("LineOwn"))}</option>
+        ${lineOptions ? `<optgroup label="${escapeHTML(t("LineLines"))}">${lineOptions}</optgroup>` : ""}
+        ${takeOptions ? `<optgroup label="${escapeHTML(t("LineTakes"))}">${takeOptions}</optgroup>` : ""}
+      </select></div>
+      <p class="hint">${escapeHTML(t("LineHint"))}</p></div>`;
+}
+
 export function registerManufacturers() {
   Hooks.on("renderItemSheet5e", sheetField);
-  // A new maker redraws that weapon's cards already in the log.
+  // A new maker or card redraws that weapon's cards already in the log.
   Hooks.on("updateItem", (item, changes) => {
-    if (foundry.utils.hasProperty(changes, `flags.${MODULE_ID}.${FLAG}`)) rerenderCards(message => message.getAssociatedItem?.()?.uuid === item.uuid);
+    const changed = [FLAG, LINE_FLAG].some(flag => foundry.utils.hasProperty(changes, `flags.${MODULE_ID}.${flag}`));
+    if (changed) rerenderCards(message => message.getAssociatedItem?.()?.uuid === item.uuid);
   });
 }

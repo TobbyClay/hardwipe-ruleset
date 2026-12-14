@@ -115,7 +115,7 @@ The module blocks ordinary character death-save rolls and explains the replaceme
 
 ## Who made your gun
 
-A weapon, armour, consumable or tool has a **Manufacturer** field on its Details tab. Type a name or pick one from the list: Night City's makers from Cyberpunk 2077 and Cyberpunk RED, plus the campaign's own. A weapon from a maker with a style gets that maker's attack card (Arasaka, Militech, Kang Tao, Tsunami, Budget Arms, Malorian Arms, Constitutional Arms, Techtronika, Maelstrom, PALE and ????); any other maker shows its name on the card's bar. Leave it empty for the plain card. A legendary weapon can have a chat card of its own, which the GM makes for it. [Every maker's card →](Cards.md#weapon-makers)
+A weapon, armour, consumable or tool has a **Manufacturer** field on its Details tab. Type a name or pick one from the list: Night City's makers from Cyberpunk 2077 and Cyberpunk RED, plus the campaign's own. A weapon from a maker with a style gets that maker's attack card (twenty-three makers, listed in the [card gallery](Cards.md#weapon-makers)); any other maker shows its name on the card's bar. Leave it empty for the plain card. A styled maker also has a **Card** list under it: leave it on the maker's card, or pick one of its lines or different takes for this weapon. A legendary weapon can have a chat card of its own, which the GM makes for it. [Every maker's card →](Cards.md#weapon-makers)
 
 ## Roll initiative your way
 

@@ -6,7 +6,7 @@ import {
 } from "./hardwipe-attack-cards.js";
 import { settleCard } from "./hardwipe-assembly.js";
 import { applyCoupDeGrace, coupDeGraceFor, coupTargets } from "./hardwipe-coup.js";
-import { brandCard, itemMaker } from "./hardwipe-manufacturers.js";
+import { brandCard, itemLine, itemMaker } from "./hardwipe-manufacturers.js";
 import { bindLegendControl, dressLegendary, legendControlHTML, legendaryDesign, legendaryHeadHTML, setWeaponPreview } from "./hardwipe-legendary.js";
 import { isSpellCard, renderSpellCard } from "./hardwipe-spell-cards.js";
 import { isImplantCard, renderImplantCard } from "./hardwipe-implant-cards.js";
@@ -590,7 +590,7 @@ export class AttackReviewManager {
       element.querySelector(".message-content")?.insertAdjacentHTML("afterbegin", weaponHeadHTML(view, item, activity, card));
       // The weapon's legendary card, else the maker's style, else the base card (hardwipe-legendary.js, hardwipe-manufacturers.js).
       dressLegendary(element, card);
-      brandCard(element, card ? "" : itemMaker(item), message.id);
+      brandCard(element, card ? "" : itemMaker(item), message.id, itemLine(item));
       bindLegendControl(element, item);
       bindBrief(message, element, item);
       decorateRollCard(message, element, { pending: view.pending, saves, tone: view.tone, locked });
