@@ -1,0 +1,94 @@
+{
+  "folder": "Tu4xCa7pwnl2OUfC",
+  "name": "\"Blackwall Sight\" Beyond-Network Optics ⚡",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/d/df/Iconic_KiroshiOpticsBare.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>You perceive the digital dimension overlaid on reality. You gain:</p><ul><li><strong>Omninet Vision:</strong> You can see all electronic systems, networks, and digital infrastructure within 120 ft., even through walls and magical barriers. You automatically know the function, security level, and all devices connected to any network you can see.</li><li><strong>Master Override:</strong> You can cast Quickhacks targeting any device you can see within 120 ft., regardless of the spell's normal range. Additionally, when you cast a Quickhack targeting a device, you can choose to affect all devices on the same network within 60 ft. of the target. Each device is affected separately.</li><li><strong>ICE Shield (Passive):</strong> You automatically succeed on saves against Quickhacks from sources you can see. When someone attempts to hack you or a device you're connected to, you immediately know their location and can reflect the Quickhack back at them as a reaction.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-eyes",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "KwtrXcRr19QpANZT",
+  "sort": 0,
+  "_key": "!items!KwtrXcRr19QpANZT"
+}

@@ -1,0 +1,196 @@
+{
+  "folder": "mLcTjej8wIkSHE5p",
+  "name": "Kang Tao \"Omniscient Eye\" Predictive Rifle",
+  "type": "weapon",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/f/f0/Masamune_Default.png",
+  "system": {
+    "activities": {
+      "uYUj0VzeD4eMIuYa": {
+        "_id": "uYUj0VzeD4eMIuYa",
+        "type": "attack",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "attack": {
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {
+            "value": "",
+            "classification": ""
+          },
+          "ability": "",
+          "bonus": ""
+        },
+        "damage": {
+          "critical": {
+            "bonus": ""
+          },
+          "includeBase": true,
+          "parts": []
+        },
+        "name": ""
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p><strong>Impossible Shots:</strong> You ignore all cover and concealment. You can make attacks against creatures you cannot see but know the location of (such as through sound or ally information). Attacks against invisible creatures are made at advantage instead of disadvantage.</p><p><strong>Predictive Algorithm:</strong> When you hit a creature, the weapon calculates their combat patterns. Until the start of your next turn:</p><ul><li>You and all allies have advantage on attacks against that creature</li><li>The creature has disadvantage on Dex saves</li><li>The creature's AC is reduced by 2</li><li>You can see the creature even if it's invisible or hidden</li></ul><p><strong>Autonomous Fire Protocol (Recharge 5-6):</strong> As a bonus action, you can set the rifle to autonomous mode. Until the start of your next turn, the rifle makes opportunity attacks using your attack bonus whenever any creature within 60 ft. that you can see moves. These attacks don't use your reaction.</p><p><strong>Crew Sync - Total Information Dominance:</strong> When you activate Predictive Algorithm, all allies within 60 ft. can use <strong>Squad Up</strong>, <strong>Tactical Switch</strong>, or <strong>Corner Slice</strong> as a free action (doesn't cost movement or reaction). Additionally, creatures affected by Predictive Algorithm cannot benefit from any Crew Maneuvers until the effect ends.</p>",
+      "chat": ""
+    },
+    "identifier": "weapon",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "ammunition": {},
+    "armor": {},
+    "damage": {
+      "base": {
+        "types": [
+          "piercing"
+        ],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        },
+        "number": 3,
+        "denomination": 8,
+        "bonus": ""
+      },
+      "versatile": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "properties": [],
+    "proficient": 1,
+    "range": {
+      "units": "ft",
+      "value": null,
+      "long": null,
+      "reach": null
+    },
+    "type": {
+      "value": "martialR",
+      "baseItem": "handcrossbow"
+    },
+    "mastery": ""
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "manufacturer": "Kang Tao"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "snde4ukvd0K7dyOt",
+  "sort": 0,
+  "_key": "!items!snde4ukvd0K7dyOt"
+}

@@ -1,0 +1,94 @@
+{
+  "folder": "psLdzllWoVlI08dN",
+  "name": "Playback Overlay",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/d/dd/KerenziovBoostSystem.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>You can record and replay sensory impressions like a cheap braindance. As an <strong>action</strong>, you can start Playback and choose one:</p><ul><li><p><strong>Rewind (Investigation):</strong> Re-experience the last 10 seconds you personally perceived. You gain <strong>advantage</strong> on one check made immediately after to understand it.</p></li><li><p><strong>Overlay (Combat):</strong> Until the start of your next turn, you can “ghost” your own movement path. The first ally who can see you and uses <strong>Squad Up</strong> or <strong>Tactical Switch</strong> with you this round can do so <strong>without spending their reaction</strong> (they still spend movement normally).</p></li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Starting equipment"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-brain",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "VRJ6WaBhe36Rf9D6",
+  "sort": 0,
+  "_key": "!items!VRJ6WaBhe36Rf9D6"
+}

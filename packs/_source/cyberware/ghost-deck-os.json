@@ -1,0 +1,94 @@
+{
+  "folder": "psLdzllWoVlI08dN",
+  "name": "“Ghost Deck” OS",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/c/ce/BiotechSigma.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>When you cast a <strong>Quickhack</strong> that targets a <strong>device</strong> (camera, door, turret, elevator panel, sprinkler control), you can do it through <strong>any camera feed you have access to</strong>.</p><p>Also, <strong>once per encounter</strong>, you can run a “fast scan” as a bonus action: make a <strong>Netrunning (Int)</strong> check against a piece of equipment's DC. On a success, you learn one true detail: <em>which device is the security linchpin</em> (the one you should hack to cascade doors, blind cams, drop turrets, etc.). On a failure, you still learn something, but it’s noisy (you’re <strong>Traceable</strong> for 1 minute).</p>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Starting equipment"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-brain",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "a8A59qSyiXDzex1t",
+  "sort": 0,
+  "_key": "!items!a8A59qSyiXDzex1t"
+}

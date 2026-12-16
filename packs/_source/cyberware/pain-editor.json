@@ -1,0 +1,94 @@
+{
+  "folder": "VgGVDz6qnDXKT8JI",
+  "name": "Pain Editor",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/d/d4/ReflexRecorder.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>You can dial pain down into “data.” When you take damage, you can choose to <strong>not show it</strong>: until the start of your next turn, creatures have <strong>disadvantage</strong> on checks to read your condition (Insight / medical scan vibes), and you do not give away tells like limping or flinching. Enemies that can't discern this might not focus fire on you.</p><p>Also, <strong>once per short rest</strong>, you can convert one instance of <strong>poisoned</strong> or <strong>exhaustion</strong> into a “mute” state for <strong>10 minutes</strong>: you still suffer the effect, but you can act normally for conversation and infiltration (no visible impairment). Afterward, the condition returns normally.</p>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Starting equipment"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-nervous",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "8LIPKhSHX2FxUSU4",
+  "sort": 0,
+  "_key": "!items!8LIPKhSHX2FxUSU4"
+}

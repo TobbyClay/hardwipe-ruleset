@@ -1,0 +1,652 @@
+{
+  "_id": "edmKGB2J9pUNF7TR",
+  "name": "Corporate Security Officer",
+  "type": "npc",
+  "img": "icons/environment/people/infantry.webp",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "system": {
+    "abilities": {
+      "str": {
+        "value": 14,
+        "proficient": 0
+      },
+      "dex": {
+        "value": 14,
+        "proficient": 1
+      },
+      "con": {
+        "value": 14,
+        "proficient": 1
+      },
+      "int": {
+        "value": 11,
+        "proficient": 0
+      },
+      "wis": {
+        "value": 12,
+        "proficient": 0
+      },
+      "cha": {
+        "value": 10,
+        "proficient": 0
+      }
+    },
+    "skills": {
+      "prc": {
+        "value": 1
+      },
+      "ath": {
+        "value": 1
+      }
+    },
+    "attributes": {
+      "ac": {
+        "calc": "natural",
+        "flat": 15
+      },
+      "hp": {
+        "value": 33,
+        "max": 33,
+        "temp": null,
+        "tempmax": null,
+        "formula": "6d8 + 6"
+      },
+      "movement": {
+        "walk": "30",
+        "units": null,
+        "hover": false
+      },
+      "senses": {
+        "units": null,
+        "special": "",
+        "ranges": {
+          "darkvision": null
+        }
+      }
+    },
+    "details": {
+      "biography": {
+        "value": "<p>A badge, a pension plan and orders to keep the lobby clean.</p><p>Installed: “Smartlane” Targeting Optics.</p>",
+        "public": ""
+      },
+      "alignment": "",
+      "type": {
+        "value": "humanoid",
+        "subtype": ""
+      },
+      "cr": 2,
+      "habitat": {
+        "value": [
+          {
+            "type": "urban"
+          }
+        ],
+        "custom": ""
+      }
+    },
+    "traits": {
+      "size": "med",
+      "languages": {
+        "value": [
+          "common"
+        ],
+        "custom": ""
+      }
+    },
+    "source": {
+      "custom": "Hardwipe starter compendium",
+      "rules": "2024"
+    }
+  },
+  "prototypeToken": {
+    "name": "Corporate Security Officer",
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 20,
+    "displayBars": 20,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
+    "texture": {
+      "src": "icons/environment/people/infantry.webp"
+    }
+  },
+  "items": [
+    {
+      "folder": null,
+      "name": "Arasaka “Viper” Power Pistol",
+      "type": "weapon",
+      "img": "https://static.wikia.nocookie.net/cyberpunk/images/2/2b/Nue_Tamayura_2077.png",
+      "system": {
+        "activities": {
+          "uYUj0VzeD4eMIuYa": {
+            "_id": "uYUj0VzeD4eMIuYa",
+            "type": "attack",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "override": false,
+              "condition": ""
+            },
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "contiguous": false,
+                "units": "ft",
+                "type": ""
+              },
+              "affects": {
+                "choice": false,
+                "type": ""
+              },
+              "override": false,
+              "prompt": true
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": [],
+              "max": ""
+            },
+            "visibility": {
+              "level": {
+                "min": null,
+                "max": null
+              },
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false,
+              "identifier": ""
+            },
+            "attack": {
+              "critical": {
+                "threshold": null
+              },
+              "flat": false,
+              "type": {
+                "value": "",
+                "classification": ""
+              },
+              "ability": "",
+              "bonus": ""
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            },
+            "name": ""
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "description": {
+          "value": "<p><strong>Recoil Rhythm:</strong> If you hit a creature, your next attack with this weapon against the same creature before the end of your next turn gains <strong>+2 to hit</strong> (you pull the recoil in).</p><p><strong>Crew Sync:</strong> If you perform a <strong>Entry Stack</strong>, you can make an extra attack against a creature within 5 ft. of your first target in the room.</p>",
+          "chat": ""
+        },
+        "identifier": "weapon",
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "ep"
+        },
+        "rarity": "common",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "crew": {
+          "value": []
+        },
+        "ammunition": {},
+        "armor": {},
+        "damage": {
+          "base": {
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            },
+            "number": 1,
+            "denomination": 8,
+            "bonus": ""
+          },
+          "versatile": {
+            "types": [],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "properties": [],
+        "proficient": 1,
+        "range": {
+          "units": "ft",
+          "value": null,
+          "long": null,
+          "reach": null
+        },
+        "type": {
+          "value": "martialR",
+          "baseItem": "handcrossbow"
+        },
+        "mastery": ""
+      },
+      "effects": [],
+      "flags": {
+        "LocknKey": {
+          "PickPocketDCFlag": "0",
+          "IDKeysFlag": "",
+          "RemoveKeyonUseFlag": false,
+          "LPFormulaFlag": "",
+          "LPFormulaOverrideFlag": false,
+          "LBFormulaFlag": "",
+          "LBFormulaOverrideFlag": false,
+          "ReplacementItemFlag": ""
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        },
+        "hardwipe-ruleset": {
+          "manufacturer": "Arasaka"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.weapons.Item.O6Ri5Aeaqbjhjdo8"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "VY8p6OIi379Q1sh5",
+      "sort": 0,
+      "_key": "!actors.items!edmKGB2J9pUNF7TR.VY8p6OIi379Q1sh5"
+    },
+    {
+      "folder": null,
+      "name": "Grip-Lock Knuckledusters",
+      "type": "weapon",
+      "img": "assets/Grip-Lock.jpg",
+      "system": {
+        "activities": {
+          "5YfNwRrl4DIpqTLK": {
+            "_id": "5YfNwRrl4DIpqTLK",
+            "type": "attack",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "override": false
+            },
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {},
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "contiguous": false,
+                "units": "ft"
+              },
+              "affects": {
+                "choice": false
+              },
+              "override": false,
+              "prompt": true
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": []
+            },
+            "visibility": {
+              "level": {},
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false
+            },
+            "attack": {
+              "critical": {},
+              "flat": false,
+              "type": {}
+            },
+            "damage": {
+              "critical": {},
+              "includeBase": true,
+              "parts": []
+            }
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "description": {
+          "value": "<p><strong>Clamp:</strong> Instead of Push, you can choose to deal <strong>-PB damage</strong> to immediately attempt a <strong>grapple</strong> against the target (no action).</p><p><strong>Snatch Steal Assist:</strong> If the target drops an item due to <strong>Snatch Steal</strong>, you can use your <strong>reaction</strong> to <strong>kick it 10 ft</strong> to a space you can see (no check).</p><p></p><p><strong>MASTERY</strong></p><p><strong>Push:</strong> On a hit, you can push the target <strong>10 ft</strong> straight back (Large or smaller).</p>",
+          "chat": ""
+        },
+        "identifier": "mono-serration-katana",
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "ep"
+        },
+        "rarity": "common",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "crew": {
+          "value": []
+        },
+        "ammunition": {},
+        "armor": {},
+        "damage": {
+          "base": {
+            "types": [],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            },
+            "number": 1,
+            "denomination": 10,
+            "bonus": ""
+          },
+          "versatile": {
+            "types": [],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "properties": [
+          "fin",
+          "lgt"
+        ],
+        "proficient": 1,
+        "range": {
+          "units": "ft",
+          "reach": 5
+        },
+        "type": {
+          "value": "martialM",
+          "baseItem": "longsword"
+        },
+        "mastery": "push"
+      },
+      "effects": [],
+      "flags": {
+        "LocknKey": {
+          "PickPocketDCFlag": "0",
+          "IDKeysFlag": "",
+          "RemoveKeyonUseFlag": false,
+          "LPFormulaFlag": "",
+          "LPFormulaOverrideFlag": false,
+          "LBFormulaFlag": "",
+          "LBFormulaOverrideFlag": false,
+          "ReplacementItemFlag": ""
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.weapons.Item.5pV4Kc4aYAay4Caf"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "nmkvPJS7OQ1Nvufo",
+      "sort": 0,
+      "_key": "!actors.items!edmKGB2J9pUNF7TR.nmkvPJS7OQ1Nvufo"
+    },
+    {
+      "folder": null,
+      "name": "“Smartlane” Targeting Optics",
+      "type": "equipment",
+      "img": "https://static.wikia.nocookie.net/cyberpunk/images/5/57/KiroshiOpticsWallhack.png",
+      "system": {
+        "activities": {},
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "description": {
+          "value": "<p>When you attack with a <strong>Smart weapon</strong>, you can treat the battlefield like a HUD lane map. <strong>Once per turn</strong>, if an ally is between you and the target, you can make an attack at a weird angle, catching the target off guard, granting you a <strong>+1d4 to the attack roll.</strong></p>",
+          "chat": ""
+        },
+        "identifier": "equipment",
+        "source": {
+          "revision": 1,
+          "rules": "2024",
+          "custom": "Hardwipe · Starting equipment"
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "ep"
+        },
+        "rarity": "common",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "crew": {
+          "value": []
+        },
+        "armor": {
+          "value": null,
+          "dex": null
+        },
+        "proficient": null,
+        "properties": [],
+        "strength": null,
+        "type": {
+          "value": "hardwipe-eyes",
+          "baseItem": ""
+        }
+      },
+      "effects": [],
+      "flags": {
+        "LocknKey": {
+          "PickPocketDCFlag": "0",
+          "IDKeysFlag": "",
+          "RemoveKeyonUseFlag": false,
+          "LPFormulaFlag": "",
+          "LPFormulaOverrideFlag": false,
+          "LBFormulaFlag": "",
+          "LBFormulaOverrideFlag": false,
+          "ReplacementItemFlag": ""
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        },
+        "hardwipe-ruleset": {
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.cyberware.Item.6Kq52HDK7sTOLKjO"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "NtgmLsTtJSNGv6gR",
+      "sort": 0,
+      "_key": "!actors.items!edmKGB2J9pUNF7TR.NtgmLsTtJSNGv6gR"
+    },
+    {
+      "_id": "bPDgAOEwLBkziMCw",
+      "name": "Multiattack",
+      "type": "feat",
+      "img": "icons/skills/melee/weapons-crossed-swords-black.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "effects": [],
+      "flags": {
+        "hardwipe-ruleset": {
+          "attacksPerAction": 2
+        }
+      },
+      "system": {
+        "description": {
+          "value": "<p>The officer makes two attacks with its Viper or knuckledusters.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activities": {
+          "3216Dsw68T9qWqi2": {
+            "_id": "3216Dsw68T9qWqi2",
+            "type": "utility",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "units": "self",
+              "override": false
+            }
+          }
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "identifier": "multiattack",
+        "properties": []
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!actors.items!edmKGB2J9pUNF7TR.bPDgAOEwLBkziMCw"
+    }
+  ],
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!actors!edmKGB2J9pUNF7TR"
+}

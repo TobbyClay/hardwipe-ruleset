@@ -1,0 +1,94 @@
+{
+  "folder": "2tZRkZRg5tXGtdaC",
+  "name": "\"Phantom Step\" Smart Gyros",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/9/96/ReinforcedMuscles.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<div><div><p>Advanced servo-assisted movement synced to smart targeting. You gain:</p></div></div><div><div><ul><li><strong>Combat Mobility:</strong> Once per turn when you make an attack with a Smart weapon, you can move up to 15 ft. before or after the attack without provoking opportunity attacks. This movement doesn't count against your total movement.</li></ul></div></div><div><div><ul><li><strong>Precision Positioning:</strong> When you use <strong>Squad Up</strong> or <strong>Tactical Switch</strong>, you and the ally involved can both make one Smart weapon attack as a reaction. These attacks have advantage.</li></ul></div></div>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-legs",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "nxscKcBjQsteRC3h",
+  "sort": 0,
+  "_key": "!items!nxscKcBjQsteRC3h"
+}

@@ -1,0 +1,94 @@
+{
+  "folder": "CzOn0jinDE1pcRMU",
+  "name": "\"Fortress Protocol\" Adaptive Armor System",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/d/d9/BloodPump.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Military-grade survival system with redundant backups. You gain:</p><ul><li><strong>Adaptive Plating:</strong> You have resistance to one damage type of your choice (chosen when you finish a long rest). As a reaction when you take damage, you can change your resistance to match the damage type you just took (it changes after the damage is applied).</li><li><strong>Last Stand Protocol (1/Long Rest):</strong> When you would be reduced to 0 HP, you instead drop to 1 HP, gain 50 temporary HP, and have resistance to all damage for 1 minute. During this time, you have advantage on all attack rolls and saving throws.</li><li><strong>Regeneration Matrix:</strong> At the start of each of your turns, if you have fewer than half your maximum HP, you regain HP equal to 1d10 + your Constitution modifier.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "veryRare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-torso",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "Fg2kiiG1V93xtnPd",
+  "sort": 0,
+  "_key": "!items!Fg2kiiG1V93xtnPd"
+}

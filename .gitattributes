@@ -1,3 +1,7 @@
 # Preserve the imported upstream source and review patch byte for byte.
 vendor/** -text -whitespace
 preview/*.patch -text -whitespace
+# Compiled compendium packs (LevelDB). Their JSON sources under packs/_source stay text.
+packs/*/*.ldb binary
+packs/*/*.log binary
+packs/*/MANIFEST-* binary

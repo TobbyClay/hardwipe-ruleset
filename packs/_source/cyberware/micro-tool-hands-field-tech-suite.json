@@ -1,0 +1,94 @@
+{
+  "folder": "YpGQRWVGbj43YIl8",
+  "name": "Micro-Tool Hands “Field Tech Suite”",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/e/e0/MicroGenerator.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Your fingertips hide retractable tools, micro-lockpicks, probe needles, and a spooling filament. You gain proficiency in <strong>Systems (Int)</strong>; if you already have it, you gain <strong>expertise</strong> instead. </p><p>In addition, you can use the <strong>Help</strong> action to assist an ally’s <strong>Systems (Int)</strong> or <strong>Netrunning (Int)</strong> check as a <strong>bonus action</strong> (you’re physically working in parallel), but only if you’re adjacent to the same device/door/panel/rig.</p>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Starting equipment"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-hands",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "2c5tfCmy3KWUfIBT",
+  "sort": 0,
+  "_key": "!items!2c5tfCmy3KWUfIBT"
+}

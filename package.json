@@ -1,0 +1,14 @@
+{
+  "name": "hardwipe-ruleset",
+  "private": true,
+  "type": "module",
+  "description": "Development tools only: the module itself has no build step.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs && node .github/scripts/check-module.mjs",
+    "packs": "node tools/build-packs.mjs",
+    "packs:extract": "node tools/build-packs.mjs --extract"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^3.0.5"
+  }
+}

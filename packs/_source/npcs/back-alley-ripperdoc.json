@@ -1,0 +1,499 @@
+{
+  "_id": "1ZJAHzdlaicloVhn",
+  "name": "Back-Alley Ripperdoc",
+  "type": "npc",
+  "img": "icons/environment/people/cleric-grey.webp",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "system": {
+    "abilities": {
+      "str": {
+        "value": 9,
+        "proficient": 0
+      },
+      "dex": {
+        "value": 13,
+        "proficient": 0
+      },
+      "con": {
+        "value": 11,
+        "proficient": 0
+      },
+      "int": {
+        "value": 16,
+        "proficient": 0
+      },
+      "wis": {
+        "value": 14,
+        "proficient": 0
+      },
+      "cha": {
+        "value": 12,
+        "proficient": 0
+      }
+    },
+    "skills": {
+      "med": {
+        "value": 2
+      },
+      "inv": {
+        "value": 1
+      },
+      "ins": {
+        "value": 1
+      }
+    },
+    "attributes": {
+      "ac": {
+        "calc": "natural",
+        "flat": 11
+      },
+      "hp": {
+        "value": 22,
+        "max": 22,
+        "temp": null,
+        "tempmax": null,
+        "formula": "5d8"
+      },
+      "movement": {
+        "walk": "30",
+        "units": null,
+        "hover": false
+      },
+      "senses": {
+        "units": null,
+        "special": "",
+        "ranges": {
+          "darkvision": null
+        }
+      }
+    },
+    "details": {
+      "biography": {
+        "value": "<p>Installs chrome by the hour from a dentist's chair behind a noodle bar. Cash up front, no questions.</p><p>Installed: Micro-Tool Hands. Turn on the Ripperdoc service on the party's Cyberware tab while they rest here.</p>",
+        "public": ""
+      },
+      "alignment": "",
+      "type": {
+        "value": "humanoid",
+        "subtype": ""
+      },
+      "cr": 0.25,
+      "habitat": {
+        "value": [
+          {
+            "type": "urban"
+          }
+        ],
+        "custom": ""
+      }
+    },
+    "traits": {
+      "size": "med",
+      "languages": {
+        "value": [
+          "common"
+        ],
+        "custom": ""
+      }
+    },
+    "source": {
+      "custom": "Hardwipe starter compendium",
+      "rules": "2024"
+    }
+  },
+  "prototypeToken": {
+    "name": "Back-Alley Ripperdoc",
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 20,
+    "displayBars": 20,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
+    "texture": {
+      "src": "icons/environment/people/cleric-grey.webp"
+    }
+  },
+  "items": [
+    {
+      "folder": null,
+      "name": "Daemon-Handshake Sidearm",
+      "type": "weapon",
+      "img": "https://static.wikia.nocookie.net/cyberpunk/images/7/7f/Nue_Bree.png",
+      "system": {
+        "activities": {
+          "uYUj0VzeD4eMIuYa": {
+            "_id": "uYUj0VzeD4eMIuYa",
+            "type": "attack",
+            "sort": 0,
+            "activation": {
+              "type": "action",
+              "override": false,
+              "condition": ""
+            },
+            "consumption": {
+              "scaling": {
+                "allowed": false
+              },
+              "spellSlot": true,
+              "targets": []
+            },
+            "description": {
+              "chatFlavor": ""
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": false
+            },
+            "effects": [],
+            "flags": {},
+            "range": {
+              "units": "self",
+              "override": false
+            },
+            "target": {
+              "template": {
+                "contiguous": false,
+                "units": "ft",
+                "type": ""
+              },
+              "affects": {
+                "choice": false,
+                "type": ""
+              },
+              "override": false,
+              "prompt": true
+            },
+            "uses": {
+              "spent": 0,
+              "recovery": [],
+              "max": ""
+            },
+            "visibility": {
+              "level": {
+                "min": null,
+                "max": null
+              },
+              "requireAttunement": false,
+              "requireIdentification": false,
+              "requireMagic": false,
+              "identifier": ""
+            },
+            "attack": {
+              "critical": {
+                "threshold": null
+              },
+              "flat": false,
+              "type": {
+                "value": "",
+                "classification": ""
+              },
+              "ability": "",
+              "bonus": ""
+            },
+            "damage": {
+              "critical": {
+                "bonus": ""
+              },
+              "includeBase": true,
+              "parts": []
+            },
+            "name": ""
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "description": {
+          "value": "<p><strong>Smartlink:</strong> When you hit a creature, you can “handshake” it: until the end of your turn, that creature can’t benefit from <strong>invisibility</strong> or be <strong>hidden</strong> against you (if it was invisible to you, it flickers into partial visibility)</p><p><strong>Quickhack Conduit:</strong> When you cast a Quickhack spell that forces <strong>one creature</strong> you can see to make a <strong>saving throw</strong>, you can fire this pistol at that creature as a <strong>bonus action</strong> (one shot). On a hit, the target makes the <strong>first saving throw</strong> against that spell with <strong>disadvantage</strong>.</p>",
+          "chat": ""
+        },
+        "identifier": "weapon",
+        "source": {
+          "revision": 1,
+          "rules": "2024"
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "ep"
+        },
+        "rarity": "",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "crew": {
+          "value": []
+        },
+        "ammunition": {},
+        "armor": {},
+        "damage": {
+          "base": {
+            "types": [
+              "piercing"
+            ],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            },
+            "number": 1,
+            "denomination": 4,
+            "bonus": ""
+          },
+          "versatile": {
+            "types": [],
+            "custom": {
+              "enabled": false
+            },
+            "scaling": {
+              "number": 1
+            }
+          }
+        },
+        "properties": [],
+        "proficient": 1,
+        "range": {
+          "units": "ft",
+          "value": null,
+          "long": null,
+          "reach": null
+        },
+        "type": {
+          "value": "martialR",
+          "baseItem": "handcrossbow"
+        },
+        "mastery": ""
+      },
+      "effects": [],
+      "flags": {
+        "LocknKey": {
+          "PickPocketDCFlag": "0",
+          "IDKeysFlag": "",
+          "RemoveKeyonUseFlag": false,
+          "LPFormulaFlag": "",
+          "LPFormulaOverrideFlag": false,
+          "LBFormulaFlag": "",
+          "LBFormulaOverrideFlag": false,
+          "ReplacementItemFlag": ""
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.weapons.Item.MXtt3j42Ha3zj4ru"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "W6esaKhHydEUfs01",
+      "sort": 0,
+      "_key": "!actors.items!1ZJAHzdlaicloVhn.W6esaKhHydEUfs01"
+    },
+    {
+      "folder": null,
+      "name": "Micro-Tool Hands “Field Tech Suite”",
+      "type": "equipment",
+      "img": "https://static.wikia.nocookie.net/cyberpunk/images/e/e0/MicroGenerator.png",
+      "system": {
+        "activities": {},
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "description": {
+          "value": "<p>Your fingertips hide retractable tools, micro-lockpicks, probe needles, and a spooling filament. You gain proficiency in <strong>Systems (Int)</strong>; if you already have it, you gain <strong>expertise</strong> instead. </p><p>In addition, you can use the <strong>Help</strong> action to assist an ally’s <strong>Systems (Int)</strong> or <strong>Netrunning (Int)</strong> check as a <strong>bonus action</strong> (you’re physically working in parallel), but only if you’re adjacent to the same device/door/panel/rig.</p>",
+          "chat": ""
+        },
+        "identifier": "equipment",
+        "source": {
+          "revision": 1,
+          "rules": "2024",
+          "custom": "Hardwipe · Starting equipment"
+        },
+        "identified": true,
+        "unidentified": {
+          "description": ""
+        },
+        "container": null,
+        "quantity": 1,
+        "weight": {
+          "value": 0,
+          "units": "lb"
+        },
+        "price": {
+          "value": 0,
+          "denomination": "ep"
+        },
+        "rarity": "common",
+        "attunement": "",
+        "attuned": false,
+        "equipped": true,
+        "crew": {
+          "value": []
+        },
+        "armor": {
+          "value": null,
+          "dex": null
+        },
+        "proficient": null,
+        "properties": [],
+        "strength": null,
+        "type": {
+          "value": "hardwipe-hands",
+          "baseItem": ""
+        }
+      },
+      "effects": [],
+      "flags": {
+        "LocknKey": {
+          "PickPocketDCFlag": "0",
+          "IDKeysFlag": "",
+          "RemoveKeyonUseFlag": false,
+          "LPFormulaFlag": "",
+          "LPFormulaOverrideFlag": false,
+          "LBFormulaFlag": "",
+          "LBFormulaOverrideFlag": false,
+          "ReplacementItemFlag": ""
+        },
+        "dnd5e": {
+          "riders": {
+            "activity": []
+          }
+        },
+        "hardwipe-ruleset": {
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.cyberware.Item.2c5tfCmy3KWUfIBT"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "iDEhogA6w1DSD3tC",
+      "sort": 0,
+      "_key": "!actors.items!1ZJAHzdlaicloVhn.iDEhogA6w1DSD3tC"
+    },
+    {
+      "_id": "OFIHfbjFXig5aStH",
+      "name": "Patch Up",
+      "type": "feat",
+      "img": "icons/magic/life/heart-cross-green.webp",
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "effects": [],
+      "flags": {},
+      "system": {
+        "description": {
+          "value": "<p><strong>Action.</strong> The ripperdoc touches a creature, which regains 2d4 + 3 hit points.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activities": {
+          "XdmytJiy2n1Q6tMI": {
+            "_id": "XdmytJiy2n1Q6tMI",
+            "type": "heal",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "value": "5",
+              "units": "ft",
+              "special": "",
+              "override": true
+            },
+            "target": {
+              "affects": {
+                "count": "1",
+                "type": "creature"
+              },
+              "override": false
+            },
+            "healing": {
+              "number": 2,
+              "denomination": 4,
+              "bonus": "3",
+              "types": [
+                "healing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "number": 1
+              }
+            }
+          }
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "identifier": "patch-up",
+        "properties": []
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!actors.items!1ZJAHzdlaicloVhn.OFIHfbjFXig5aStH"
+    }
+  ],
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!actors!1ZJAHzdlaicloVhn"
+}

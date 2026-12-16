@@ -14,7 +14,7 @@ Hardwipe is a Foundry VTT module for running a Cyberpunk-flavoured game on the D
 
 Ten body regions, each holding real inventory items. Installed, working cyberware applies its passive effects; active cyberware puts its D&D5e activities next to your weapons. Charges, damage and service states are visible at a glance, and SC – Item Rarity Colors carries its rarity colours into the slots.
 
-[Set up cyberware →](docs/Cyberware.md) · [Choose a personal paper doll →](docs/Cyberware.md#personal-paper-dolls)
+[Set up cyberware →](docs/Cyberware.md) · [Choose a personal paper doll →](docs/Cyberware.md#personal-paper-dolls) · [Starter implants, weapons and NPCs →](docs/Compendium.md)
 
 ## Your turn, on one tab
 
@@ -291,6 +291,7 @@ Built and tested on **Foundry VTT 14.367 · D&D5e 6.0.6 · Ready Set Midi 14.0.1
 | --- | --- |
 | Play a character, read your Turn tab, fire crew maneuvers, spend Edge, or chat in and out of character | [Player guide](docs/Players.md) |
 | Install or swap implants, use rarity colours, or change the doll | [Cyberware](docs/Cyberware.md) |
+| Grab a starter implant, a maker's weapon or a ready NPC | [Starter compendium](docs/Compendium.md) |
 | Roll Hit Dice, recover slots, or read a rest receipt | [Rests](docs/Rests.md) |
 | Review attacks, apply and undo damage, roll saves, or keep concentration | [Combat](docs/Combat.md) |
 | Give walls HP, set thresholds, target sections, or undo a breach | [Walls](docs/Walls.md) |

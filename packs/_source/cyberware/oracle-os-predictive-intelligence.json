@@ -1,0 +1,94 @@
+{
+  "folder": "psLdzllWoVlI08dN",
+  "name": "\"Oracle OS\" Predictive Intelligence",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/c/ce/BiotechSigma.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>AI-assisted prediction and information processing. You gain:</p><ul><li><strong>Perfect Information (3/Long Rest):</strong> You can spend 1 minute analyzing a situation (combat, social encounter, building, security system). You learn three true facts about it that would normally require successful skill checks to discover.</li><li><strong>Probability Matrix:</strong> Once per turn, you can reroll any d20 roll you make. Additionally, you can grant this benefit to one ally you can see within 60 ft. once per round (they use their reaction to accept).</li><li><strong>Universal Proficiency:</strong> You are proficient in all skills. For skills you would normally have proficiency in, you instead have expertise.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "legendary",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-brain",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "swibBZfAAeWUsDol",
+  "sort": 0,
+  "_key": "!items!swibBZfAAeWUsDol"
+}

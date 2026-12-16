@@ -1,0 +1,94 @@
+{
+  "folder": "psLdzllWoVlI08dN",
+  "name": "\"Neural Daemon Suite\" ICE-Breaker Chip ⚡",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/d/df/CamilloRamManager.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Your brain runs advanced hacking routines in parallel. You gain:</p><ul><li><strong>Digital Forensics:</strong> You gain proficiency in Netrunning (Int). If already proficient, you gain expertise. When you successfully hack a device or bypass security, you can ask the GM one question about the network it's connected to and receive a truthful answer.</li><li><strong>Quickhack Efficiency:</strong> When you cast a Quickhack of 3rd level or lower, you can choose to not expend the spell slot. Once you use this feature, you can't use it again until you finish a short rest.</li><li><strong>Daemon Persistence:</strong> When you cast a concentration Quickhack, the first time you would lose concentration due to taking damage, you can choose to maintain it instead (the damage still applies). Once you use this feature, you can't use it again until you finish a short rest.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-brain",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "xlviTAHR6ovKtzQp",
+  "sort": 0,
+  "_key": "!items!xlviTAHR6ovKtzQp"
+}

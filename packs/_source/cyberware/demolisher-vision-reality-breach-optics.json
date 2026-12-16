@@ -1,0 +1,94 @@
+{
+  "folder": "Tu4xCa7pwnl2OUfC",
+  "name": "\"Demolisher Vision\" Reality-Breach Optics",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/d/df/Iconic_KiroshiOpticsBare.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>You see the fundamental structure of matter itself. You gain:</p><ul><li><strong>Disintegration Sight:</strong> As a bonus action, choose one object, structure, or piece of cover you can see within 120 ft. It is outlined in red. Your next Power weapon attack against it automatically hits and deals maximum damage. The target is destroyed regardless of remaining HP if it's an object or structure.</li><li><strong>Structural Collapse:</strong> When you destroy an object or cover with a Power weapon, all creatures within 10 ft. of it must succeed on a DC 16 Dex save or take 4d10 bludgeoning damage and be knocked prone. You can use this feature a number of times equal to your proficiency bonus per long rest.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-eyes",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "1aV0qVmgPhnk1zs6",
+  "sort": 0,
+  "_key": "!items!1aV0qVmgPhnk1zs6"
+}

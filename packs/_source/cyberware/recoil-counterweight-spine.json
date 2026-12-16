@@ -1,0 +1,94 @@
+{
+  "folder": "LuoJR8v5biIGrBgo",
+  "name": "Recoil Counterweight Spine",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/2/22/NoPainNoGain.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>When you use a <strong>Power weapon</strong>, you can choose to engage counterweight compensation. If you do, you gain one of the following:</p><p><strong>If you're wielding a ranged weapon,</strong> you can make that attack <strong>even while adjacent to an enemy</strong> without suffering disadvantage for being in close quarters (you’re braced and stabilized). </p><p><strong>If you're wielding a melee weapon, </strong>you can engage the counterweights forward, and suffer a -5 penalty to the attack roll, but gain a +10 to damage.</p><p>The tradeoff is loud and clunky: until the start of your next turn, your speed is reduced by <strong>10 ft</strong>, and you can’t take the <strong>Hide</strong> action.</p>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Starting equipment"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-spine",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "ilA6RXrOzxncP38h",
+  "sort": 0,
+  "_key": "!items!ilA6RXrOzxncP38h"
+}

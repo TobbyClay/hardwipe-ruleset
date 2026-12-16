@@ -1,0 +1,94 @@
+{
+  "folder": "psLdzllWoVlI08dN",
+  "name": "\"Maestro OS\" Inspiration Engine",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/c/ce/BiotechSigma.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Advanced social and tactical coordination protocols. You gain:</p><ul><li><strong>Bardic Inspiration Protocol:</strong> You have a number of Inspiration Dice equal to your Charisma modifier (minimum 1). These are d10s. As a bonus action, you can grant one Inspiration Die to an ally within 60 ft. who can hear you. They can add it to one ability check, attack roll, or saving throw within the next 10 minutes. You regain all expended Inspiration Dice when you finish a long rest. If you already have Bardic Inspiration dice, you gain a number of them equal to your proficiency bonus and they become d10s, if they are currently of a lower value.</li><li><strong>Jack of All Trades:</strong> You add half your proficiency bonus (rounded down) to any ability check you make that doesn't already include your proficiency bonus.</li><li><strong>Versatile Expertise:</strong> Choose three skills. You gain expertise in those skills. If you don't have proficiency, you gain proficiency first, then expertise. You can change these choices when you swap OS.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-brain",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "JP8aCMsXk4xEqJhH",
+  "sort": 0,
+  "_key": "!items!JP8aCMsXk4xEqJhH"
+}

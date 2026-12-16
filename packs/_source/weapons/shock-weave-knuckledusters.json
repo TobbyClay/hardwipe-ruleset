@@ -1,0 +1,167 @@
+{
+  "folder": "P0grKKPwvzlSnbJZ",
+  "name": "Shock-Weave Knuckledusters",
+  "type": "weapon",
+  "img": "assets/Stun-Knucks.png",
+  "system": {
+    "activities": {
+      "5YfNwRrl4DIpqTLK": {
+        "_id": "5YfNwRrl4DIpqTLK",
+        "type": "attack",
+        "sort": 0,
+        "activation": {
+          "type": "action",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "flags": {},
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "attack": {
+          "critical": {},
+          "flat": false,
+          "type": {}
+        },
+        "damage": {
+          "critical": {},
+          "includeBase": true,
+          "parts": []
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p><strong>Conductive Tap:</strong> When you hit, you can choose to “prime” the target until the start of your next turn. The next time <strong>anyone</strong> hits that target with a <strong>Quickhack</strong> (spell attack hits or failed save), it deals <strong>+1d6 lightning</strong> damage,</p><p><strong>Lag Spike:</strong> If <strong>Lag Spike</strong> triggers on a primed target, the reaction attack’s bonus damage increases by <strong>+1d6</strong>.</p><p></p><p><strong>MASTERY</strong></p><p><strong>Push:</strong> On a hit, you can push the target <strong>10 ft</strong> straight back (Large or smaller).</p>",
+      "chat": ""
+    },
+    "identifier": "mono-serration-katana",
+    "source": {
+      "revision": 1,
+      "rules": "2024"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "ammunition": {},
+    "armor": {},
+    "damage": {
+      "base": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        },
+        "number": 1,
+        "denomination": 10,
+        "bonus": ""
+      },
+      "versatile": {
+        "types": [],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        }
+      }
+    },
+    "properties": [
+      "fin",
+      "lgt"
+    ],
+    "proficient": 1,
+    "range": {
+      "units": "ft",
+      "reach": 5
+    },
+    "type": {
+      "value": "martialM",
+      "baseItem": "longsword"
+    },
+    "mastery": "push"
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "k2LgnElhaq3yDIFl",
+  "sort": 0,
+  "_key": "!items!k2LgnElhaq3yDIFl"
+}

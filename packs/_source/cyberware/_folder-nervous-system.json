@@ -1,0 +1,17 @@
+{
+  "_id": "VgGVDz6qnDXKT8JI",
+  "name": "Nervous System",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 800000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!VgGVDz6qnDXKT8JI"
+}

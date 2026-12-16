@@ -1,0 +1,94 @@
+{
+  "folder": "Tu4xCa7pwnl2OUfC",
+  "name": "“Ranger Glass” Ballistic Readout",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/5/54/KiroshiOpticsHunter.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Your optics show recoil arcs, ricochet angles, and breach points. When you make an attack with a <strong>Power weapon</strong>, you can choose to make it as a <strong>Breach Attack</strong>: you don’t deal extra damage, but if you hit, you may <strong>destroy</strong> one piece of flimsy cover the target is using (glass, drywall, cheap furniture, partitions) or punch a <strong>man-sized hole</strong> in it (GM call).<br /></p><p><strong>Once per round</strong>, if you participate in Entry Stack, you can treat your breach shot as “perfectly timed”: your ally’s reaction attack from the breach gains <strong>+1d4</strong> to hit (you’re calling the moment).</p>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Starting equipment"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-eyes",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "OMa3vP9J3ecvR5Vo",
+  "sort": 0,
+  "_key": "!items!OMa3vP9J3ecvR5Vo"
+}

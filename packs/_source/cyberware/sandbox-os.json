@@ -1,0 +1,94 @@
+{
+  "folder": "psLdzllWoVlI08dN",
+  "name": "“Sandbox” OS",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/7/7c/CyberwareCapacityBooster.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>This OS runs constant micro-sims and suggests “the least stupid option.” You gain <strong>one</strong> skill proficiency while it’s installed: <strong>Systems (Int)</strong>, <strong>Corpo Culture (Int)</strong>, <strong>Machine Understanding (Wis)</strong>, or <strong>Aura (Cha)</strong> (pick on install; changes when you swap OS).</p><p>Also, <strong>once per short rest</strong>, when you fail one of those checks, you can choose to <strong>succeed with a complication</strong> instead (you succeed, but it introduces a heat consequence like “a guard is now curious,” “a camera logs the event,” “your route is faster but louder,” etc.).</p>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Starting equipment"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-brain",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "NOkO1hEDVsvu2qCn",
+  "sort": 0,
+  "_key": "!items!NOkO1hEDVsvu2qCn"
+}

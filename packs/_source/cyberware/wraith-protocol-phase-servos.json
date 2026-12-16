@@ -1,0 +1,94 @@
+{
+  "folder": "2tZRkZRg5tXGtdaC",
+  "name": "\"Wraith Protocol\" Phase Servos",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/9/96/ReinforcedMuscles.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Experimental movement tech that defies physics. You gain:</p><ul><li><strong>Phase Dash (Recharge 5-6):</strong> As a bonus action, you can move up to 60 ft. to an unoccupied space you can see. Immediately after moving, you can make up to 3 Smart weapon attacks against different targets within range. Once you use this feature, you can't use it again until you recharge it (5-6 on d6) at the start of your turn.</li><li><strong>Untouchable:</strong> Opportunity attacks against you have disadvantage, and you can move through spaces occupied by enemies without penalty. When you use <strong>Corner Slice</strong>, you can move through solid objects and creatures as if they were difficult terrain (you must end in an unoccupied space).</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-legs",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "TnQygJGIKHZro8aD",
+  "sort": 0,
+  "_key": "!items!TnQygJGIKHZro8aD"
+}

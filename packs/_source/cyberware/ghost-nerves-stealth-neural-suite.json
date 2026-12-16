@@ -1,0 +1,107 @@
+{
+  "folder": "VgGVDz6qnDXKT8JI",
+  "name": "Ghost Nerves\" Stealth Neural Suite ⚡",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/a/ad/OilDispenser.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Complete neural control over your body's electronic signature. You gain:</p><ul><li><strong>Digital Invisibility:</strong> You have advantage on all Stealth checks. Additionally, electronic surveillance (cameras, motion sensors, thermal scanners) cannot detect you unless you want them to. You can move through monitored areas as if they were unmonitored.</li><li><strong>Trace Immunity:</strong> When you cast a Quickhack, you can mask the source. Opposition Netrunning checks to trace you have disadvantage, and even on a success, they only learn your approximate location (within 60 ft.) rather than your exact position.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": [],
+      "max": null
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-nervous",
+      "baseItem": ""
+    },
+    "cover": 0,
+    "hp": {
+      "value": null,
+      "max": null,
+      "dt": null,
+      "conditions": ""
+    },
+    "speed": {
+      "value": null,
+      "units": "ft",
+      "conditions": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "jVi737BTOgZDePic",
+  "sort": 0,
+  "_key": "!items!jVi737BTOgZDePic"
+}

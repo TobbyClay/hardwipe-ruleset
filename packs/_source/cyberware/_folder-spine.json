@@ -1,0 +1,17 @@
+{
+  "_id": "LuoJR8v5biIGrBgo",
+  "name": "Spine",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 200000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!LuoJR8v5biIGrBgo"
+}

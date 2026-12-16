@@ -1,0 +1,94 @@
+{
+  "folder": "Tu4xCa7pwnl2OUfC",
+  "name": "Kiroshi “Thermal Bloom” Optics",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/5/55/KiroshiOptics.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>You gain <strong>thermal vision</strong> out to <strong>20 ft</strong>: you can see living creatures and warm machines as clear silhouettes in darkness, smoke, and light fog. While thermal vision is active, you have <strong>advantage</strong> on <strong>Machine Understanding (Wis)</strong> checks to track someone through crowds/vents/service corridors by heat trails, and you can spot hidden body heat through thin materials (curtains, plastic, drywall) within 10 ft.<br /></p><p><strong>Tradeoff:</strong> Holograms and cold surfaces can confuse you—your <strong>first</strong> Perception check in a scene that involves heavy holograms/LED walls is made at <strong>disadvantage</strong> (then you calibrate).</p>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Starting equipment"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "uncommon",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-eyes",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "t3GWt49vp9yA3uyS",
+  "sort": 0,
+  "_key": "!items!t3GWt49vp9yA3uyS"
+}

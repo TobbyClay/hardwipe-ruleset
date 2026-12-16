@@ -1,0 +1,94 @@
+{
+  "folder": "2tZRkZRg5tXGtdaC",
+  "name": "\"Titan Anchors\" Power Spurs",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/9/96/ReinforcedMuscles.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Hydraulic leg reinforcement with recoil compensation. You gain:</p><ul><li><strong>Immovable:</strong> You have advantage on all saves and checks to resist being pushed, knocked prone, or moved against your will. Additionally, you count as one size larger for grappling and shoving.</li><li><strong>Recoil Absorption:</strong> When you hit with a Power weapon, you can choose to brace. Until the start of your next turn, you have resistance to all damage but your speed becomes 0. While braced, your Power weapon attacks deal an extra 2d8 damage.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-legs",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "OAo6MfepTTwVTYiu",
+  "sort": 0,
+  "_key": "!items!OAo6MfepTTwVTYiu"
+}

@@ -1,0 +1,94 @@
+{
+  "folder": "YpGQRWVGbj43YIl8",
+  "name": "MagPalm Lattice",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/b/b6/JointLock.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Your palms can “stick” to metal and hold a surprising load. You can hold or retrieve an item without dropping what’s in your hands: <strong>once per round</strong>, you can take <strong>one extra object interaction</strong> (draw/stow, grab a shard, pocket a keycard, snag a dropped gun, slap a button).<br /></p><p>In addition, you have <strong>advantage</strong> on checks to <strong>not be disarmed</strong>, and you have advantage on <strong>Sleight of Hand</strong> checks involving small tech (palming chips, swapping items, lifting IDs).</p>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Starting equipment"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-hands",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "iQ7NN4rF5Fd1gOXR",
+  "sort": 0,
+  "_key": "!items!iQ7NN4rF5Fd1gOXR"
+}

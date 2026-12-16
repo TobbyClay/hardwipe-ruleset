@@ -1,0 +1,89 @@
+{
+  "folder": "2tZRkZRg5tXGtdaC",
+  "name": "Anchor Spurs",
+  "type": "equipment",
+  "img": "https://static.wikia.nocookie.net/cyberpunk/images/9/96/ReinforcedMuscles.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>You can deploy micro-spikes and recoil dampers into the floor. When you take the <strong>Attack</strong> action with a <strong>Power weapon</strong>, you can choose to <strong>Anchor</strong> (no action): until the start of your next turn, your speed becomes <strong>0</strong>, but you gain two benefits: you have <strong>advantage</strong> on checks and saves to resist being <strong>pushed, shoved, or knocked prone</strong>, and your Power-weapon hits deal <strong>+PB</strong> damage to <strong>objects/cover</strong> (doors, barricades, railings, glass walls, drones on mounts).</p><p>While Anchored, you also have advantage on <strong>Systems (Int)</strong> checks to identify “load-bearing” weak points you could break with a shot.</p>",
+      "chat": ""
+    },
+    "identifier": "equipment",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Starting equipment"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "gp"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-legs",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "LocknKey": {
+      "PickPocketDCFlag": "0",
+      "IDKeysFlag": "",
+      "RemoveKeyonUseFlag": false,
+      "LPFormulaFlag": "",
+      "LPFormulaOverrideFlag": false,
+      "LBFormulaFlag": "",
+      "LBFormulaOverrideFlag": false,
+      "ReplacementItemFlag": ""
+    },
+    "hardwipe-ruleset": {
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "GKLFnghStlomy0Yl",
+  "sort": 0,
+  "_key": "!items!GKLFnghStlomy0Yl"
+}
