@@ -33,7 +33,17 @@ Use a weapon activity to make the roll; the GM confirms each target. The verdict
 
 Set a weapon's **Manufacturer** on its Details tab and its attack card wears that maker: the bar and wordmark, an emblem behind the head, the title's type, a serial plate, and the roll card's rail. The outcome still reads where it always does: the outline, the verdict strip and the targets keep their hit, miss and critical colours, and a miss fades the brand.
 
-Eleven makers have a style: **Arasaka**, **Militech**, **Kang Tao**, **Tsunami Defense Systems**, **Budget Arms**, **Malorian Arms**, **Constitutional Arms**, **Techtronika**, **Maelstrom**, and the campaign's own **PALE** (circuit hands forcing their way in through a damaged card) and **????** (a card running out of power). Any other maker shows its name on the plain card's bar; no maker keeps the plain card. A card follows the weapon's current maker, so changing it redraws the weapon's cards already in chat.
+Twenty-three makers have a style: **Arasaka**, **Militech**, **Kang Tao**, **Tsunami Defense Systems**, **Budget Arms**, **Malorian Arms**, **Constitutional Arms**, **Techtronika**, **Maelstrom**, the campaign's own **PALE** (circuit hands forcing their way in through a damaged card) and **????** (a card running out of power), and from 0.7.52 **Zetatech**, **Rostović**, **Darra Polytechnic**, **Nokota**, **Midnight Arms**, **Sternmeyer**, **Federated Arms**, **Dai Lung**, **Towa Manufacturing**, **Tsukasa**, **IEC** and **Kendachi**. Any other maker shows its name on the plain card's bar; no maker keeps the plain card. A card follows the weapon's current maker, so changing it redraws the weapon's cards already in chat.
+
+<img src="media/weapon-makers-new.webp" alt="Twelve attack cards, one confirmed hit each, for the makers added in 0.7.52: Zetatech, Rostović, Darra Polytechnic, Nokota, Midnight Arms, Sternmeyer, Federated Arms, Dai Lung, Towa Manufacturing (a Launcher), Tsukasa, IEC and Kendachi (a Monokatana)" width="900">
+
+#### Lines and different takes
+
+Every styled maker has more cards than its own. Under the weapon's Manufacturer, **Card** lists them: the maker's card (the default), its **lines**, the same card in another dress (Budget Arms' Clearance or Gold Edition, Kang Tao's Jailbroken, PALE's Dormant or Overrun), and its **different takes**, the card rebuilt around another idea of the maker: a Budget Arms till receipt, a Kabuki knock-off Arasaka hang card, a Militech briefing sheet, a Zetatech lab poster. Pick one per weapon; it applies to that weapon's cards, the ones already in chat too. A Card that isn't one of the weapon's current maker's is ignored, so changing the maker falls back to the new maker's own card.
+
+<img src="media/maker-lines.webp" alt="Twelve different takes, one confirmed hit each: a Budget Arms till receipt, a knock-off Arasakka hang card, a Militech briefing sheet, a Kang Tao targeting overlay, a Malorian test target, a PALE finder's tag, a ???? missing-asset error box, a Maelstrom gig flyer, a Midnight Arms lift placard on an Autocannon, an IEC front panel, a Tsukasa toy box and a Zetatech lab poster" width="900">
+
+Whatever the card, the outcome reads the same: the verdict strip and the targets keep their hit, miss and critical colours, and a miss fades the dressing.
 
 ### Legendary cards
 

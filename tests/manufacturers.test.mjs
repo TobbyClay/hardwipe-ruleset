@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MAKERS, STYLED, brandSlug, circuitHand, makerKey } from "../scripts/hardwipe-manufacturers.js";
+import { MAKERS, STYLED, brandSlug, circuitHand, lineFor, makerKey, makerLines, paleHands } from "../scripts/hardwipe-manufacturers.js";
+import { LINES, NEW_BRANDS, PALE_HANDS } from "../scripts/hardwipe-maker-lines.js";
 
 test("a maker's name matches its style however it's written", () => {
   assert.equal(brandSlug("Kang Tao"), "kang-tao");
@@ -18,14 +19,14 @@ test("a maker's name matches its style however it's written", () => {
 test("only question marks is the unknown maker; anything unstyled or empty gets no style", () => {
   assert.equal(brandSlug("????"), "unknown");
   assert.equal(brandSlug("?"), "unknown");
-  assert.equal(brandSlug("Sternmeyer"), "");
+  assert.equal(brandSlug("Ameritech"), "");
   assert.equal(brandSlug(""), "");
   assert.equal(brandSlug(undefined), "");
   assert.equal(brandSlug("What?"), "");
 });
 
-test("eleven styles, each reachable from a suggested name", () => {
-  assert.equal(STYLED.length, 11);
+test("twenty-three styles, each reachable from a suggested name", () => {
+  assert.equal(STYLED.length, 23);
   const reached = new Set(MAKERS.map(brandSlug).filter(Boolean));
   assert.deepEqual([...reached].sort(), [...STYLED].sort());
   assert.equal(new Set(MAKERS).size, MAKERS.length);
@@ -41,4 +42,59 @@ test("PALE's circuit hand: fourteen traces from a fourteen-line bus to five fing
     assert.equal(points.length, 4);
     assert.ok(points[3][0] < points[0][0]);
   }
+});
+
+test("the twelve newer makers by their usual names", () => {
+  assert.equal(brandSlug("Rostović"), "rostovic");
+  assert.equal(brandSlug("Rostovic"), "rostovic");
+  assert.equal(brandSlug("Darra Polytechnic"), "darra");
+  assert.equal(brandSlug("Nokota Manufacturing"), "nokota");
+  assert.equal(brandSlug("Midnight Arms"), "midnight");
+  assert.equal(brandSlug("Midnight"), "");
+  assert.equal(brandSlug("Sternmeyer Waffenfabrik"), "sternmeyer");
+  assert.equal(brandSlug("Federated Arms"), "federated");
+  assert.equal(brandSlug("Dai-Lung"), "dai-lung");
+  assert.equal(brandSlug("Towa Manufacturing"), "towa");
+  assert.equal(brandSlug("Tsukasa"), "tsukasa");
+  assert.equal(brandSlug("International Electric Corporation"), "iec");
+  assert.equal(brandSlug("Kendachi"), "kendachi");
+  assert.equal(brandSlug("Zetatech"), "zetatech");
+  assert.equal(Object.keys(NEW_BRANDS).length, 12);
+});
+
+test("every styled maker has lines and takes, each key unique and complete", () => {
+  const keys = new Set();
+  for (const slug of STYLED) {
+    const lines = makerLines(slug);
+    assert.ok(lines.some(line => line.group === "line"), `${slug} has lines`);
+    assert.ok(lines.some(line => line.group === "take"), `${slug} has takes`);
+    for (const line of lines) {
+      assert.ok(/^[a-z0-9-]+$/.test(line.key), line.key);
+      assert.ok(!keys.has(line.key), `${line.key} is unique`);
+      keys.add(line.key);
+      for (const field of ["label", "mark"]) assert.ok(line[field], `${line.key} has a ${field}`);
+      assert.equal(typeof line.emblems, "string");
+      assert.equal(typeof line.plate, "string");
+      if (line.pale) assert.ok(line.pale === "current" || line.pale === "overrun" || PALE_HANDS[line.pale], line.pale);
+    }
+  }
+  assert.deepEqual(Object.keys(LINES).sort(), [...STYLED].sort());
+  assert.equal(keys.size, 196);
+});
+
+test("a weapon's Card only counts for its own maker", () => {
+  assert.equal(lineFor("budget-arms", "ba-receipt")?.label, "Till receipt");
+  assert.equal(lineFor("budget-arms", " ba-receipt ")?.key, "ba-receipt");
+  assert.equal(lineFor("arasaka", "ba-receipt"), null);
+  assert.equal(lineFor("budget-arms", ""), null);
+  assert.equal(lineFor("budget-arms", undefined), null);
+  assert.equal(lineFor("", "ba-receipt"), null);
+  assert.deepEqual(makerLines("nobody"), []);
+});
+
+test("PALE's lines draw their own hands; overrun adds to the card's", () => {
+  assert.equal(paleHands("dormant").length, 1);
+  assert.equal(paleHands("chorus").length, 6);
+  assert.equal(paleHands("current").length, 7);
+  assert.equal(paleHands("overrun").length, 12);
 });
