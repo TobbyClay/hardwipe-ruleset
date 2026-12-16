@@ -156,8 +156,27 @@ export class AreaWallManager {
         flags: { [ID]: { coverReview: { sourceMessageId: canonical.id } } }
       });
       await canonical.setFlag(ID, STATE, { ...canonical.getFlag(ID, STATE), reviewPosted: true, reviewMessageId: review.id });
-      if (!game.users.activeGM) ui.notifications.warn("Wall damage is waiting for GM review. No wall HP or geometry has changed.");
+      this._cover._warnWithoutGM();
     } finally { this._proposals.delete(message.id); }
+  }
+
+  /**
+   * Ready Set Midi keeps an instantaneous area on the map while its wall review is pending, and removes it
+   * from the caster's client once the review is decided. A caster who reloaded or left while no GM was
+   * connected no longer listens, so the deciding GM removes it as well. Both removals tolerate the other.
+   */
+  static async removeDecidedAreas(state) {
+    let config = null;
+    try { config = globalThis.MidiQOL?.configSettings?.(); } catch { config = null; }
+    if (!config?.autoRemoveInstantaneousTemplate || !Array.isArray(state?.regionUuids)) return;
+    const activity = state.activityUuid ? fromUuidSync(state.activityUuid) : null;
+    if (activity?.duration?.units !== "inst") return;
+    for (const uuid of state.regionUuids) {
+      const region = fromUuidSync(uuid);
+      if (region?.documentName !== "Region" || region.parent?.id !== state.sceneId) continue;
+      try { await region.delete(); }
+      catch (error) { if (fromUuidSync(uuid)) console.warn(`${ID} | A decided area could not be removed`, error); }
+    }
   }
 
   static async verifyCard(message) {

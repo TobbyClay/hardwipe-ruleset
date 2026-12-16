@@ -77,3 +77,11 @@ Earlier attempts exposed deleted-Region synchronization races and a test-reset T
 The Ready Set Midi preview package uses the tested QA 14.0.10.2 manifest and assets with the freshly built, verified bundle. The workspace source/dist base manifests remain 14.0.10. This is a local preview cohort, not a versioned release publication.
 
 Full screenshots remain here; cropped native captures are also included in Hardwipe's wall guide and media provenance notes. No screenshots were recreated or generated. The matching companion is preserved under `preview/`; no public release is implied.
+
+## Follow-up — 2026-12-16
+
+Closes the three gaps listed under *Scope and limitations*. Checked against Foundry 14 shape data and D&D5e 6.0.6 template placement; unit tests only, not yet cast in a live world.
+
+- **Cone, line and rectangle:** D&D5e 6 places each as one Foundry shape whose `x, y` is the blast origin: a cone's apex, a line's start, and a rectangle's anchor corner (anchor 0, 0). New tests in `tests/area-walls.test.mjs` build those polygons and check front-wall sections, shielding behind a wall, walls beside the area, rotation, and a grid-snapped cube whose corner sits on a wall line. All passed without code changes.
+- **Spell attacks against walls:** the direct wall tool now accepts spell attacks (`msak`, `rsak`) that place no area, using the spell's range (Touch 5 ft, Any unlimited; Self and Special refused). `tests/wall-targeting.test.mjs` covers which activities qualify and the range rules.
+- **No GM connected:** ranged cover strays and direct wall hits now warn the attacker, as area casts already did. When a GM later applies or ignores an area review, the GM's client removes the instantaneous area itself (with Ready Set Midi's auto-remove on), so an area whose caster reloaded or left no longer stays on the map.
