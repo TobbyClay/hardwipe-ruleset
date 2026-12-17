@@ -1166,7 +1166,35 @@
         "systemId": "dnd5e",
         "systemVersion": "6.0.6"
       },
-      "flags": {},
+      "flags": {
+        "hardwipe-ruleset": {
+          "itemCover": {
+            "schema": 1,
+            "layout": "maelstrom",
+            "title": "Kagemusha Frame",
+            "tag": "Arasaka / Kagemusha",
+            "badge": "Four limbs · Full size",
+            "art": "modules/hardwipe-ruleset/assets/kagemusha/gantry-token.png",
+            "color": "#aaf8cd",
+            "showDescription": false,
+            "active": 1,
+            "rows": [
+              {
+                "label": "Fragment",
+                "text": "Only chromed creatures can trigger a limb. Gantry chooses whether to use it outside his turn. It costs no action, bonus action or reaction."
+              },
+              {
+                "label": "Shared limit",
+                "text": "One use per round across all four limbs. Each creature can trigger the frame only once per fight."
+              },
+              {
+                "label": "Triggers",
+                "text": "The Vice stops an escape. The Rivet Gun pins an attacking hand. Kickstart pursues a retreating target. Lockdown stops a creature within 5 ft."
+              }
+            ]
+          }
+        }
+      },
       "effects": [],
       "system": {
         "identifier": "kagemusha-frame",

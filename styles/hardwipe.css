@@ -3587,10 +3587,6 @@ button.hardwipe-web-tab:not([aria-selected="true"]):hover { color: var(--hw-hi);
 .hwhr-modechip.is-dis { color: #ff7a8a; }
 .hwhr-modechip.is-noadv, .hwhr-modechip.is-nodis { color: var(--hw-warn, #e0b060); }
 
-/* ==========================================================================
- * 0.7.43 attack cards appear complete: kept out of the log while they assemble.
- * ========================================================================== */
-.chat-message.hardwipe-assembling { display: none !important; }
 /* Ready Set Midi's one-line NPC save request: the card's save button covers it. */
 .chat-message.hardwipe-midi-prompt { display: none !important; }
 

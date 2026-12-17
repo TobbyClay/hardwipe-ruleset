@@ -51,7 +51,7 @@ export function renderGearCard(message, element) {
     </div>
     ${itemDetailsHTML(message, item, activity, content)}
     <div class="hardwipe-gear-saves"></div>
-    ${briefHTML(item)}`;
+    ${briefHTML(item, activity)}`;
 
   content.prepend(panel);
   element.classList.add("hardwipe-gear-ready");

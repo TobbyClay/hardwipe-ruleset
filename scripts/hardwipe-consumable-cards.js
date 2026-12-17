@@ -87,6 +87,8 @@ export function renderConsumable(message, element, panel, item, activity, { feat
   const content = element.querySelector(".message-content");
   // Attacks keep their own card (the attack roll and the GM's verdict).
   if (!content || !panel || !activity || activity.type === "attack") return;
+  // The compact utility panel has no roll slot. Preserve Midi's total, dice and bonus controls.
+  if (activity.type === "utility" && activity.roll?.formula) return;
   const t = (key, data) => data ? game.i18n.format(`HARDWIPE.Cons.${key}`, data) : game.i18n.localize(`HARDWIPE.Cons.${key}`);
   const effects = (activity.effects ?? []).map(entry => entry.effect ?? item.effects?.get(entry._id)).filter(Boolean);
   const kind = consumableKind({ type: activity.type, damageParts: activity.damage?.parts?.length ?? 0, effects: effects.length });

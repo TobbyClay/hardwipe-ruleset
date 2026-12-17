@@ -17,7 +17,6 @@ import { registerRestReceipts } from "./hardwipe-rest-receipt.js";
 import { registerConcentrationCards } from "./hardwipe-concentration.js";
 import { registerCardTheme, registerMessageCards } from "./hardwipe-message-cards.js";
 import { RangedAttackManager } from "./hardwipe-ranged.js";
-import { registerAssembly } from "./hardwipe-assembly.js";
 import { registerDamageSync } from "./hardwipe-attack-cards.js";
 import { applyNpcSavesDefault, registerNpcSaves } from "./hardwipe-npc-saves.js";
 import { registerEffectChoice } from "./hardwipe-effect-choice.js";
@@ -66,8 +65,6 @@ Hooks.once("init", async () => {
   CyberwareManager.registerCategories();
   CoverManager.registerSettings();
   CoverManager.registerControls();
-  // First of the chat hooks: later render hooks can tell a card is still being assembled.
-  registerAssembly();
   registerDamageSync();
   registerNpcSaves();
   registerEffectChoice();

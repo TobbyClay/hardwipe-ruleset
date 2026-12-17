@@ -8,7 +8,7 @@ Hardwipe is a Foundry VTT module for running a Cyberpunk-flavoured game on the D
 
 [Design a special item or feature](docs/GM.md#design-a-special-card) · [Run Gantry and fit the Kagemusha limbs](docs/Compendium.md#gantry-and-the-kagemusha-frame)
 
-> **Which version is this?** This README describes **0.7.53**, which pairs with **Ready Set Midi 14.0.10.3**. The [release](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest) carries both modules. Install them together.
+> **Which version is this?** This README describes **0.7.54**, which pairs with **Ready Set Midi 14.0.10.3**. The [release](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest) carries both modules. Install them together.
 
 ## Your body is your loadout
 
@@ -121,7 +121,7 @@ What people type reads as a comm feed. It has portraits and cut-corner bubbles, 
 
 When a player attacks, the GM sees the total, the target's AC (cover included) and the margin, and confirms **Hit**, **Critical** or **Miss** for each target. Damage and on-hit effects wait for that call.
 
-- **No flicker.** The attack card stays out of the chat log while Ready Set Midi rolls, checks hits and rolls damage, then appears once, complete, reading *Awaiting GM*. The GM's review appears with it.
+- **Rolls appear as they arrive.** Chat shows the attack first and fills in damage as it rolls. Creature attacks show *Awaiting GM* until the ruling. The GM can review the roll while damage is pending.
 - **Damage you can take back.** Damage applied by the workflow is logged on the card as **Auto**, with an **Undo** that restores the hit points. The damage row (×1, ½, ×2, Targets) logs its applications the same way.
 - **Rolls you can change.** Switch a pending attack to advantage, add a bonus, reroll a die or roll critical damage, and everything downstream follows. The GM gets a fresh review, a wall proposal still waiting for the GM is re-posted, and damage that was already applied is adjusted by the difference (*Auto · adjusted*). Undo still restores the original hit points. A natural 20 that only arrives with advantage counts as a critical.
 - **Who made it.** Set a weapon's **Manufacturer** and its card wears that maker: twenty-three of them, from Arasaka, Militech and Kang Tao to Budget Arms, Zetatech, PALE and ????. Under **Card**, pick another of the maker's cards for that weapon: a line (the card in another dress) or a different take (the card rebuilt around another idea of the maker). [Every maker's card →](docs/Cards.md#weapon-makers)
@@ -244,7 +244,7 @@ The GM pairs each player character with an NPC and enters a memory. Players keep
 
 ### Set it up
 
-1. **Install Hardwipe 0.7.53 with its Ready Set Midi** (see [Install](#install)). Braindance is built in; there is nothing else to enable.
+1. **Install Hardwipe 0.7.54 with its Ready Set Midi** (see [Install](#install)). Braindance is built in; there is nothing else to enable.
 2. **Coming from Braindance Suite?** Restore any running memory with it, then disable that module. While it is enabled, Hardwipe's Braindance stays switched off and tells the GM why.
 3. **Prepare the memory bodies.** Create or import the NPCs into the **Actors** directory; compendium NPCs must be imported first. Give them the weapons, spells and implants the players should have. Installed cyberware works like it does on a character.
 4. **Check who plays whom.** Each player character must be assigned to its player (**User Configuration → Character**) or owned by them.

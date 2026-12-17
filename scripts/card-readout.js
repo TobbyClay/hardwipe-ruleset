@@ -44,7 +44,7 @@ export function waitingOnCard(message, flags) {
   return flags?.attackReview?.status === "pending"
     || !!(flags?.attackReviewGM && !flags.attackReviewGM.decision)
     || message.classList.contains("hardwipe-review-pending")
-    || !!message.querySelector(".kg-live details[open], .kg-card .hardwipe-gear-actions button[data-action=rollAttack]:not(:disabled), .hardwipe-save-row.is-pending, .hardwipe-save-button:not(:disabled), .hardwipe-verdict.is-pending, .hardwipe-program-status.is-running, .hardwipe-wall-card.is-review:not(.is-resolved), .hardwipe-review-card:not(.is-resolved), .hardwipe-review-actions button:not(:disabled), .hardwipe-contest-roll");
+    || !!message.querySelector(".kg-card .hardwipe-gear-actions button[data-action=rollAttack]:not(:disabled), .hardwipe-save-row.is-pending, .hardwipe-save-button:not(:disabled), .hardwipe-verdict.is-pending, .hardwipe-program-status.is-running, .hardwipe-wall-card.is-review:not(.is-resolved), .hardwipe-review-card:not(.is-resolved), .hardwipe-review-actions button:not(:disabled), .hardwipe-contest-roll");
 }
 
 // Collapse into a real button. The original nodes stay mounted with their native action handlers.

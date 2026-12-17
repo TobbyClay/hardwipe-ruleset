@@ -81,9 +81,32 @@ function pruneMotion() {
   }
 }
 
+// Foundry waits on every image in the log before it follows a new post. A slow
+// portrait can leave several rolls below the viewport. Follow on the first frame
+// as well, without moving a reader browsing history or replaying old messages.
+const newRolls = new WeakSet();
+
+function followRoll(message, element) {
+  if (!element || !newRolls.has(message)) return;
+  const chat = ui.chat;
+  if (!chat?.isAtBottom && !chat?.popout?.isAtBottom) return;
+  requestAnimationFrame(() => {
+    if (!element.isConnected || element.nextElementSibling || !element.parentElement?.matches(".chat-log")) return;
+    const log = chat.element?.contains(element) ? chat : chat.popout;
+    if (log?.isAtBottom && log.element?.contains(element)) log.scrollBottom();
+  });
+}
+
 export function registerCardTools() {
+  Hooks.on("createChatMessage", message => {
+    if (message.isRoll || message.type === "usage" || message.flags?.[MODULE_ID]?.attackReviewGM) newRolls.add(message);
+  });
   Hooks.on("preCreateChatMessage", message => snapshot(message));
-  Hooks.on("renderChatMessageHTML", (message, html) => watchMotion(html?.querySelector ? html : html?.[0]));
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    const element = html?.querySelector ? html : html?.[0];
+    watchMotion(element);
+    followRoll(message, element);
+  });
   // After the card renderers (registered at setup before this), so the cards are built.
   Hooks.once("setup", () => Hooks.on("dnd5e.renderChatMessage", (message, html) => foldControl(message, html)));
   Hooks.once("ready", () => {

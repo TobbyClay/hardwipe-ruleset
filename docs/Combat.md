@@ -12,7 +12,9 @@ With **GM-confirmed attacks** enabled, every targeted creature attack waits for 
 
 Damage may already be rolled, but damage application and on-hit effects wait. Attacks with no creature target show an attack roll without inventing a verdict. Direct wall attacks use their own Apply/Ignore flow.
 
-The attack card stays out of the chat log while Ready Set Midi rolls the attack, checks hits and rolls damage, and appears once it is complete. The GM's review appears with it. If a workflow stalls, the card shows after a few seconds in whatever state it reached.
+The attack card appears when Foundry posts it. The roll, the private GM review and damage appear as each becomes available. At the bottom of chat, new rolls scroll into view even while portraits are loading.
+
+For a reminder on a weapon or implant attack, use the activity description or the item's Chat Description. The full description stays on the sheet.
 
 Natural 20 and natural 1 outcomes still require explicit confirmation. A natural 20 cannot pass through full physical wall cover. A melee total at least 10 above AC proposes a critical for the GM to confirm or downgrade.
 
