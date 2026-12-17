@@ -1,8 +1,10 @@
 import { MODULE_ID, escapeHTML, plainActivityLabel, repeatsLabel } from "./hardwipe-state.js";
+import { itemDistance } from "./card-readout.js";
+import { CyberwareManager } from "./hardwipe-cyberware.js";
 import { HardwipeRules } from "./hardwipe-rules.js";
 import {
   aggregateCriticalDamage, bindBrief, briefHTML, decorateRollCard, fallenTargets, insertAfterDamage, markDamageTypes, stampHTML, propertyChipsHTML, rarityClasses, recordSaveTargets,
-  recordWorkflowDamage, rollCriticalDice, saveBlock, saveState, shownRarity
+  recordWorkflowDamage, rollCriticalDice, saveBlock, saveState, shownRarity, weaponSaveStripHTML
 } from "./hardwipe-attack-cards.js";
 import { settleCard } from "./hardwipe-assembly.js";
 import { applyCoupDeGrace, coupDeGraceFor, coupTargets } from "./hardwipe-coup.js";
@@ -11,7 +13,7 @@ import { bindLegendControl, dressLegendary, legendControlHTML, legendaryDesign, 
 import { isSpellCard, renderSpellCard } from "./hardwipe-spell-cards.js";
 import { isImplantCard, renderImplantCard } from "./hardwipe-implant-cards.js";
 import { isCheckCard, renderCheckCard } from "./hardwipe-check-cards.js";
-import { isGearCard, renderGearCard } from "./hardwipe-item-cards.js";
+import { finishItemCard, isGearCard, itemDetailsHTML, renderGearCard } from "./hardwipe-item-cards.js";
 
 const CARD_FLAG = "attackReview";      // On the attack card: status and final outcomes, visible to everyone.
 const REVIEW_FLAG = "attackReviewGM";  // On the GM-only review message: totals, AC and suggestions.
@@ -20,7 +22,7 @@ const SETTING = "attackReview";
 const MIDI = "midi-qol";
 const OUTCOMES = new Set(["hit", "critical", "miss", "fumble"]);
 const OUTCOME_ICONS = { hit: "fa-check", critical: "fa-burst", miss: "fa-xmark", fumble: "fa-skull" };
-const VERDICT_ICONS = { ...OUTCOME_ICONS, pending: "fa-hourglass-half", mixed: "fa-list-check", attack: "fa-crosshairs" };
+const STRIP_STATES = new Set([...OUTCOMES, "pending", "mixed", "attack"]);
 // Spell attacks read as cyber attacks in Hardwipe.
 const ATTACK_KINDS = {
   melee: { icon: "fa-sword", label: "HARDWIPE.Attack.KindMelee" },
@@ -563,19 +565,17 @@ export class AttackReviewManager {
     markDamageTypes(message, element);
     // Once a GM has ruled on a reviewed attack, its roll is settled: the advantage switch locks.
     const locked = reviewSettled(message);
-    // Spells: the program window, for every spell card (spell attacks carry their verdict inside it).
-    if (isSpellCard(message)) {
-      const view = attackView(message) ?? midiAttackView(message);
-      // Retroactive advantage stays available while the GM decides; afterwards the roll is settled.
+    // Program and implant panels use the same public attack strip as weapon cards.
+    const spell = isSpellCard(message);
+    if (spell || isImplantCard(message)) {
+      const activity = message.getAssociatedActivity?.();
+      const view = attackView(message) ?? unreviewedAttackView(message, activity);
       element.classList.toggle("hardwipe-review-pending", !!view?.pending);
-      renderSpellCard(message, element, view ? { pending: view.pending, tone: view.tone, locked, verdict: verdictHTML(view), targets: targetsHTML(view) } : null);
-      return;
-    }
-    // Implants: the diagnostic panel, with the same verdict and targets for attack implants.
-    if (isImplantCard(message)) {
-      const view = attackView(message) ?? midiAttackView(message);
-      element.classList.toggle("hardwipe-review-pending", !!view?.pending);
-      renderImplantCard(message, element, view ? { pending: view.pending, tone: view.tone, locked, verdict: verdictHTML(view), targets: targetsHTML(view) } : null);
+      const render = spell ? renderSpellCard : renderImplantCard;
+      const kind = spell ? "cyber" : view?.kind ?? attackKind(activity);
+      const distance = view ? itemDistance(kind, message.getAssociatedItem?.(), activity, game.i18n.localize("HARDWIPE.Cards.Reach")) : "";
+      render(message, element, view ? { pending: view.pending, tone: view.tone, locked,
+        verdict: attackStripHTML({ ...view, kind }, distance), targets: targetsHTML(view) } : null);
       return;
     }
     const view = attackView(message) ?? weaponView(message);
@@ -587,11 +587,15 @@ export class AttackReviewManager {
       element.querySelectorAll(".hardwipe-attack-head").forEach(node => node.remove());
       element.classList.add("hardwipe-attack-message", "hardwipe-weapon-message");
       element.classList.toggle("hardwipe-review-pending", view.pending);
-      element.querySelector(".message-content")?.insertAdjacentHTML("afterbegin", weaponHeadHTML(view, item, activity, card));
-      // The weapon's legendary card, else the maker's style, else the base card (hardwipe-legendary.js, hardwipe-manufacturers.js).
-      dressLegendary(element, card);
-      brandCard(element, card ? "" : itemMaker(item), message.id, itemLine(item));
+      const content = element.querySelector(".message-content");
+      if (!content) return;
+      content.insertAdjacentHTML("afterbegin", weaponHeadHTML(view, item, activity, card, { message, saves }));
+      styleWeaponHead(element, item, card, message.id);
       bindLegendControl(element, item);
+      if (view.isSave) {
+        finishItemCard(message, element, content.firstElementChild, saves, item, activity);
+        return;
+      }
       bindBrief(message, element, item);
       decorateRollCard(message, element, { pending: view.pending, saves, tone: view.tone, locked });
       return;
@@ -771,7 +775,7 @@ function clearTargetDamage(damageItem, actor) {
     newTempHP: actor?.system.attributes.hp.temp ?? damageItem.oldTempHP });
 }
 
-function attackKind(activity, melee) {
+function attackKind(activity, melee = activity?.attack?.type?.value === "melee" || activity?.actionType === "mwak") {
   if (["msak", "rsak"].includes(activity?.actionType)) return "cyber";
   return melee ? "melee" : "ranged";
 }
@@ -785,13 +789,13 @@ function nameBarHTML(name, rarity, status) {
 }
 
 /** Attack type tag and the activity; the weapon heads the card and the actor heads the message. */
-function kindRowHTML(kind, activity, weapon) {
+function kindRowHTML(kind, activity, weapon, detailOnly = false) {
   const config = ATTACK_KINDS[kind];
   const label = config ? game.i18n.localize(config.label) : "";
   // "Ranged Attack · Attack" says it twice: a default activity name gives way to the tag.
   const detail = repeatsLabel(activity, weapon, label) ? "" : activity;
-  if (!config && !detail) return "";
-  const tag = config ? `<span class="hardwipe-attack-kind is-${kind}"><i class="fas ${config.icon}" inert></i>${escapeHTML(label)}</span>` : "";
+  if ((detailOnly || !config) && !detail) return "";
+  const tag = config && !detailOnly ? `<span class="hardwipe-attack-kind is-${kind}"><i class="fas ${config.icon}" inert></i>${escapeHTML(label)}</span>` : "";
   return `<div class="hardwipe-attack-kind-row">${tag}${detail ? `<span class="hardwipe-attack-activity">${escapeHTML(detail)}</span>` : ""}</div>`;
 }
 
@@ -851,10 +855,9 @@ function attackView(message) {
       : !reviewed && reasons.includes("natural20") ? "StatusNatural20" : null;
   const activity = message.getAssociatedActivity?.();
   const item = message.getAssociatedItem?.();
-  const melee = ["mwak", "msak"].includes(activity?.actionType);
   return {
     pending, tone, verdict: verdictLabel(tone, reviewed), status: statusKey ? game.i18n.localize(`HARDWIPE.Attack.${statusKey}`) : "",
-    kind: ATTACK_KINDS[state.kind] ? state.kind : attackKind(activity, melee),
+    kind: ATTACK_KINDS[state.kind] ? state.kind : attackKind(activity),
     weapon: item?.name ?? message.system?.item?.name ?? "", activity: plainActivityLabel(activity?.name), rarity: rarityClasses(item),
     targets, application: state.application
   };
@@ -872,23 +875,38 @@ function verdictLabel(tone, reviewed) {
   return game.i18n.localize(`HARDWIPE.Attack.${key}`);
 }
 
+// Only the activity in use decides the strip. An attack with a secondary save keeps its attack result.
+function weaponSaveView(item, activity) {
+  return {
+    isSave: true, tone: "attack", pending: false, status: "",
+    kind: item.system?.type?.value?.endsWith("M") ? "melee" : "ranged",
+    weapon: item.name, activity: plainActivityLabel(activity.name)
+  };
+}
+
 /** Weapon presentation also applies to GM attacks and attacks without a reviewed target. */
 function weaponView(message) {
   if (message.type !== "usage") return null;
   const item = message.getAssociatedItem?.();
   if (item?.type !== "weapon") return null;
   const activity = message.getAssociatedActivity?.();
+  if (activity?.type === "save") return weaponSaveView(item, activity);
   if (activity?.type !== "attack" && !activity?.attack) return null;
-  const midi = message.flags?.[MIDI];
-  const result = midiAttackView(message);
-  // Without a target there is no hit/miss verdict. Show the attack and its rolls instead.
-  const tone = midi?.isFumble ? "fumble" : midi?.isCritical ? "critical" : "attack";
   return {
-    pending: false, tone, verdict: tone === "attack" ? game.i18n.localize("HARDWIPE.Attack.Attack") : verdictLabel(tone, false),
-    status: "", targets: [], ...result,
-    kind: attackKind(activity, ["mwak", "msak"].includes(activity?.actionType)),
+    ...unreviewedAttackView(message, activity),
+    kind: attackKind(activity),
     weapon: item.name, activity: plainActivityLabel(activity?.name), rarity: rarityClasses(item)
   };
+}
+
+// A roll without a target still has an attack type, but has no implied hit or miss.
+function unreviewedAttackView(message, activity) {
+  const result = midiAttackView(message);
+  if (result) return result;
+  if (activity?.type !== "attack" && !activity?.attack) return null;
+  const midi = message.flags?.[MIDI];
+  const tone = midi?.isFumble ? "fumble" : midi?.isCritical ? "critical" : "attack";
+  return { pending: false, tone, verdict: tone === "attack" ? "" : verdictLabel(tone, false), status: "", targets: [] };
 }
 
 /** Ready Set Midi's own result, for attacks outside the GM review (an NPC's, for example). */
@@ -909,9 +927,20 @@ function midiAttackView(message) {
   return { pending: false, tone, verdict: verdictLabel(tone, false), status: "", targets };
 }
 
-/** The verdict strip: one word for the attack, in the result's colour. */
-function verdictHTML(view) {
-  return `<div class="hardwipe-verdict is-${view.tone}"><b>${escapeHTML(view.verdict)}</b><i class="fas ${VERDICT_ICONS[view.tone] ?? "fa-list-check"}" inert></i></div>`;
+/** Type and distance stay in place while the public result changes. */
+export function attackStripHTML({ kind, tone, verdict }, distance = "") {
+  const config = Object.hasOwn(ATTACK_KINDS, kind) ? ATTACK_KINDS[kind] : null;
+  const label = game.i18n.localize(config?.label ?? "HARDWIPE.Attack.Attack");
+  const state = STRIP_STATES.has(tone) ? tone : "attack";
+  const outcome = state === "attack" ? "" : verdict || verdictLabel(state, false);
+  const shortKey = { pending: "Pending", critical: "CritTag", fumble: "StripFumble", mixed: "StripMixed" }[state];
+  const confirmed = (state === "hit" || state === "miss") && outcome !== verdictLabel(state, false);
+  const short = confirmed ? (state === "hit" ? "✓ " : "✕ ") + verdictLabel(state, false) : shortKey ? game.i18n.localize("HARDWIPE.Attack." + shortKey) : "";
+  return `<div class="hardwipe-verdict hw-attack-strip is-${state}">
+    <span class="hardwipe-attack-kind is-${config ? kind : "attack"}">${escapeHTML(label)}</span>
+    ${distance ? `<span class="hw-distance">${escapeHTML(distance)}</span>` : ""}
+    ${outcome ? `<b${short ? ` data-brief="${escapeHTML(short)}" aria-label="${escapeHTML(outcome)}" title="${escapeHTML(outcome)}"` : ""}>${escapeHTML(outcome)}</b>` : `<i class="hw-strip-mark" aria-hidden="true"></i>`}
+  </div>`;
 }
 
 /** Target rows: no result text; colour, rail and the portrait's lock ring carry it. Mixed results add an icon. */
@@ -964,11 +993,33 @@ function coverSnapshot(workflow, token) {
   return { level: bonus >= 5 ? "threeQuarters" : "half", material: wallBonus >= statusBonus ? material() : "" };
 }
 
+/** Draw the same head on an Item without creating a ChatMessage or roll controls. */
+export function renderWeaponPlate(element, item, uid) {
+  const card = legendaryDesign(item);
+  element.innerHTML = weaponPreview(item, card);
+  styleWeaponHead(element, item, card, uid);
+}
+
+function styleWeaponHead(element, item, card, uid) {
+  // The weapon's legendary card, else the maker's style, else the base card (hardwipe-legendary.js, hardwipe-manufacturers.js).
+  dressLegendary(element, card);
+  brandCard(element, card || (item?.system?.identified === false && !game.user.isGM) ? "" : itemMaker(item), uid, itemLine(item), item?.system?.damage?.base?.types?.has?.("bludgeoning"));
+  // These are cosmetic indicators only. Never infer a link from the weapon model.
+  if (card && (item?.system?.identified !== false || game.user.isGM)) element.dataset.hwBrand = itemMaker(item);
+  const chrome = item?.actor?.items;
+  if (element.classList.contains("hw-line-kt-hud") || element.classList.contains("hw-line-mn-lift")) {
+    const enabled = chrome?.filter(implant => (implant.system?.identified !== false || game.user.isGM) && CyberwareManager.isOperational(implant)) ?? [];
+    element.classList.toggle("hw-chrome", enabled.some(i => i.system.type.value === "hardwipe-arms"));
+    element.classList.toggle("hw-sightlink", enabled.some(i => i._stats?.compendiumSource?.endsWith(".EHLJ5DOid2fgVtCN") || /\bsightlink pro\b/i.test(i.name)));
+  }
+}
+
 /** A weapon's head with no attack behind it, for the card editors: its first attack's kind, its chips, the outcome's tone. */
 function weaponPreview(item, card, tone = "attack") {
-  const activity = item?.system?.activities?.find?.(entry => entry.type === "attack");
-  const view = { tone, status: "", pending: false, verdict: "", targets: [], weapon: item?.name ?? "",
-    kind: attackKind(activity, ["mwak", "msak"].includes(activity?.actionType)), activity: plainActivityLabel(activity?.name) };
+  const activities = item?.system?.activities;
+  const activity = activities?.find?.(entry => entry.type === "attack") ?? activities?.find?.(entry => entry.type === "save");
+  const view = activity?.type === "save" ? weaponSaveView(item, activity) : { tone, status: "", pending: false, verdict: "", targets: [], weapon: item?.name ?? "",
+    kind: attackKind(activity), activity: plainActivityLabel(activity?.name) };
   return weaponHeadHTML(view, item, activity, card, { preview: true });
 }
 setWeaponPreview(weaponPreview);
@@ -979,14 +1030,19 @@ setWeaponPreview(weaponPreview);
  * With a legendary card the same parts go into that card's head. A preview (the GM's card editor) leaves out the
  * result, the description and the crown.
  */
-function weaponHeadHTML(view, item, activity, card = null, { preview = false } = {}) {
+function weaponHeadHTML(view, item, activity, card = null, { preview = false, message = null, saves = null } = {}) {
   const typeLabel = item?.system?.type?.label || (item ? game.i18n.localize(CONFIG.Item.typeLabels?.[item.type] ?? item.type) : "");
   const rarity = shownRarity(item, { isGM: game.user.isGM });
   const rarityLabel = rarity ? game.i18n.localize(CONFIG.DND5E.itemRarity?.[rarity] ?? rarity) : "";
   const parts = {
     tone: view.tone, name: escapeHTML(view.weapon), type: escapeHTML(typeLabel), rarity: escapeHTML(rarityLabel), status: escapeHTML(view.status),
-    kind: kindRowHTML(view.kind, view.activity, view.weapon), props: propertyChipsHTML(item, activity),
-    verdict: preview ? "" : verdictHTML(view), targets: preview ? "" : targetsHTML(view), brief: preview ? "" : briefHTML(item),
+    kind: view.isSave && message ? "" : kindRowHTML(view.kind, view.activity, view.weapon, true),
+    props: view.isSave && message ? itemDetailsHTML(message, item, activity) : propertyChipsHTML(item, activity, { includeRange: false }),
+    verdict: view.isSave ? weaponSaveStripHTML(message, activity, saves, view.kind === "melee")
+      : attackStripHTML(preview ? { kind: view.kind, tone: "attack" } : view,
+        itemDistance(view.kind, item, activity, game.i18n.localize("HARDWIPE.Cards.Reach"))),
+    targets: preview ? "" : view.isSave ? '<div class="hardwipe-gear-saves"></div>' : targetsHTML(view),
+    brief: preview ? "" : briefHTML(item),
     meta: !preview && view.application === "gm" ? `<div class="hardwipe-chat-meta">${escapeHTML(game.i18n.localize("HARDWIPE.Attack.AppliedByGM"))}</div>` : "",
     control: preview ? "" : legendControlHTML(item)
   };
@@ -996,6 +1052,7 @@ function weaponHeadHTML(view, item, activity, card = null, { preview = false } =
     <div class="hardwipe-attack-namebar"><span class="hardwipe-attack-type">${[parts.type, parts.rarity].filter(Boolean).join(" · ")}</span>
       <span class="hardwipe-attack-status">${parts.status}</span>${parts.control}</div>
     <div class="hardwipe-title-row">${rarityClass ? `<span class="hardwipe-gem ${rarityClass}"></span>` : ""}<div class="hardwipe-chat-title hardwipe-item-title ${rarityClass}" data-text="${parts.name}">${parts.name}</div></div>
+    ${item?.img ? `<figure class="hardwipe-attack-kind-row hw-item-image"><img src="${escapeHTML(item.img)}" alt="" draggable="false"></figure>` : ""}
     ${parts.kind}
     ${parts.props}
     ${parts.verdict}

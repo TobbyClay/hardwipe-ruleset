@@ -2,7 +2,7 @@
 
 [← Overview](../README.md) · [Cyberware](Cyberware.md) · [GM guide](GM.md)
 
-Hardwipe ships three compendium packs in a **Hardwipe** folder: **Hardwipe Cyberware**, **Hardwipe Weapons** and **Hardwipe NPCs**. The cyberware and weapons are the campaign's own sample items from the Hardwipe world, set up for the module; the NPCs are new and carry those items. Players can browse the two item packs; the NPC pack is GM-only.
+The **Hardwipe** folder holds four packs. Players can browse **Hardwipe Cyberware** and **Hardwipe Weapons**. **Hardwipe NPCs** and **Hardwipe · Kagemusha** are for the GM.
 
 ## Cyberware
 
@@ -30,7 +30,7 @@ Gorilla Arm Mk0, Mantis Blade Lite, Monowire Trainer Coil and THE Silverhand wer
 
 ## Weapons by maker
 
-One folder per maker. A weapon whose name starts with a maker has its **Manufacturer** set, so its attack card takes that maker's style; Tsukasa and IEC have no style yet, so their cards show the name on the bar. Weapons with no maker in the name are in **Unbranded**.
+One folder per maker. A weapon whose name starts with a maker has its **Manufacturer** set, so its attack card takes that maker's style. Weapons with no maker in the name are in **Unbranded**.
 
 **Arasaka** (14): Arasaka "Blackwall Breach" ICE-Killer Rifle ⚡, Arasaka "Cascader" Smart Targeting Rifle, Arasaka "Daemon Link" Netrunner Pistol ⚡, Arasaka "Dragon's Breath" Incendiary Shotgun, Arasaka "Executive" Suppression Pistol, Arasaka "Final Line" Defender Shotgun, Arasaka "Ghost Protocol" ICE-Breaker Pistol ⚡, Arasaka "Homing Dart" Tracker Pistol, Arasaka "Narrative Edge" Executive Blade, Arasaka "Onyx Fang" Executive Eliminator, Arasaka "Ricochet King" Ballistic Rifle, Arasaka "Stagger Frame" Control Pistol, Arasaka “Hushhound” Smart Shotgun, Arasaka “Viper” Power Pistol
 
@@ -60,15 +60,22 @@ New stat blocks. They carry copies of the pack items, with their implants instal
 | Corporate Security Officer | 2 | 15 | 33 | Arasaka “Viper”, Grip-Lock Knuckledusters, “Smartlane” Targeting Optics (installed); Multiattack |
 | Chrome Bruiser | 3 | 14 | 58 | Militech “Doorbell”, Gorilla Arm Mk0, Anchor Spurs and Pain Editor (installed); Multiattack |
 | Corporate Tactical Lead | 5 | 16 | 78 | Militech “Rail Choir”, Arasaka “Viper”, Reflex Governor, “Ranger Glass” and Recoil Counterweight Spine (installed); Multiattack |
+| Gantry | 6 | 17 | 136 | The Vice, Rivet Gun, Kickstart, Lockdown, Multiattack and Kagemusha Frame |
 
-Their numbers are first guesses and haven't been playtested.
+## Gantry and the Kagemusha frame
+
+Import Gantry from **Hardwipe NPCs** into Actors. His **Cyberware** tab has the actions for all four installed limbs. Open **Multiattack** for the sequence. Roll a Vice strike, then either a punch or a nail shot. Toss takes a separate bonus action. Use Kickstart’s **Landing** for the DC 17 Strength save. Vibes uses Insight on the D&D5e sheet.
+
+The GM tracks the fragment across the four limbs. Only a chromed creature can trigger it, only outside the wearer’s turn, at most once per creature per fight. The wearer may decline. One use per round covers the entire frame.
+
+**Hardwipe · Kagemusha** has four versions of each limb. Give the character the item for the current fit. **Gantry** includes his encounter actions. **Player fit**, **Refit 1** and **Full size** give the player versions with their own activities. A left and right piece can share a region. Replacing one side leaves its partner installed. Fitting a whole-region implant replaces both sides.
 
 ## What changed from the world copies
 
 - Cyberware got its Hardwipe region; equipment types such as Ring or Vehicle, used as placeholders, were replaced.
 - Pasted formatting (class and data attributes) was removed from descriptions. Links to world items, such as an Entry Stack crew maneuver, became plain text, because a module can't link into a world.
 - Left out: the copies of the Foamfang shotgun, the generic “Weapon”, and Alt's Neural Archive.
-- Images are kept as they were. Most link to outside websites, and three point at files in this world's own folders (Grip-Lock and Shock-Weave Knuckledusters, THE Silverhand), which other installs won't have.
+- The weapon and cyberware packs link to Cyberpunk Wiki images. These require a connection to the image host. The Kagemusha artwork ships with the module.
 
 ## Editing the packs
 

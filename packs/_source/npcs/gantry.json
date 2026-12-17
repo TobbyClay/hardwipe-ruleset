@@ -1,0 +1,1196 @@
+{
+  "_id": "GantryKagemusha1",
+  "name": "Gantry",
+  "type": "npc",
+  "img": "modules/hardwipe-ruleset/assets/kagemusha/gantry.png",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "effects": [],
+  "system": {
+    "abilities": {
+      "str": {
+        "value": 22,
+        "proficient": 1
+      },
+      "dex": {
+        "value": 12,
+        "proficient": 0
+      },
+      "con": {
+        "value": 16,
+        "proficient": 1
+      },
+      "int": {
+        "value": 10,
+        "proficient": 0
+      },
+      "wis": {
+        "value": 13,
+        "proficient": 0
+      },
+      "cha": {
+        "value": 14,
+        "proficient": 0
+      }
+    },
+    "skills": {
+      "ath": {
+        "value": 1,
+        "ability": "str"
+      },
+      "itm": {
+        "value": 1,
+        "ability": "cha"
+      },
+      "ins": {
+        "value": 1,
+        "ability": "wis"
+      }
+    },
+    "attributes": {
+      "ac": {
+        "calc": "natural",
+        "flat": 17
+      },
+      "hp": {
+        "value": 136,
+        "max": 136,
+        "temp": null,
+        "tempmax": null,
+        "formula": "16d10 + 48"
+      },
+      "movement": {
+        "walk": "30",
+        "units": null,
+        "hover": false
+      },
+      "senses": {
+        "units": null,
+        "special": "",
+        "ranges": {
+          "darkvision": 60
+        }
+      }
+    },
+    "details": {
+      "biography": {
+        "value": "<p><strong>Maelstrom lieutenant and enforcer.</strong> Gantry is 2.1 m tall. He speaks quietly and waits for an answer. His optics never blink.</p><p>He recovered four limbs of an Arasaka Kagemusha security chassis from the Pale, one at a time. A thin line of green runs through the seams just before the frame moves.</p><p><strong>Dermal plating</strong> gives AC 17. Red optics give darkvision out to 60 ft. Vibes uses Insight (+4). Passive Perception 11.</p><p><strong>Multiattack.</strong> Make one Strike with the Vice, followed by one Punch or Nail shot with the Rivet Gun. Toss is a separate bonus action.</p>",
+        "public": ""
+      },
+      "alignment": "",
+      "type": {
+        "value": "humanoid",
+        "subtype": "Human"
+      },
+      "cr": 6,
+      "habitat": {
+        "value": [
+          {
+            "type": "urban"
+          }
+        ],
+        "custom": ""
+      }
+    },
+    "traits": {
+      "size": "lg",
+      "languages": {
+        "value": [],
+        "custom": "English, Maelstrom street slang"
+      }
+    },
+    "source": {
+      "custom": "Hardwipe · Kagemusha",
+      "rules": "2024"
+    }
+  },
+  "prototypeToken": {
+    "name": "Gantry",
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 20,
+    "displayBars": 20,
+    "bar1": {
+      "attribute": "attributes.hp"
+    },
+    "texture": {
+      "src": "modules/hardwipe-ruleset/assets/kagemusha/gantry-token.png"
+    },
+    "width": 2,
+    "height": 2
+  },
+  "items": [
+    {
+      "_id": "f7e96c4ac028755f",
+      "name": "The Vice",
+      "type": "equipment",
+      "folder": null,
+      "img": "modules/hardwipe-ruleset/assets/kagemusha/vice.svg",
+      "system": {
+        "identifier": "kagemusha-gantry-vice",
+        "source": {
+          "revision": 1,
+          "rules": "2024",
+          "custom": "Hardwipe · Kagemusha"
+        },
+        "type": {
+          "value": "hardwipe-arms",
+          "baseItem": ""
+        },
+        "quantity": 1,
+        "rarity": "legendary",
+        "proficient": 1,
+        "equipped": true,
+        "identified": true,
+        "unidentified": {
+          "name": "Unidentified cyberware",
+          "description": ""
+        },
+        "attunement": "",
+        "attuned": false,
+        "properties": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "description": {
+          "value": "<p><strong>Left arm · Gantry · Full size</strong></p><p><strong>Strike</strong> Melee · +9 · 5 ft · 2d8 + 6 bludgeoning<br><strong>On hit</strong> Grapple one creature. Escape DC 17.<br><strong>Toss</strong> Bonus · Throw up to 20 ft · Held target · Prone · 2d6</p><p><strong>Detain</strong> A chromed creature tries to escape your grapple with the Vice. The escape attempt fails.</p><p>The wearer chooses whether to trigger the fragment. It costs no action, bonus action or reaction. Only chromed creatures can trigger it, never on the wearer’s turn. All four limbs share one use per round. Each target can trigger the fragment only once per fight.</p><p>Carrying a loose limb requires both hands and reduces speed by 10 ft. It can serve as an improvised weapon. Installation requires a ripper willing to fit relic chrome.</p>",
+          "chat": ""
+        },
+        "activities": {
+          "811a2ceff41cef98": {
+            "_id": "811a2ceff41cef98",
+            "name": "Strike",
+            "type": "attack",
+            "sort": 100000,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "override": true
+            },
+            "description": {
+              "value": "Grapple one creature on a hit."
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": true
+            },
+            "range": {
+              "units": "ft",
+              "value": "5",
+              "override": true
+            },
+            "target": {
+              "affects": {
+                "type": "creature",
+                "count": "1",
+                "choice": false
+              },
+              "template": {
+                "units": "ft",
+                "contiguous": false
+              },
+              "override": true,
+              "prompt": false
+            },
+            "consumption": {
+              "targets": [],
+              "spellSlot": false,
+              "scaling": {
+                "allowed": false
+              }
+            },
+            "effects": [],
+            "flags": {
+              "hardwipe-ruleset": {
+                "escapeDC": 17
+              }
+            },
+            "attack": {
+              "ability": "str",
+              "flat": false,
+              "critical": {},
+              "type": {
+                "value": "melee",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "includeBase": false,
+              "critical": {},
+              "parts": [
+                {
+                  "number": 2,
+                  "denomination": 8,
+                  "bonus": "@mod",
+                  "types": [
+                    "bludgeoning"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "number": 1
+                  }
+                }
+              ]
+            }
+          },
+          "60943719e65a43db": {
+            "_id": "60943719e65a43db",
+            "name": "Toss",
+            "type": "damage",
+            "sort": 200000,
+            "activation": {
+              "type": "bonus",
+              "value": 1,
+              "override": true
+            },
+            "description": {
+              "value": "Bonus action. Throw the held creature up to 20 ft. It lands prone."
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": true
+            },
+            "range": {
+              "units": "ft",
+              "value": "20",
+              "override": true
+            },
+            "target": {
+              "affects": {
+                "type": "creature",
+                "count": "1",
+                "choice": false
+              },
+              "template": {
+                "units": "ft",
+                "contiguous": false
+              },
+              "override": true,
+              "prompt": false
+            },
+            "consumption": {
+              "targets": [],
+              "spellSlot": false,
+              "scaling": {
+                "allowed": false
+              }
+            },
+            "effects": [],
+            "flags": {},
+            "damage": {
+              "critical": {
+                "allow": false
+              },
+              "parts": [
+                {
+                  "number": 2,
+                  "denomination": 6,
+                  "bonus": "",
+                  "types": [],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "number": 1
+                  }
+                }
+              ]
+            }
+          },
+          "e6d39380f2f355dd": {
+            "_id": "e6d39380f2f355dd",
+            "name": "Detain",
+            "type": "utility",
+            "sort": 300000,
+            "activation": {
+              "type": "special",
+              "value": null,
+              "override": true
+            },
+            "description": {
+              "value": "A chromed creature tries to escape your grapple with the Vice. The escape attempt fails."
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": true
+            },
+            "range": {
+              "units": "self",
+              "value": "",
+              "override": true
+            },
+            "target": {
+              "affects": {
+                "type": "self",
+                "choice": false
+              },
+              "template": {
+                "units": "ft",
+                "contiguous": false
+              },
+              "override": true,
+              "prompt": false
+            },
+            "consumption": {
+              "targets": [],
+              "spellSlot": false,
+              "scaling": {
+                "allowed": false
+              }
+            },
+            "effects": [],
+            "flags": {
+              "hardwipe-ruleset": {
+                "relicTrigger": true
+              }
+            }
+          }
+        }
+      },
+      "flags": {
+        "hardwipe-ruleset": {
+          "manufacturer": "Arasaka",
+          "kagemusha": {
+            "part": "vice",
+            "fit": 0
+          },
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "effects": [],
+      "ownership": {
+        "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.kagemusha.Item.f7e96c4ac028755f"
+      },
+      "sort": 100000,
+      "_key": "!actors.items!GantryKagemusha1.f7e96c4ac028755f"
+    },
+    {
+      "_id": "bae4896958022a15",
+      "name": "Rivet Gun",
+      "type": "equipment",
+      "folder": null,
+      "img": "modules/hardwipe-ruleset/assets/kagemusha/rivet.svg",
+      "system": {
+        "identifier": "kagemusha-gantry-rivet",
+        "source": {
+          "revision": 1,
+          "rules": "2024",
+          "custom": "Hardwipe · Kagemusha"
+        },
+        "type": {
+          "value": "hardwipe-arms",
+          "baseItem": ""
+        },
+        "quantity": 1,
+        "rarity": "legendary",
+        "proficient": 1,
+        "equipped": true,
+        "identified": true,
+        "unidentified": {
+          "name": "Unidentified cyberware",
+          "description": ""
+        },
+        "attunement": "",
+        "attuned": false,
+        "properties": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "description": {
+          "value": "<p><strong>Right arm · Gantry · Full size</strong></p><p><strong>Punch</strong> Melee · +9 · 5 ft · 1d10 + 6 bludgeoning<br><strong>Or nail</strong> Ranged · +9 · 30/60 ft · 2d6 + 6 piercing</p><p><strong>Disarm</strong> A chromed creature within reach attacks you with a chromed arm or hand. The attack misses. Nail its hand down. Its speed is 0 until it uses an action to rip free, taking 2d6 damage.</p><p>The wearer chooses whether to trigger the fragment. It costs no action, bonus action or reaction. Only chromed creatures can trigger it, never on the wearer’s turn. All four limbs share one use per round. Each target can trigger the fragment only once per fight.</p><p>Carrying a loose limb requires both hands and reduces speed by 10 ft. It can serve as an improvised weapon. Installation requires a ripper willing to fit relic chrome.</p>",
+          "chat": ""
+        },
+        "activities": {
+          "32a8c06534c39f3a": {
+            "_id": "32a8c06534c39f3a",
+            "name": "Punch",
+            "type": "attack",
+            "sort": 100000,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "override": true
+            },
+            "description": {
+              "value": "Bludgeoning"
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": true
+            },
+            "range": {
+              "units": "ft",
+              "value": "5",
+              "override": true
+            },
+            "target": {
+              "affects": {
+                "type": "creature",
+                "count": "1",
+                "choice": false
+              },
+              "template": {
+                "units": "ft",
+                "contiguous": false
+              },
+              "override": true,
+              "prompt": false
+            },
+            "consumption": {
+              "targets": [],
+              "spellSlot": false,
+              "scaling": {
+                "allowed": false
+              }
+            },
+            "effects": [],
+            "flags": {},
+            "attack": {
+              "ability": "str",
+              "flat": false,
+              "critical": {},
+              "type": {
+                "value": "melee",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "includeBase": false,
+              "critical": {},
+              "parts": [
+                {
+                  "number": 1,
+                  "denomination": 10,
+                  "bonus": "@mod",
+                  "types": [
+                    "bludgeoning"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "number": 1
+                  }
+                }
+              ]
+            }
+          },
+          "0a42e944f59e9306": {
+            "_id": "0a42e944f59e9306",
+            "name": "Nail shot",
+            "type": "attack",
+            "sort": 200000,
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "override": true
+            },
+            "description": {
+              "value": "Piercing"
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": true
+            },
+            "range": {
+              "units": "ft",
+              "value": "30",
+              "override": true
+            },
+            "target": {
+              "affects": {
+                "type": "creature",
+                "count": "1",
+                "choice": false
+              },
+              "template": {
+                "units": "ft",
+                "contiguous": false
+              },
+              "override": true,
+              "prompt": false
+            },
+            "consumption": {
+              "targets": [],
+              "spellSlot": false,
+              "scaling": {
+                "allowed": false
+              }
+            },
+            "effects": [],
+            "flags": {
+              "hardwipe-ruleset": {
+                "longRange": 60
+              }
+            },
+            "attack": {
+              "ability": "str",
+              "flat": false,
+              "critical": {},
+              "type": {
+                "value": "ranged",
+                "classification": "weapon"
+              }
+            },
+            "damage": {
+              "includeBase": false,
+              "critical": {},
+              "parts": [
+                {
+                  "number": 2,
+                  "denomination": 6,
+                  "bonus": "@mod",
+                  "types": [
+                    "piercing"
+                  ],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "number": 1
+                  }
+                }
+              ]
+            }
+          },
+          "2a349969a1e05d66": {
+            "_id": "2a349969a1e05d66",
+            "name": "Disarm",
+            "type": "utility",
+            "sort": 300000,
+            "activation": {
+              "type": "special",
+              "value": null,
+              "override": true
+            },
+            "description": {
+              "value": "A chromed creature within reach attacks you with a chromed arm or hand. The attack misses. Nail its hand down. Its speed is 0 until it uses an action to rip free, taking 2d6 damage."
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": true
+            },
+            "range": {
+              "units": "self",
+              "value": "",
+              "override": true
+            },
+            "target": {
+              "affects": {
+                "type": "self",
+                "choice": false
+              },
+              "template": {
+                "units": "ft",
+                "contiguous": false
+              },
+              "override": true,
+              "prompt": false
+            },
+            "consumption": {
+              "targets": [],
+              "spellSlot": false,
+              "scaling": {
+                "allowed": false
+              }
+            },
+            "effects": [],
+            "flags": {
+              "hardwipe-ruleset": {
+                "relicTrigger": true
+              }
+            }
+          },
+          "fd92d2282974d715": {
+            "_id": "fd92d2282974d715",
+            "name": "Rip free",
+            "type": "damage",
+            "sort": 400000,
+            "activation": {
+              "type": "special",
+              "value": null,
+              "override": true
+            },
+            "description": {
+              "value": "The pinned creature spends its action and takes this damage to free its hand."
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": true
+            },
+            "range": {
+              "units": "ft",
+              "value": "5",
+              "override": true
+            },
+            "target": {
+              "affects": {
+                "type": "creature",
+                "count": "1",
+                "choice": false
+              },
+              "template": {
+                "units": "ft",
+                "contiguous": false
+              },
+              "override": true,
+              "prompt": false
+            },
+            "consumption": {
+              "targets": [],
+              "spellSlot": false,
+              "scaling": {
+                "allowed": false
+              }
+            },
+            "effects": [],
+            "flags": {},
+            "damage": {
+              "critical": {
+                "allow": false
+              },
+              "parts": [
+                {
+                  "number": 2,
+                  "denomination": 6,
+                  "bonus": "",
+                  "types": [],
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "scaling": {
+                    "number": 1
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "flags": {
+        "hardwipe-ruleset": {
+          "manufacturer": "Arasaka",
+          "kagemusha": {
+            "part": "rivet",
+            "fit": 0
+          },
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "effects": [],
+      "ownership": {
+        "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.kagemusha.Item.bae4896958022a15"
+      },
+      "sort": 200000,
+      "_key": "!actors.items!GantryKagemusha1.bae4896958022a15"
+    },
+    {
+      "_id": "8a0edebd4b97508c",
+      "name": "Kickstart",
+      "type": "equipment",
+      "folder": null,
+      "img": "modules/hardwipe-ruleset/assets/kagemusha/kickstart.svg",
+      "system": {
+        "identifier": "kagemusha-gantry-kickstart",
+        "source": {
+          "revision": 1,
+          "rules": "2024",
+          "custom": "Hardwipe · Kagemusha"
+        },
+        "type": {
+          "value": "hardwipe-legs",
+          "baseItem": ""
+        },
+        "quantity": 1,
+        "rarity": "legendary",
+        "proficient": 1,
+        "equipped": true,
+        "identified": true,
+        "unidentified": {
+          "name": "Unidentified cyberware",
+          "description": ""
+        },
+        "attunement": "",
+        "attuned": false,
+        "properties": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "description": {
+          "value": "<p><strong>Left leg · Gantry · Full size</strong></p><p><strong>Jump</strong> Triple your jump distance.<br><strong>Landing</strong> Creatures within 5 ft · DC 17 STR save<br><strong>Failure</strong> Each creature that fails falls prone.</p><p><strong>Pursuit</strong> A chromed creature moves away from you. Move up to your speed toward it. This movement provokes no opportunity attacks.</p><p>The wearer chooses whether to trigger the fragment. It costs no action, bonus action or reaction. Only chromed creatures can trigger it, never on the wearer’s turn. All four limbs share one use per round. Each target can trigger the fragment only once per fight.</p><p>Carrying a loose limb requires both hands and reduces speed by 10 ft. It can serve as an improvised weapon. Installation requires a ripper willing to fit relic chrome.</p>",
+          "chat": ""
+        },
+        "activities": {
+          "e4b7239e27fc075e": {
+            "_id": "e4b7239e27fc075e",
+            "name": "Landing",
+            "type": "save",
+            "sort": 100000,
+            "activation": {
+              "type": "special",
+              "value": null,
+              "override": true
+            },
+            "description": {
+              "value": "Triple jump distance. Creatures within 5 ft of your landing fall prone on a failed save."
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": true
+            },
+            "range": {
+              "units": "ft",
+              "value": "5",
+              "override": true
+            },
+            "target": {
+              "affects": {
+                "type": "creature",
+                "count": "",
+                "choice": false
+              },
+              "template": {
+                "units": "ft",
+                "contiguous": false
+              },
+              "override": true,
+              "prompt": false
+            },
+            "consumption": {
+              "targets": [],
+              "spellSlot": false,
+              "scaling": {
+                "allowed": false
+              }
+            },
+            "effects": [],
+            "flags": {},
+            "save": {
+              "ability": [
+                "str"
+              ],
+              "dc": {
+                "calculation": "",
+                "formula": "17"
+              }
+            },
+            "damage": {
+              "onSave": "none",
+              "parts": []
+            }
+          },
+          "0e616584b96b2fe0": {
+            "_id": "0e616584b96b2fe0",
+            "name": "Pursuit",
+            "type": "utility",
+            "sort": 200000,
+            "activation": {
+              "type": "special",
+              "value": null,
+              "override": true
+            },
+            "description": {
+              "value": "A chromed creature moves away from you. Move up to your speed toward it. This movement provokes no opportunity attacks."
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": true
+            },
+            "range": {
+              "units": "self",
+              "value": "",
+              "override": true
+            },
+            "target": {
+              "affects": {
+                "type": "self",
+                "choice": false
+              },
+              "template": {
+                "units": "ft",
+                "contiguous": false
+              },
+              "override": true,
+              "prompt": false
+            },
+            "consumption": {
+              "targets": [],
+              "spellSlot": false,
+              "scaling": {
+                "allowed": false
+              }
+            },
+            "effects": [],
+            "flags": {
+              "hardwipe-ruleset": {
+                "relicTrigger": true
+              }
+            }
+          }
+        }
+      },
+      "flags": {
+        "hardwipe-ruleset": {
+          "manufacturer": "Arasaka",
+          "kagemusha": {
+            "part": "kickstart",
+            "fit": 0
+          },
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "effects": [],
+      "ownership": {
+        "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.kagemusha.Item.8a0edebd4b97508c"
+      },
+      "sort": 300000,
+      "_key": "!actors.items!GantryKagemusha1.8a0edebd4b97508c"
+    },
+    {
+      "_id": "c641398a3aea9096",
+      "name": "Lockdown",
+      "type": "equipment",
+      "folder": null,
+      "img": "modules/hardwipe-ruleset/assets/kagemusha/lockdown.svg",
+      "system": {
+        "identifier": "kagemusha-gantry-lockdown",
+        "source": {
+          "revision": 1,
+          "rules": "2024",
+          "custom": "Hardwipe · Kagemusha"
+        },
+        "type": {
+          "value": "hardwipe-legs",
+          "baseItem": ""
+        },
+        "quantity": 1,
+        "rarity": "legendary",
+        "proficient": 1,
+        "equipped": true,
+        "identified": true,
+        "unidentified": {
+          "name": "Unidentified cyberware",
+          "description": ""
+        },
+        "attunement": "",
+        "attuned": false,
+        "properties": [],
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "description": {
+          "value": "<p><strong>Right leg · Gantry · Full size</strong></p><p><strong>Passive</strong> You can’t be shoved or knocked prone.<br><strong>Anchor</strong> You can’t be moved against your will.</p><p><strong>Hold the post</strong> A chromed creature comes within 5 ft of you or tries to pass you. Its movement ends. Its speed is 0 until the end of its turn.</p><p>The wearer chooses whether to trigger the fragment. It costs no action, bonus action or reaction. Only chromed creatures can trigger it, never on the wearer’s turn. All four limbs share one use per round. Each target can trigger the fragment only once per fight.</p><p>Carrying a loose limb requires both hands and reduces speed by 10 ft. It can serve as an improvised weapon. Installation requires a ripper willing to fit relic chrome.</p>",
+          "chat": ""
+        },
+        "activities": {
+          "1350cdb06ab6a503": {
+            "_id": "1350cdb06ab6a503",
+            "name": "Anchor",
+            "type": "utility",
+            "sort": 100000,
+            "activation": {
+              "type": "special",
+              "value": null,
+              "override": true
+            },
+            "description": {
+              "value": "You can’t be shoved, knocked prone or moved against your will."
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": true
+            },
+            "range": {
+              "units": "self",
+              "value": "",
+              "override": true
+            },
+            "target": {
+              "affects": {
+                "type": "self",
+                "choice": false
+              },
+              "template": {
+                "units": "ft",
+                "contiguous": false
+              },
+              "override": true,
+              "prompt": false
+            },
+            "consumption": {
+              "targets": [],
+              "spellSlot": false,
+              "scaling": {
+                "allowed": false
+              }
+            },
+            "effects": [],
+            "flags": {}
+          },
+          "8dfa89ffddfae27c": {
+            "_id": "8dfa89ffddfae27c",
+            "name": "Hold the post",
+            "type": "utility",
+            "sort": 200000,
+            "activation": {
+              "type": "special",
+              "value": null,
+              "override": true
+            },
+            "description": {
+              "value": "A chromed creature comes within 5 ft of you or tries to pass you. Its movement ends. Its speed is 0 until the end of its turn."
+            },
+            "duration": {
+              "units": "inst",
+              "concentration": false,
+              "override": true
+            },
+            "range": {
+              "units": "self",
+              "value": "",
+              "override": true
+            },
+            "target": {
+              "affects": {
+                "type": "self",
+                "choice": false
+              },
+              "template": {
+                "units": "ft",
+                "contiguous": false
+              },
+              "override": true,
+              "prompt": false
+            },
+            "consumption": {
+              "targets": [],
+              "spellSlot": false,
+              "scaling": {
+                "allowed": false
+              }
+            },
+            "effects": [],
+            "flags": {
+              "hardwipe-ruleset": {
+                "relicTrigger": true
+              }
+            }
+          }
+        }
+      },
+      "flags": {
+        "hardwipe-ruleset": {
+          "manufacturer": "Arasaka",
+          "kagemusha": {
+            "part": "lockdown",
+            "fit": 0
+          },
+          "cyberware": {
+            "version": 1,
+            "installed": true,
+            "disabled": false,
+            "damaged": false,
+            "pending": null
+          }
+        }
+      },
+      "effects": [],
+      "ownership": {
+        "default": 0
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6",
+        "compendiumSource": "Compendium.hardwipe-ruleset.kagemusha.Item.c641398a3aea9096"
+      },
+      "sort": 400000,
+      "_key": "!actors.items!GantryKagemusha1.c641398a3aea9096"
+    },
+    {
+      "name": "Multiattack",
+      "type": "feat",
+      "img": "modules/hardwipe-ruleset/assets/kagemusha/vice.svg",
+      "effects": [],
+      "flags": {
+        "hardwipe-ruleset": {
+          "attacksPerAction": 2,
+          "itemCover": {
+            "schema": 1,
+            "layout": "maelstrom",
+            "color": "#ff5f60",
+            "title": "Multiattack",
+            "tag": "Kagemusha",
+            "badge": "Gantry / Action",
+            "art": "modules/hardwipe-ruleset/assets/kagemusha/rivet.svg",
+            "showDescription": false,
+            "active": -1,
+            "rows": [
+              {
+                "label": "01 / The Vice",
+                "text": "Strike once. On a hit, grapple one creature."
+              },
+              {
+                "label": "02 / Rivet Gun",
+                "text": "Punch or fire one nail at 30/60 ft."
+              },
+              {
+                "label": "Toss",
+                "text": "Separate bonus action. Throw the held target up to 20 ft. It lands prone and takes 2d6."
+              }
+            ]
+          }
+        }
+      },
+      "system": {
+        "description": {
+          "value": "<p>Gantry makes one attack with the Vice and one with the Rivet Gun. He can choose a punch or a nail shot for the second attack.</p><p><strong>Toss</strong> uses a separate bonus action. A creature held by the Vice can be thrown up to 20 ft. It lands prone and takes 2d6 damage.</p>",
+          "chat": ""
+        },
+        "type": {
+          "value": "monster",
+          "subtype": ""
+        },
+        "activities": {
+          "8CudOkkutrPjVaPa": {
+            "_id": "8CudOkkutrPjVaPa",
+            "type": "utility",
+            "sort": 0,
+            "name": "",
+            "img": "",
+            "activation": {
+              "type": "action",
+              "value": 1,
+              "condition": "",
+              "override": false
+            },
+            "range": {
+              "units": "self",
+              "override": false
+            }
+          }
+        },
+        "uses": {
+          "max": "",
+          "spent": 0,
+          "recovery": []
+        },
+        "identifier": "gantry-multiattack",
+        "properties": []
+      },
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_id": "GantryMultiAtk01",
+      "_key": "!actors.items!GantryKagemusha1.GantryMultiAtk01",
+      "folder": null,
+      "sort": 500000,
+      "ownership": {
+        "default": 0
+      }
+    },
+    {
+      "_id": "KagemushaFrame01",
+      "name": "Kagemusha Frame",
+      "type": "feat",
+      "img": "modules/hardwipe-ruleset/assets/kagemusha/gantry.png",
+      "_stats": {
+        "coreVersion": "14.367",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "flags": {},
+      "effects": [],
+      "system": {
+        "identifier": "kagemusha-frame",
+        "type": {
+          "value": "monster"
+        },
+        "activities": {},
+        "description": {
+          "value": "<p>All four limbs are at full size. The same fragment in each hears a cybernetic impulse just before the target moves.</p><p><strong>One use per round across the entire frame.</strong> Only chromed creatures can trigger it. Each target can trigger it once per fight. The wearer chooses whether to use it, outside their turn, without spending an action, bonus action or reaction.</p><p><strong>Detain.</strong> An attempt to escape the Vice fails.</p><p><strong>Disarm.</strong> When a creature within reach attacks you with a chromed arm or hand, its attack misses. Its hand is pinned and its speed is 0. It can use an action to rip free, taking 2d6 damage.</p><p><strong>Pursuit.</strong> When a creature moves away, move up to your speed toward it without provoking opportunity attacks.</p><p><strong>Hold the post.</strong> When a creature comes within 5 ft or tries to pass, its movement ends and its speed becomes 0 until the end of its turn.</p>",
+          "chat": ""
+        }
+      },
+      "_key": "!actors.items!GantryKagemusha1.KagemushaFrame01",
+      "folder": null,
+      "sort": 600000,
+      "ownership": {
+        "default": 0
+      }
+    }
+  ],
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!actors!GantryKagemusha1"
+}

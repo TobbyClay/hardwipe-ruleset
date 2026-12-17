@@ -2,6 +2,7 @@ import { MODULE_ID, EdgeManager, StrikesManager, DownedManager, canControlActor,
 import { awardEdge, openEdgePicker, stabilize } from "./hardwipe-edge.js";
 import { ShieldManager } from "./hardwipe-shields.js";
 import { BODY_REGION_ANCHORS, BODY_REGION_PATHS, BODY_REGION_PINGS, CyberwareManager, MIRRORED_BODY_REGIONS } from "./hardwipe-cyberware.js";
+import { renderItemPage, guardCoverUpdate } from "./hardwipe-item-page.js";
 import { TurnTracker } from "./hardwipe-turn.js";
 import { RollRules } from "./hardwipe-roll-rules.js";
 
@@ -277,6 +278,7 @@ export class HardwipeSheet {
         this._actorListeners.add(element);
       }
     });
+    Hooks.on("preUpdateItem", guardCoverUpdate);
     Hooks.on("renderItemSheet5e", (app, html) => {
       const item = app.item ?? app.document;
       const element = asElement(html ?? app.element);
@@ -286,6 +288,7 @@ export class HardwipeSheet {
       element.classList.toggle("hardwipe-cyberware-item-sheet", cyberware);
       if (this._isShield(item)) this._renderShieldItem(item, element);
       if (cyberware) this._renderCyberwareItem(item, element);
+      renderItemPage(app, element, reportError);
     });
   }
 

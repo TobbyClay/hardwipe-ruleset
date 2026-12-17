@@ -4,7 +4,7 @@
 
 ## Installation and first run
 
-The public pair is **Hardwipe 0.7.52 + Ready Set Midi 14.0.10.3**, tested on **Foundry 14.367 / D&D5e 6.0.6**. Install both together from the [release page](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest).
+The public pair is **Hardwipe 0.7.53 + Ready Set Midi 14.0.10.3**, tested on **Foundry 14.367 / D&D5e 6.0.6**. Install both together from the [release page](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest).
 
 | Install | Manifest |
 | --- | --- |
@@ -18,6 +18,12 @@ Set a character's sheet to **Hardwipe Character**, and an NPC's to **Hardwipe NP
 ![Current Hardwipe character sheet](media/cyberware-current.png)
 
 For a first-session setup: configure implant categories and service access, leave GM-confirmed attacks enabled, assign types to destructible scene walls, then start Mission Heat when the job begins.
+
+## Design a special card
+
+Open a feature or inventory item you can edit as GM. Switch to Edit mode, go to **Description**, then choose **Design card**. Pick a layout, preview your artwork and add up to three short rule rows. Select **Save card** to show it in play mode. Available layouts depend on the item and its activities.
+
+Players can switch between **Card** and **Text** in their own window. The original description, activities and effects stay on the item. Use **Edit card** to change the cover or **Remove card** to return to the native description. Gantry’s Multiattack and the [Kagemusha limbs](Compendium.md#gantry-and-the-kagemusha-frame) include examples.
 
 ## Mission Heat
 
@@ -88,7 +94,7 @@ Spell colors have separate modes: one base color, by school, by player, or per s
 
 **Card accent** selects Hardwipe phosphor or D&D5e gold on attack/spell controls. **Saving throw colours** can use ability colors or amber. Each player chooses **Card text size** independently.
 
-**Fold settled cards after** accepts Never, 2, 5, or 10 minutes. Settled cards fold to useful titles and totals; pending saves and GM decisions remain open. Folding pauses while browsing older chat. Reopening a card is local to the viewer's session.
+**Fold settled cards after** defaults to 15 seconds after resolution. You can also choose Never or 2, 5 or 10 minutes. Pending saves and GM decisions stay open. Folding pauses while browsing older chat. Reopening a card is local to the viewer's session.
 
 Fresh rolls have short entry animations; old cards do not replay them after reload. Reduced-motion preferences suppress animation.
 

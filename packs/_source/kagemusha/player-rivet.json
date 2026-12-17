@@ -1,0 +1,336 @@
+{
+  "_id": "7a65d238b19609df",
+  "name": "Rivet Gun · Player fit",
+  "type": "equipment",
+  "folder": "a4083c417999bacc",
+  "img": "modules/hardwipe-ruleset/assets/kagemusha/rivet.svg",
+  "system": {
+    "identifier": "kagemusha-player-rivet",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Kagemusha"
+    },
+    "type": {
+      "value": "hardwipe-arms",
+      "baseItem": ""
+    },
+    "quantity": 1,
+    "rarity": "legendary",
+    "proficient": 1,
+    "equipped": false,
+    "identified": true,
+    "unidentified": {
+      "name": "Unidentified cyberware",
+      "description": ""
+    },
+    "attunement": "",
+    "attuned": false,
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "description": {
+      "value": "<p><strong>Right arm · Player fit</strong></p><p>Punch for 1d6 or fire a nail for 1d6. Range 30 ft.</p><p><strong>Disarm</strong> A chromed creature within reach attacks you with a chromed arm or hand. The attack misses. Nail its hand down. Its speed is 0 until it uses an action to rip free, taking 2d6 damage.</p><p>The wearer chooses whether to trigger the fragment. It costs no action, bonus action or reaction. Only chromed creatures can trigger it, never on the wearer’s turn. All four limbs share one use per round. Each target can trigger the fragment only once per fight.</p><p>Carrying a loose limb requires both hands and reduces speed by 10 ft. It can serve as an improvised weapon. Installation requires a ripper willing to fit relic chrome.</p>",
+      "chat": ""
+    },
+    "activities": {
+      "7f21b95f2e0c67e7": {
+        "_id": "7f21b95f2e0c67e7",
+        "name": "Punch",
+        "type": "attack",
+        "sort": 100000,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "description": {
+          "value": "Bludgeoning"
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": "5",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "effects": [],
+        "flags": {},
+        "attack": {
+          "ability": "str",
+          "flat": false,
+          "critical": {},
+          "type": {
+            "value": "melee",
+            "classification": "weapon"
+          }
+        },
+        "damage": {
+          "includeBase": false,
+          "critical": {},
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 6,
+              "bonus": "@mod",
+              "types": [
+                "bludgeoning"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        }
+      },
+      "6f1c43e19d1fe2a0": {
+        "_id": "6f1c43e19d1fe2a0",
+        "name": "Nail shot",
+        "type": "attack",
+        "sort": 200000,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "description": {
+          "value": "Piercing"
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "effects": [],
+        "flags": {},
+        "attack": {
+          "ability": "str",
+          "flat": false,
+          "critical": {},
+          "type": {
+            "value": "ranged",
+            "classification": "weapon"
+          }
+        },
+        "damage": {
+          "includeBase": false,
+          "critical": {},
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 6,
+              "bonus": "@mod",
+              "types": [
+                "piercing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        }
+      },
+      "bcb4d8edeb05f322": {
+        "_id": "bcb4d8edeb05f322",
+        "name": "Disarm",
+        "type": "utility",
+        "sort": 300000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": true
+        },
+        "description": {
+          "value": "A chromed creature within reach attacks you with a chromed arm or hand. The attack misses. Nail its hand down. Its speed is 0 until it uses an action to rip free, taking 2d6 damage."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "value": "",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "effects": [],
+        "flags": {
+          "hardwipe-ruleset": {
+            "relicTrigger": true
+          }
+        }
+      },
+      "ccc229cb4ecda3ce": {
+        "_id": "ccc229cb4ecda3ce",
+        "name": "Rip free",
+        "type": "damage",
+        "sort": 400000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": true
+        },
+        "description": {
+          "value": "The pinned creature spends its action and takes this damage to free its hand."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": "5",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "effects": [],
+        "flags": {},
+        "damage": {
+          "critical": {
+            "allow": false
+          },
+          "parts": [
+            {
+              "number": 2,
+              "denomination": 6,
+              "bonus": "",
+              "types": [],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "flags": {
+    "hardwipe-ruleset": {
+      "manufacturer": "Arasaka",
+      "kagemusha": {
+        "part": "rivet",
+        "fit": 1
+      },
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "sort": 200000,
+  "_key": "!items!7a65d238b19609df"
+}

@@ -1,6 +1,7 @@
 import { repositionButton } from "./hardwipe-area-reposition.js";
 import { MODULE_ID, StrikesManager, escapeHTML } from "./hardwipe-state.js";
 import { isAssembling } from "./hardwipe-assembly.js";
+import { dieIconHTML, impactDuration, showImpact } from "./card-readout.js";
 
 /**
  * Presentation shared by Hardwipe's chat cards: damage-type colours on every Ready Set Midi card,
@@ -117,6 +118,7 @@ function tagDamage(button, roll) {
 export function decorateRollCard(message, element, { pending = false, saves = null, saveResults = null, tone = null, locked = false } = {}) {
   const content = element.querySelector(".message-content");
   if (!content) return;
+
   element.classList.toggle("hardwipe-accent-gold", accentIsGold());
   const results = content.querySelector(".midi-results");
   results?.classList.add("hardwipe-roll-card");
@@ -128,14 +130,13 @@ export function decorateRollCard(message, element, { pending = false, saves = nu
   if (results && saves) insertAfterDamage(results, saveBlock(message, saves, { variant: "card" }));
   // A utility activity rolls nothing: no empty roll card.
   results?.classList.toggle("is-empty", !results.querySelector("button.dice-roll, .hardwipe-damage-summary, .hardwipe-save-block"));
-  settleRolls(message, results, tone);
+  const remaining = outcomeWindow(message, tone);
+  showImpact(content, tone, remaining);
+  settleRolls(message, results);
 }
 
-/* One-shot arrival: a natural 1 glitches the attack box once. Numbers never animate: a card shows its
- * final values from the first frame. Each effect has a fixed end time, so Ready Set Midi re-rendering a
- * fresh card mid-effect continues it rather than restarting it, and cards loaded later (a reload,
- * scrolling back) never animate. The window opens when the card first appears, not while it is still
- * being assembled out of the log. Skipped with reduced motion. */
+/* Each effect has a fixed end time. A Ready Set Midi redraw can resume a fresh effect.
+ * Loading chat history must not replay old results. */
 const FRESH_MS = 20000;
 const settling = new Map(); // "<message id>:<part>" -> end time on this client.
 
@@ -156,15 +157,30 @@ function settleWindow(message, part, duration) {
   return Math.max(0, settling.get(key) - now);
 }
 
-function settleRolls(message, results, tone) {
+// Remember the last public result on this client. Unlike a message timestamp, a change
+// from pending to a ruling can happen at any time. A WeakMap follows the document lifetime.
+const lastResult = new WeakMap();
+
+export function outcomeWindow(message, tone, now = Date.now()) {
+  if (!tone || isAssembling(message)) return 0;
+  const previous = lastResult.get(message);
+  if (previous?.tone === tone) return Math.max(0, previous.until - now);
+  const fresh = previous || now - (message.timestamp ?? 0) <= FRESH_MS;
+  const duration = fresh && !globalThis.document?.hidden ? impactDuration(tone) : 0;
+  lastResult.set(message, { tone, until: now + duration });
+  return duration;
+}
+
+function settleRolls(message, results) {
   if (!results || globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-  const attack = results.querySelector(":scope > .midi-qol-attack-roll > button.dice-roll");
-  if (!attack || tone !== "fumble") return;
-  const glitch = settleWindow(message, "glitch", 1250);
-  if (glitch) {
-    attack.classList.add("hardwipe-glitch");
-    attack.style.setProperty("--hw-glitch-delay", `${Math.max(0, glitch - 700)}ms`);
-    setTimeout(() => attack.classList.remove("hardwipe-glitch"), glitch);
+  // A rerender during the sweep continues the same animation. Old messages stay still.
+  for (const bar of results.querySelectorAll(".hardwipe-damage-split")) {
+    const key = bar.closest(".hardwipe-damage-summary")?.dataset.key;
+    const ms = settleWindow(message, "damage-bar:" + key, 2400);
+    if (ms) {
+      bar.style.setProperty("--hw-sweep-delay", (ms - 2400) + "ms");
+      bar.classList.add("is-arriving");
+    }
   }
 }
 
@@ -947,8 +963,8 @@ function termsHTML(roll) {
     if (term instanceof foundry.dice.terms.DiceTerm) {
       return (term.results ?? []).map(result => {
         const dropped = result.active === false || result.discarded;
-        const edge = term.faces === 20 && !dropped ? (result.result >= 20 ? " is-max" : result.result === 1 ? " is-min" : "") : "";
-        return `<span class="hardwipe-die d${escapeHTML(term.faces)}${dropped ? " is-dropped" : ""}${edge}">${escapeHTML(result.result)}</span>`;
+        return dieIconHTML(term.faces, result.result, dropped)
+          || `<span class="hardwipe-die${dropped ? " is-dropped" : ""}">${escapeHTML(result.result)}</span>`;
       }).join("");
     }
     if (term instanceof foundry.dice.terms.OperatorTerm) return `<span class="hardwipe-roll-op">${escapeHTML(term.operator)}</span>`;
@@ -1011,8 +1027,8 @@ export function registerCardSettings() {
     onChange: value => applyTextSize(value)
   });
   client("cardFoldAfter", {
-    name: "HARDWIPE.Cards.FoldAfter", hint: "HARDWIPE.Cards.FoldAfterHint", type: String, default: "5",
-    choices: { 0: "HARDWIPE.Cards.FoldNever", 2: "HARDWIPE.Cards.Fold2", 5: "HARDWIPE.Cards.Fold5", 10: "HARDWIPE.Cards.Fold10" }
+    name: "HARDWIPE.Cards.FoldAfter", hint: "HARDWIPE.Cards.FoldAfterHint", type: String, default: "quick",
+    choices: { quick: "HARDWIPE.Cards.FoldQuick", 0: "HARDWIPE.Cards.FoldNever", 2: "HARDWIPE.Cards.Fold2", 5: "HARDWIPE.Cards.Fold5", 10: "HARDWIPE.Cards.Fold10" }
   });
   register("cardAccent", {
     name: "HARDWIPE.Cards.Accent", hint: "HARDWIPE.Cards.AccentHint", type: String, default: "phosphor",
@@ -1030,8 +1046,10 @@ export function applyTextSize(value = setting("cardTextSize", "normal")) {
   document.body?.classList.toggle("hardwipe-text-xlarge", value === "xlarge");
 }
 
-export function foldAfterMinutes() {
-  return Number(setting("cardFoldAfter", "5")) || 0;
+export const QUICK_FOLD_MS = 15000;
+export function foldDelayMs() {
+  const delay = setting("cardFoldAfter", "quick");
+  return delay === "quick" ? QUICK_FOLD_MS : (Number(delay) || 0) * 60000;
 }
 
 export function accentIsGold() {
@@ -1088,10 +1106,10 @@ const PROPERTY_ICONS = {
 };
 
 /** Range, weapon properties and mastery as icon chips. */
-export function propertyChipsHTML(item, activity) {
+export function propertyChipsHTML(item, activity, { includeRange = true } = {}) {
   const chips = [];
   const range = activity?.labels?.range || item?.labels?.range;
-  if (range) chips.push(["fa-ruler-horizontal", range]);
+  if (range && includeRange) chips.push(["fa-ruler-horizontal", range]);
   for (const property of item?.labels?.properties ?? []) chips.push([PROPERTY_ICONS[property.abbr] ?? "fa-tag", property.label]);
   const mastery = item?.system?.mastery;
   const masteryLabel = mastery && (CONFIG.DND5E.weaponMasteries?.[mastery]?.label ?? mastery);
@@ -1140,7 +1158,7 @@ export function fillDescription(target, item) {
   void enrichDescription(item).then(html => { target.innerHTML = html; });
 }
 
-/** The weapon's description: a labelled panel, three lines until the viewer opens it. */
+/** The weapon's description: a labelled disclosure for long entries. */
 export function briefHTML(item) {
   const text = plainText(descriptionSource(item));
   if (!text) return "";
@@ -1149,7 +1167,7 @@ export function briefHTML(item) {
   return `<div class="hardwipe-desc${long ? " is-clamped" : ""}">
     <div class="hardwipe-desc-head"><i class="fas fa-file-lines" inert></i><span>${t("Description")}</span></div>
     <div class="hardwipe-desc-body">${escapeHTML(text)}</div>
-    ${long ? `<button type="button" class="hardwipe-desc-more" aria-expanded="false"><span>${t("ReadMore")}</span><i class="fas fa-chevron-down" inert></i></button>` : ""}
+    ${long ? `<button type="button" class="hardwipe-desc-more" aria-expanded="false"><span>${t("Description")}</span><i class="fas fa-chevron-down" inert></i></button>` : ""}
   </div>`;
 }
 
@@ -1164,7 +1182,7 @@ export function bindBrief(message, element, item) {
   const set = open => {
     panel.classList.toggle("is-open", open);
     button.setAttribute("aria-expanded", String(open));
-    button.querySelector("span").textContent = game.i18n.localize(open ? "HARDWIPE.Cards.ShowLess" : "HARDWIPE.Cards.ReadMore");
+    button.querySelector("span").textContent = game.i18n.localize(open ? "HARDWIPE.Cards.ShowLess" : "HARDWIPE.Cards.Description");
     if (open) openDrawers.add(key);
     else openDrawers.delete(key);
   };
@@ -1224,8 +1242,13 @@ export function saveState(message, element) {
   for (const target of targets) {
     const save = rolls.get(target.uuid) ?? rolls.get(target.uuid.split(".").pop());
     const total = save?.isContentVisible ? Number(save.rolls?.[0]?.total) : NaN;
+    // Never take dice or totals from a stored target. Use only the linked, visible save.
     delete target.total;
-    if (Number.isFinite(total)) target.total = total;
+    delete target.visibleRoll;
+    if (Number.isFinite(total)) {
+      target.total = total;
+      if (save.rolls[0].terms?.length) target.visibleRoll = save.rolls[0];
+    }
     if (savedFinal.has(target.uuid)) target.status = "saved";
     else if (failedFinal.has(target.uuid)) target.status = "failed";
     else if (Number.isFinite(total)) target.status = total >= dc ? "saved" : "failed";
@@ -1263,6 +1286,28 @@ function saveColor(ability) {
   return setting("saveButtonColors", "ability") === "amber" ? "var(--hw-warn)" : ABILITY_COLORS[ability] ?? "var(--hw-warn)";
 }
 
+function saveLabels(message, ability, dc) {
+  const config = CONFIG.DND5E.abilities[ability] ?? {};
+  const abbr = String(config.abbreviation ?? ability ?? "").toUpperCase();
+  const showDC = game.user.isGM || message?.shouldDisplayChallenge !== false;
+  const dcLabel = showDC && Number.isFinite(dc)
+    ? escapeHTML(game.i18n.format("HARDWIPE.Cards.SaveDC", { dc })) : "";
+  return { abbr, dcLabel, showDC };
+}
+
+/** The weapon keeps its normal frame, including melee-specific illustration and copy.
+ * The challenge can be known before Ready Set Midi supplies the first target. */
+export function weaponSaveStripHTML(message, activity, state, melee) {
+  const ability = state?.ability ?? firstAbility(activity);
+  const dc = state?.dc ?? activity?.save?.dc?.value;
+  const { abbr, dcLabel } = saveLabels(message, ability, dc);
+  return `<div class="hardwipe-verdict hw-attack-strip is-save" style="--hw-save:${saveColor(ability)}">
+    <span class="hardwipe-attack-kind is-${melee ? "melee" : "ranged"}">${escapeHTML(game.i18n.localize("HARDWIPE.Cards.SaveTitle"))}</span>
+    ${abbr ? `<span class="hw-distance">${escapeHTML(abbr)}</span>` : ""}
+    ${dcLabel ? `<b>${dcLabel}</b>` : '<i class="hw-strip-mark" aria-hidden="true"></i>'}
+  </div>`;
+}
+
 /**
  * The saving-throw block: the viewer's call to action (an ability-coloured button that rolls the save
  * for their own pending targets, or every pending target for the GM) and each target's result.
@@ -1270,14 +1315,15 @@ function saveColor(ability) {
 export function saveBlock(message, state, { variant = "card" } = {}) {
   const t = key => game.i18n.localize(`HARDWIPE.Cards.${key}`);
   const config = CONFIG.DND5E.abilities[state.ability] ?? {};
-  const abbr = String(config.abbreviation ?? state.ability).toUpperCase();
+  const { abbr, showDC, dcLabel } = saveLabels(message, state.ability, state.dc);
   const abilityLabel = game.i18n.localize(config.label ?? state.ability);
   const mine = state.pending.filter(target => foundry.utils.fromUuidSync(target.uuid)?.actor?.isOwner);
   const block = document.createElement("div");
   block.className = `hardwipe-save-block is-${variant}`;
   block.style.setProperty("--hw-save", saveColor(state.ability));
+  const challenge = escapeHTML(abbr) + (showDC ? " · " + dcLabel : "");
   const title = variant === "card"
-    ? `<div class="hardwipe-save-title"><span>${escapeHTML(t("SaveTitle"))}</span><b>${escapeHTML(abbr)} · ${escapeHTML(game.i18n.format("HARDWIPE.Cards.SaveDC", { dc: state.dc }))}</b></div>` : "";
+    ? `<div class="hardwipe-save-title"><span>${escapeHTML(t("SaveTitle"))}</span><b>${challenge}</b></div>` : "";
   const progress = variant === "window" && state.pending.length
     ? `<div class="hardwipe-progress" style="--p:${Math.round(100 * state.done / state.targets.length)}%"><i></i></div>
        <div class="hardwipe-progress-label"><span>${escapeHTML(t("SavesWaiting"))}</span><span>${state.done} / ${state.targets.length}</span></div>` : "";
@@ -1285,15 +1331,32 @@ export function saveBlock(message, state, { variant = "card" } = {}) {
       <span class="hardwipe-save-ability">${escapeHTML(abbr)}</span>
       <span class="hardwipe-save-label"><b>${escapeHTML(game.user.isGM && mine.length > 1 ? game.i18n.format("HARDWIPE.Cards.SaveRollAll", { count: mine.length }) : t("SaveRoll"))}</b>
         <small>${escapeHTML([abilityLabel, ...mine.map(target => target.name)].join(" · "))}</small></span>
-      <span class="hardwipe-save-dc">${escapeHTML(game.i18n.format("HARDWIPE.Cards.SaveDC", { dc: state.dc }))}</span>
+      ${dcLabel && variant !== "weapon" ? `<span class="hardwipe-save-dc">${dcLabel}</span>` : ""}
     </button>` : "";
   const label = status => t(status === "saved" ? "SaveSaved" : status === "failed" ? "SaveFailed" : "SaveWaiting");
   const fallen = fallenTargets(message);
-  const rows = state.targets.map(target => `<div class="hardwipe-save-row is-${target.status}">
+  const rows = state.targets.map(target => {
+    const status = !showDC && target.status !== "pending" ? "rolled" : target.status;
+    const result = status === "rolled" ? game.i18n.localize("HARDWIPE.Request.Rolled") : label(status);
+    const half = status === "saved" && state.half ? " ½" : "";
+    const total = Number.isFinite(target.total) ? escapeHTML(target.total) : "—";
+    const detail = target.visibleRoll
+      ? `<button type="button" class="hw-save-total" aria-label="${escapeHTML(target.name)} · ${escapeHTML(abbr)} · ${total}">${total}</button>` : total;
+    return `<div class="hardwipe-save-row is-${status}">
       <span class="hardwipe-save-who">${target.img ? `<img src="${escapeHTML(target.img)}" alt="">` : ""}<span>${escapeHTML(target.name)}</span>${stampHTML(fallen.get(target.uuid), true)}</span>
-      <em>${Number.isFinite(target.total) ? escapeHTML(target.total) : "—"}</em><b>${escapeHTML(label(target.status))}</b></div>`).join("");
-  const header = variant === "window" ? `<div class="hardwipe-save-head"><span>${escapeHTML(t("SaveTarget"))}</span><span>${escapeHTML(abbr)} · ${escapeHTML(game.i18n.format("HARDWIPE.Cards.SaveDC", { dc: state.dc }))}</span><span>${escapeHTML(t("SaveStatus"))}</span></div>` : "";
+      <em>${detail}</em><b>${escapeHTML(result)}${half}</b></div>`;
+  }).join("");
+  const header = variant === "window" ? `<div class="hardwipe-save-head"><span>${escapeHTML(t("SaveTarget"))}</span><span>${challenge}</span><span>${escapeHTML(t("SaveStatus"))}</span></div>` : "";
   block.innerHTML = `${title}${progress}${button}<div class="hardwipe-save-rows">${header}${rows}</div>`;
+  block.querySelectorAll(".hardwipe-save-row").forEach((row, index) => {
+    const button = row.querySelector(".hw-save-total");
+    if (!button) return;
+    const target = state.targets[index];
+    const key = "save-" + target.uuid;
+    const drawer = rollDrawer(message, "check", `<div class="hardwipe-drawer-rolls">${rollRowHTML(abbr, [target.visibleRoll], null)}</div>`, key);
+    row.append(drawer);
+    bindDrawer(message, drawer, key, button);
+  });
   block.querySelector(".hardwipe-save-button")?.addEventListener("click", event => {
     event.preventDefault();
     event.stopPropagation();

@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import {
   BASE_IDS, SIGNATURE_IDS, cardDesign, cardSpec, cleanLogo, cleanOwn, heldElsewhere, legendaryHeadHTML, rarityFloor, reachesFloor, rootClasses, serialOf
@@ -89,19 +90,31 @@ test("a signature card is on one weapon at a time", () => {
 
 test("every base and signature card keeps the card's working parts: status, crown, kind, chips, verdict, targets, brief, meta", () => {
   assert.equal(BASE_IDS.length, 8);
-  assert.deepEqual(SIGNATURE_IDS, ["exhibit-c", "malorian-3516", "skippy", "guts", "plan-b", "overwatch", "lizzie", "la-chingona-dorada", "satori"]);
+  assert.deepEqual(SIGNATURE_IDS, ["exhibit-c", "malorian-3516", "skippy", "guts", "plan-b", "overwatch", "lizzie", "la-chingona-dorada", "satori",
+    "byakko", "her-majesty", "archangel", "jinchu-maru", "comrades-hammer", "black-unicorn", "cocktail-stick", "widow-maker", "scalpel", "rasetsu", "nehan", "ba-xing-chong"]);
   const specs = [...BASE_IDS.map(base => ({ kind: "own", own: cleanOwn({ base }) })), ...SIGNATURE_IDS.map(id => ({ kind: "signature", id }))];
   for (const spec of specs) {
     const name = spec.own?.base ?? spec.id;
     const html = legendaryHeadHTML(spec, PARTS, ITEM);
     assert.match(html, /^<div class="hardwipe-attack-head hardwipe-weapon-head hwl-head is-critical"/, name);
     for (const part of ["kind", "props", "verdict", "targets", "brief", "meta", "control"]) assert.ok(html.includes(`data-part=${part}`), `${name} keeps ${part}`);
+    assert.ok(html.includes(`src="${ITEM.img}"`), `${name} shows the item image`);
     assert.ok(html.includes('class="hardwipe-attack-status">AWAITING GM<'), `${name} keeps the status`);
     assert.ok(html.includes('class="hardwipe-chat-title hwl-title">Saint&#39;s Due<'), `${name} titles the weapon`);
     assert.ok(!html.includes("Malorian <Arms>"), `${name} escapes the maker`);
     assert.ok(!html.includes("data-text"), `${name} leaves the base card's glitch off`);
     const order = ["kind", "props", "verdict", "targets", "brief", "meta"].map(part => html.indexOf(`data-part=${part}`));
     assert.deepEqual(order, [...order].sort((a, b) => a - b), `${name} keeps the order`);
+  }
+});
+
+test("the signature picker labels every design and its logo slot, and the frame keeps the item's maker", () => {
+  const labels = JSON.parse(readFileSync(new URL("../lang/en.json", import.meta.url), "utf8"));
+  for (const id of SIGNATURE_IDS) {
+    for (const suffix of ["", "Hint", "Logo"]) assert.ok(labels[`HARDWIPE.Legend.Sig.${id}${suffix}`]?.trim(), id + suffix);
+    const html = legendaryHeadHTML({ kind: "signature", id }, PARTS, ITEM);
+    for (const key of html.match(/HARDWIPE\.Legend\.[\w.-]+/g) ?? []) assert.ok(labels[key], key);
+    if (id !== "exhibit-c") assert.ok(html.includes("Malorian &lt;Arms&gt;"), id);
   }
 });
 
@@ -143,7 +156,8 @@ test("a signature card shows the world's own logo where it has room, escaped; wi
   assert.ok(sleeve('worlds/x/samurai".webp').includes('<img class="hws-logo is-band" src="worlds/x/samurai&quot;.webp"'));
   assert.ok(!sleeve("worlds/x/samurai.webp").includes("HARDWIPE.Legend.Sig.Band"));
   for (const [id, cls] of [["exhibit-c", "is-badge"], ["skippy", "is-avatar"], ["guts", "is-sticker"], ["plan-b", "is-crest"], ["overwatch", "is-patch"],
-    ["lizzie", "is-sticker"], ["la-chingona-dorada", "is-photo"], ["satori", "is-mon"]]) {
+    ["lizzie", "is-sticker"], ["la-chingona-dorada", "is-photo"], ["satori", "is-mon"],
+    ...SIGNATURE_IDS.slice(9).map(id => [id, "hws-device"])]) {
     assert.ok(legendaryHeadHTML({ kind: "signature", id, logo: "worlds/x/logo.webp" }, PARTS, ITEM).includes(`class="hws-logo ${cls}"`), id);
     assert.ok(!legendaryHeadHTML({ kind: "signature", id }, PARTS, ITEM).includes("hws-logo"), id);
   }

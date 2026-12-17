@@ -90,7 +90,6 @@ Hooks.once("init", async () => {
   registerCardSettings();
   registerFallenStamps();
   registerSpellSheetColor();
-  registerCardTools();
   registerCardColors();
   registerRestReceipts();
   registerConcentrationCards();
@@ -99,6 +98,7 @@ Hooks.once("init", async () => {
   registerBraindance();
   TurnTracker.register();
   registerRequests();
+  registerCardTools();
   registerComms();
   CrewManager.register();
   registerEdgePlays();

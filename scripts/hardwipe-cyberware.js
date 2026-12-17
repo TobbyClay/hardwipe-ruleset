@@ -1,4 +1,16 @@
 import { MODULE_ID, canControlActor, resolveActor } from "./hardwipe-state.js";
+import { kagemushaPart } from "./kagemusha.js";
+
+// Within a region a normal package occupies both sides. Only two opposite frame pieces fit together.
+function paired(a, b) {
+  const first = kagemushaPart(a);
+  const second = kagemushaPart(b);
+  return !!first && !!second && first.slot === second.slot && first.serial[0] !== second.serial[0];
+}
+
+function needsClinic(slot, items) {
+  return !slot.selfSwap || items.some(item => kagemushaPart(item));
+}
 
 const FLAG = "cyberware";
 const SERVICE_FLAG = "cyberwareServices";
@@ -197,7 +209,7 @@ export class CyberwareManager {
       const max = Number(item.system?.uses?.max);
       const value = Number(item.system?.uses?.value ?? Math.max(0, max - Number(item.system?.uses?.spent ?? 0)));
       return {
-        id: item.id, name: item.name, img: item.img,
+        id: item.id, name: item.name, img: item.img, clinic: !!kagemushaPart(item),
         ...state, queued: state.pending, canControl,
         canInstall: canControl && !state.installed && state.pending !== "install",
         canRemove: canControl && state.installed && state.pending !== "remove",
@@ -211,7 +223,8 @@ export class CyberwareManager {
     const slots = CYBERWARE_SLOTS.map(slot => {
       const views = items.filter(view => target.items.get(view.id).system.type.value === slot.type);
       return {
-        ...slot, label: text(`Slot.${slot.id}`, slot.label), items: views,
+        ...slot, selfSwap: slot.selfSwap && !views.some(view => view.clinic && (view.installed || view.pending)),
+        label: text(`Slot.${slot.id}`, slot.label), items: views,
         installedItem: views.find(view => view.installed) ?? null,
         occupied: views.some(view => view.installed)
       };
@@ -240,8 +253,13 @@ export class CyberwareManager {
   static async queueInstall(item) {
     if (!this._ownedItem(item)) return false;
     if (this.getState(item).installed) return this.cancelQueued(item);
-    const updates = this._slotItems(item).flatMap(other => {
+    const items = this._slotItems(item);
+    const replacingPlan = items.some(other => !kagemushaPart(other) && this.getState(other).pending === "install");
+    const updates = items.flatMap(other => {
       const state = this.getState(other);
+      if (paired(item, other)) {
+        return replacingPlan && state.pending === "remove" ? [this._itemUpdates(other, { pending: null })] : [];
+      }
       const pending = other.id === item.id ? "install" : state.installed ? "remove" : null;
       return state.pending === pending ? [] : [this._itemUpdates(other, { pending })];
     });
@@ -259,7 +277,9 @@ export class CyberwareManager {
   static async cancelQueued(item) {
     if (!this._ownedItem(item)) return false;
     // A replacement is one slot plan: cancelling either side preserves the current package.
-    const updates = this._slotItems(item).filter(other => this.getState(other).pending)
+    const plan = this._slotItems(item).filter(other => this.getState(other).pending);
+    const wholeRegion = plan.some(other => !kagemushaPart(other));
+    const updates = plan.filter(other => wholeRegion || !paired(item, other))
       .map(other => this._itemUpdates(other, { pending: null }));
     if (updates.length) await item.actor.updateEmbeddedDocuments("Item", updates);
     return true;
@@ -302,7 +322,7 @@ export class CyberwareManager {
 
   /**
    * GM override: install or remove at once, skipping the rest, on any actor (an NPC's memory body, a new character).
-   * Installing evicts the package already in the region; every queued swap in that region is cleared.
+   * Installing evicts conflicting packages in the region; every queued swap in that region is cleared.
    */
   static async install(item, installed = true) {
     if (!game.user.isGM) {
@@ -316,7 +336,7 @@ export class CyberwareManager {
     const updates = [];
     for (const other of this._slotItems(item)) {
       const state = this.getState(other);
-      const next = other.id === item.id ? Boolean(installed) : installed ? false : state.installed;
+      const next = other.id === item.id ? Boolean(installed) : installed && !paired(item, other) ? false : state.installed;
       if (next === state.installed && !state.pending) continue;
       const patch = this._itemUpdates(other, { installed: next, pending: null });
       patch["system.equipped"] = next;
@@ -357,6 +377,12 @@ export class CyberwareManager {
     const wasCyberware = this.isCyberware(item);
     if (!wasCyberware && !nextCyberware) return true;
     const state = this.getState(item);
+    const identity = `flags.${MODULE_ID}.kagemusha`;
+    if ([identity, identity + ".part", identity + ".fit", `flags.${MODULE_ID}.-=kagemusha`]
+      .some(path => changedValue(changed, path) !== undefined) && (!game.user.isGM || state.installed || state.pending)) {
+      notify("Warnings.FrameIdentity", "Only the GM can change a carried, unqueued Kagemusha identity.");
+      return false;
+    }
     if (wasCyberware && type !== item.system.type.value && (state.installed || state.pending)) {
       notify("Warnings.TypeInstalled", "Remove this implant and clear its queued swap before changing its equipment category.");
       return false;
@@ -399,21 +425,25 @@ export class CyberwareManager {
 
   /**
    * What completing a rest would do with each queued implant, for the rest dialog's preview: install or
-   * remove it, or leave it queued ("service": no ripper doc for that slot; "conflict": two packages would end
-   * up installed). The same checks as _onPreRestCompleted.
+   * remove it, or leave it queued if a ripper doc is unavailable or the final region has conflicting implants.
+   * Rest completion consumes the same plan, accounting for deletions and prior updates.
    */
-  static restOutcome(actor) {
+  static restOutcome(actor, result = {}) {
     const service = this.getServices(actor);
     const outcome = [];
+    const deleted = new Set(result.deleteItems ?? []);
     for (const slot of CYBERWARE_SLOTS) {
-      const items = actor.items.filter(item => this.isCyberware(item) && item.system.type.value === slot.type);
+      const items = actor.items.filter(item => this.isCyberware(item) && item.system.type.value === slot.type && !deleted.has(item.id));
       const pending = items.filter(item => this.getState(item).pending);
       if (!pending.length) continue;
-      const finalInstalled = item => {
+      const final = items.filter(item => {
         const state = this.getState(item);
-        return state.pending === "install" ? true : state.pending === "remove" ? false : state.installed;
-      };
-      const blocked = !slot.selfSwap && !service.ripperDoc ? "service" : items.filter(finalInstalled).length > 1 ? "conflict" : null;
+        if (state.pending) return state.pending === "install";
+        const prior = result.updateItems?.find(update => update._id === item.id);
+        return changedValue(prior, `${FLAG_PATH}.installed`) ?? state.installed;
+      });
+      const conflict = final.length > 2 || (final.length === 2 && !paired(...final));
+      const blocked = needsClinic(slot, pending) && !service.ripperDoc ? "service" : conflict ? "conflict" : null;
       for (const item of pending) outcome.push({ item, pending: this.getState(item).pending, blocked });
     }
     return outcome;
@@ -421,45 +451,22 @@ export class CyberwareManager {
 
   static _onPreRestCompleted(actor, result, config) {
     if (!REST_TYPES.has(config?.type) || !canControlActor(actor)) return true;
-    const service = this.getServices(actor);
     const existingUpdates = result.updateItems ??= [];
-    const deletedIds = new Set(result.deleteItems ?? []);
-    let skippedService = false;
-    let skippedConflict = false;
-    for (const slot of CYBERWARE_SLOTS) {
-      const items = actor.items.filter(item => this.isCyberware(item) && item.system.type.value === slot.type && !deletedIds.has(item.id));
-      if (!items.some(item => this.getState(item).pending)) continue;
-      if (!slot.selfSwap && !service.ripperDoc) {
-        skippedService = true;
-        continue;
-      }
-      // Validate the final slot as a whole, including item updates already requested by the rest.
-      const finalInstalled = item => {
-        const state = this.getState(item);
-        const priorUpdate = existingUpdates.find(update => update._id === item.id);
-        const priorInstalled = changedValue(priorUpdate, `${FLAG_PATH}.installed`);
-        return state.pending === "install" ? true : state.pending === "remove" ? false : (priorInstalled ?? state.installed);
-      };
-      if (items.filter(finalInstalled).length > 1) {
-        skippedConflict = true;
-        continue;
-      }
-      for (const item of items) {
-        const state = this.getState(item);
-        if (!state.pending) continue;
-        const installed = state.pending === "install";
-        const patch = this._itemUpdates(item, { installed, pending: null });
-        patch["system.equipped"] = installed;
-        const index = existingUpdates.findIndex(update => update._id === item.id);
-        if (index >= 0) {
-          existingUpdates[index] = foundry.utils.mergeObject(
-            foundry.utils.expandObject(existingUpdates[index]), foundry.utils.expandObject(patch), { inplace: false }
-          );
-        } else existingUpdates.push(patch);
-      }
+    const plan = this.restOutcome(actor, result);
+    for (const { item, pending, blocked } of plan) {
+      if (blocked) continue;
+      const installed = pending === "install";
+      const patch = this._itemUpdates(item, { installed, pending: null });
+      patch["system.equipped"] = installed;
+      const index = existingUpdates.findIndex(update => update._id === item.id);
+      if (index >= 0) {
+        existingUpdates[index] = foundry.utils.mergeObject(
+          foundry.utils.expandObject(existingUpdates[index]), foundry.utils.expandObject(patch), { inplace: false }
+        );
+      } else existingUpdates.push(patch);
     }
-    if (skippedService) notify("Warnings.RestService", "Your rest completes normally. Cyberware swaps requiring a ripper doc remain queued.");
-    if (skippedConflict) notify("Warnings.RestConflict", "Your rest completes normally. A conflicting cyberware slot remains queued; select one package for that slot.");
+    if (plan.some(entry => entry.blocked === "service")) notify("Warnings.RestService", "Your rest completes normally. Cyberware swaps requiring a ripper doc remain queued.");
+    if (plan.some(entry => entry.blocked === "conflict")) notify("Warnings.RestConflict", "Your rest completes normally. A conflicting cyberware slot remains queued; select one package for that slot.");
     return true;
   }
 }

@@ -1,0 +1,17 @@
+{
+  "_id": "a4083c417999bacc",
+  "name": "Player fit",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 200000,
+  "color": "#28594c",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!a4083c417999bacc"
+}

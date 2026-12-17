@@ -5,3 +5,4 @@ preview/*.patch -text -whitespace
 packs/*/*.ldb binary
 packs/*/*.log binary
 packs/*/MANIFEST-* binary
+packs/*/CURRENT -text

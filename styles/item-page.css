@@ -1,0 +1,265 @@
+/* Play-mode cover. D&D5e still owns the header fields, navigation, description, links and editor. */
+.dnd5e2.sheet.item {
+  &:not(.tab-description) .hw-page-toggle, &:not(.hw-page-open) .hw-page { display:none }
+  &.tab-description .sheet-header .hw-page-toggle {
+    align-self:center; flex:none; width:auto; height:25px; padding:0 8px; margin:0;
+    border:1px solid #678587; border-radius:2px; background:#101d21; color:#c4e9e7;
+    font:700 12px/1 Rajdhani,sans-serif; letter-spacing:.06em; text-transform:uppercase;
+    &:is(:hover,:focus-visible) { background:#24484a; color:white; outline:1px solid #a9eee6 }
+    i { margin-right:4px }
+  }
+  &.tab-description.hw-page-open:not(.minimized) {
+    --face:#9be2d0; --dnd5e-sheet-header-height:155px;
+    &:has(.hw-page-feature) { --face:#ffae60 }
+    &:has(.hw-page-medic) { --face:#a2ebcc }
+    &:has(.hw-page-implant) { --face:#87deed }
+    &:has(.hw-page.kg-card) { --face:#ff685e }
+    &::before { background:linear-gradient(140deg,#162128,#0b1015 60%); opacity:1 }
+    &:has(.kg-card)::before { background:linear-gradient(145deg,#21191c,#100e12 60%) }
+    .window-content { padding:0 10px 9px; gap:6px; color:#d6dede }
+    .window-header { color:#c7ccca }
+    .sheet-header {
+      --dnd5e-document-image-size:32px; min-height:32px; padding:0 2px; margin:0; align-items:center;
+      .document-image { object-fit:contain; border:1px solid #536162; border-radius:2px; background:#0e1214 }
+      .document-name { display:none }
+      .identity-info .subtitles {
+        block-size:auto; justify-content:start; color:#e0e3e3;
+        font:700 13px/1.1 Rajdhani,sans-serif; text-transform:uppercase; letter-spacing:.045em;
+      }
+      .right.common-fields { flex:0 1 auto; padding:0 5px 0 0; flex-flow:row wrap; align-items:center; gap:8px; color:#c2cdce }
+    }
+    .hardwipe-item-strip { padding:3px 9px; background:#ffffff07; border-block:1px solid #ffffff19 }
+    .hardwipe-item-strip .hardwipe-label { color:#cac4bf }
+    hr.ampersand { display:none }
+    .hardwipe-cyberware-item-panel { min-height:24px }
+    .hardwipe-cyberware-item-panel .hardwipe-strip-state { font-size:12px; color:#b8ccca }
+    nav.tabs { font:700 13px/1.35 Rajdhani,sans-serif; letter-spacing:.06em; padding-block:2px }
+    nav.tabs .item { color:#bbc4c9 }
+    nav.tabs .item.active { color:#fff }
+    nav.tabs .item.active > span { border-color:var(--face); border-width:2px }
+    nav.tabs .item:hover { color:var(--face) }
+    .tab.description {
+      gap:4px;
+      > * { flex:none }
+      > .hw-page { margin:0 }
+      > .item-descriptions > .card.description {
+        border:0; border-left:2px solid var(--face); border-radius:0; background:#ffffff07;
+        .header { font:700 12px/1 Rajdhani,sans-serif; text-transform:uppercase; letter-spacing:.15em; color:var(--face) }
+        .header > span { font:inherit }
+        .header > span:first-child { font-size:13px }
+        .editor-content { overflow-x:auto; font:500 16px/1.24 Rajdhani,sans-serif; color:#e6edee; overflow-wrap:anywhere }
+        .editor-content :is(strong,b) { color:var(--face) }
+      }
+      > .item-descriptions > .card.description:not([data-target="system.description.value"]),
+      &:has(> .hw-cover-only) > .item-descriptions,
+      &:has(> .hw-has-refits) > :is(.item-descriptions,.pills) { display:none }
+      > .pills .pill { color:#ccd6d6; border-color:#546069 }
+      > .info-block { color:#eff6f4; background:#131d24 }
+    }
+  }
+}
+.hw-page {
+  --acc:var(--hw-maker,var(--face)); container:hw / inline-size;
+  background:#0c1419; color:#eef3f2; font:600 15px/1.2 Rajdhani,sans-serif;
+  overflow-wrap:anywhere; isolation:isolate;
+  &.chat-message { padding:0; border:0; border-radius:0; box-shadow:none; width:100% }
+  .hardwipe-attack-head { margin:0; filter:none; overflow:clip }
+  .hw-item-image { height:104px; margin-inline:0 }
+  .hw-item-image img { border:none }
+  .hw-file-stat {
+    display:grid; grid-template-columns:1fr auto 1fr; align-items:baseline; gap:8px; padding:4px 10px;
+    color:#c2cdcf; font:600 14px/1.12 Rajdhani,sans-serif; border-bottom:1px solid #ffffff18;
+    background:linear-gradient(110deg,color-mix(in srgb,var(--acc) 13%,transparent),transparent);
+    b { color:var(--acc); text-transform:uppercase; letter-spacing:.055em }
+    strong { color:#f7fcfe; font-weight:700; font-size:16px; text-align:right }
+  }
+}
+
+/* Features are printed in amber. Cyberware uses an anatomical scan beside the actual Item image. */
+.hw-page:is(.hw-page-gear,.hw-page-feature,.hw-page-implant) {
+  border:1px solid color-mix(in srgb,var(--acc) 44%,#0c1419);
+  .hw-file-type {
+    display:flex; align-items:center; gap:6px; justify-content:space-between; background:var(--acc); color:#0c1215;
+    padding:4px 10px; font:700 13px/1.1 Rajdhani,sans-serif; text-transform:uppercase; letter-spacing:.1em;
+    span:first-child { flex:none }
+    span:last-child { text-align:right }
+    i { margin-right:6px }
+  }
+  .hw-file-art {
+    display:flex; position:relative; gap:8px; align-items:center; min-height:118px;
+    background:repeating-linear-gradient(117deg,#0000 0 7px,#ffffff06 7px 8px),
+      linear-gradient(112deg,color-mix(in srgb,var(--acc) 22%,#05090c) 0 28%,#0b1117 28% 89%,#111c20 89%);
+    &::after { content:""; position:absolute; right:8px; bottom:7px; width:59px; height:6px;
+      background:repeating-linear-gradient(-62deg,var(--acc) 0 4px,transparent 4px 7px) }
+    strong { padding:14px 12px 16px 0; font:700 clamp(21px,7cqi,34px)/1 Rajdhani,sans-serif;
+      letter-spacing:.02em; text-transform:uppercase; text-wrap:balance }
+  }
+  .hw-file-icon {
+    position:relative; display:grid; place-items:center; width:31%; height:122px; flex:none;
+    &::before { content:""; position:absolute; width:88px; height:88px; outline:1px dashed var(--acc);
+      border-radius:50%; box-shadow:0 0 0 6px #ffffff0f,0 0 0 9px #0005; opacity:.65 }
+    img { position:relative; width:100%; height:116px; object-fit:contain; border:none; filter:drop-shadow(0 2px 5px #000b) }
+  }
+  &.hw-page-feature {
+    .hw-file-art {
+      min-height:113px; gap:12px; background:
+        repeating-linear-gradient(0deg,transparent 0 3px,#0002 3px 4px),
+        linear-gradient(112deg,#201e23 0 29%,#090f14 29% 30%,#25303a 30% 31%,#12191e 31%);
+      &::after { right:19px; bottom:15px; height:5px }
+      strong { position:relative; font:italic 800 clamp(23px,7.5cqi,36px)/1 Rajdhani,sans-serif;
+        text-shadow:-2px 2px #000; padding:14px 12px 22px 0 }
+    }
+    .hw-perk-mark { position:absolute; width:100%; height:100%; color:var(--acc); pointer-events:none }
+    .hw-perk-mark path:first-child { opacity:.28 }
+    .hw-perk-mark path:nth-child(2) { opacity:.43 }
+    .hw-file-icon { height:114px; width:32% }
+    .hw-file-icon::before { width:90px; height:90px; border-radius:0; transform:rotate(7deg);
+      box-shadow:none; outline-style:solid; opacity:.25 }
+    .hw-file-icon img { height:86px; width:86px; filter:drop-shadow(0 2px 3px #000) }
+  }
+  &.hw-page-medic .hw-file-art { background:
+    repeating-linear-gradient(90deg,transparent 0 13px,#96f3bf09 13px 14px),
+    repeating-linear-gradient(0deg,transparent 0 13px,#96f3bf09 13px 14px),
+    linear-gradient(107deg,#16302d,#091319) }
+  &.hw-page-implant {
+    .hw-file-art { flex-wrap:wrap; gap:0; background:linear-gradient(114deg,#0a1016, color-mix(in srgb,var(--acc) 15%,#080f15)) }
+    .hardwipe-implant-doll { width:30%; height:142px; color:var(--acc) }
+    .hardwipe-implant-doll image { opacity:.9 }
+    .hw-file-icon { width:70%; height:142px; background:repeating-linear-gradient(0deg,#0000 0 4px,#ffffff08 4px 5px) }
+    .hw-file-icon img { height:140px; width:95% }
+    .hw-file-icon::before { width:112px; height:112px }
+    .hw-file-art strong { width:100%; padding:6px 10px; background:#0a151c; border-top:1px solid #ffffff32; font-size:25px }
+    .hw-file-art::after { top:8px; bottom:auto }
+  }
+}
+
+/* The same stamp and anatomy as chat, with room for a readable three-stage reference. */
+.hw-page.kg-card {
+  --acc:#aaf8cd; --kg-line:#46383b; --kg-metal:#ff8981;
+  &.kg-rivet { --kg-metal:#ffad7c }
+  &.kg-kickstart { --kg-metal:#95ffcf }
+  &.kg-lockdown { --kg-metal:#ffd27b }
+  border:1px solid #58494b; border-top:3px solid #dd1723; background:linear-gradient(164deg,#231b1e,#100f11 63%,#0b1313);
+  .kg-cap { overflow:clip }
+  .kg-head { height:24px; padding-left:8px }
+  .kg-head b { font-size:17px }
+  .kg-label { padding-block:4px }
+  .kg-id .hardwipe-item-title { font-size:clamp(24px,9.4cqi,43px) }
+  .kg-id .hardwipe-implant-region { font-size:14px; letter-spacing:.11em }
+  .kg-view { margin:0; gap:4px; grid-template-columns:25% 1fr }
+  .kg-map { height:clamp(103px,31cqi,151px) }
+  .hw-file-stat { --acc:var(--kg-metal) }
+  .hw-refits {
+    margin:3px 7px; padding:0; list-style:none;
+    li { display:grid; grid-template-columns:23% 1fr; align-items:center; gap:6px; margin:0;
+      padding:6px 7px; color:#d6dadc; font:500 15px/1.12 Rajdhani,sans-serif; border-left:3px solid transparent }
+    li + li { border-top:1px solid #ffffff16 }
+    b { font:700 14px/1.08 Rajdhani,sans-serif; text-transform:uppercase; letter-spacing:.04em; color:var(--kg-metal) }
+    small { display:block; font:700 10px/1.1 Rajdhani,sans-serif; letter-spacing:.18em; color:var(--acc) }
+    [aria-current] { font-weight:700; color:white; border-left-color:var(--acc); background:linear-gradient(99deg,#23524484,#1a302e42) }
+  }
+  .kg-trigger { margin:4px 7px 0; padding:0 9px 6px }
+  .kg-signal strong { font-size:17px }
+  .kg-trigger p { font-size:16px; margin:4px 0 0 }
+  .kg-limit { font-size:14px; letter-spacing:.03em; margin-block:6px 3px }
+  .kg-cost { font-size:14px; line-height:1.2; padding-bottom:4px }
+  .kg-notes { margin-top:3px; padding-bottom:5px }
+  .kg-notes summary { font-size:12px }
+  .kg-notes p { font-size:15px }
+}
+
+
+.dnd5e2.sheet.item.hw-unidentified-relic {
+  .window-header .source-book, .sheet-header .document-image { display:none }
+  .sheet-header .left::before { content:"?"; display:grid; place-items:center; width:88px; height:88px;
+    font:700 38px Rajdhani,sans-serif; color:#bcd8d5; border:1px dashed #68968b; background:#0d171a }
+}
+.dnd5e2.sheet.item.tab-description.hw-page-text .sheet-header > .right { flex-basis:auto }
+@media (max-height:830px) {
+  .dnd5e2.sheet.item.tab-description.hw-page-open:not(.minimized) {
+    --dnd5e-sheet-header-height:133px;
+    .window-content { gap:4px }
+  }
+  .hw-page.kg-card {
+    .kg-map { height:101px }
+    .kg-head { height:20px }
+    .kg-id .hardwipe-item-title { font-size:32px }
+    .kg-id .hardwipe-implant-region { font-size:12px; padding-block:2px }
+    .kg-label { padding-block:3px }
+    .hw-file-stat { padding-block:2px }
+    .hw-file-stat strong { font-size:15px }
+    .hw-refits li { padding-block:4px }
+    .kg-trigger p { font-size:15px; margin-top:3px }
+    .kg-limit { margin-top:4px }
+    .kg-cost { font-size:13px }
+  }
+}
+
+
+
+/* Only the GM's edit view has an entry point. An unconfigured sheet keeps its play view unchanged. */
+.dnd5e2.sheet.item .tab.description > .hw-page-design {
+  flex:none; font:700 14px Rajdhani,sans-serif; letter-spacing:.05em; color:#bcebd9;
+  background:#112021; border:1px solid #508070; border-radius:2px; cursor:pointer;
+  &:is(:hover,:focus-visible) { background:#24484a; color:white }
+}
+.hw-page:is(.hw-page-gear,.hw-page-feature,.hw-page-implant) {
+  .hw-file-type { color:var(--on-acc) }
+  .hw-file-stat b { color:color-mix(in srgb,var(--acc) 58%,white) }
+  &.hw-layout-maelstrom {
+    .hw-file-art {
+      background:linear-gradient(168deg,transparent 0 74%,#0a090a 74% 77%,transparent 77%),
+        repeating-linear-gradient(117deg,#ffffff08 0 1px,transparent 1px 5px),
+        linear-gradient(110deg,#130e12 0 25%,#300b11 25% 29%,#0f0d11 29% 77%,#42151b 77%);
+      min-height:133px; gap:3px; isolation:isolate;
+      &::before { content:""; position:absolute; inset:0; background:var(--acc); opacity:.77; z-index:-1;
+        clip-path:polygon(0 25%,58% 1%,31% 17%,79% 6%,42% 24%,28% 23%,0 56%,0 83%,59% 65%,38% 80%,81% 54%,41% 99%,50% 88%,0 99%) }
+      strong { padding:14px 0; width:41%; font:400 clamp(22px,7cqi,36px)/1.07 Impact,Haettenschweiler,sans-serif; transform:skew(-8deg); text-shadow:3px 3px #000,-2px 1px #67060b }
+    }
+    .hw-file-icon { width:29%; transform:rotate(-8deg) }
+    .hw-file-icon::before { display:none }
+    .hw-file-icon img { width:90%; height:110px }
+    .kg-graft { width:30%; height:112px; right:3px; top:6px; z-index:0 }
+  }
+  &.hw-layout-poster {
+    .hw-file-art { min-height:206px; background:linear-gradient(120deg,#0c161b,#171f2b); isolation:isolate }
+    .hw-file-icon { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+    .hw-file-icon::before { display:none }
+    .hw-file-icon img { width:100%; height:100%; position:absolute; inset:0; object-fit:contain; filter:none }
+    .hw-file-art strong { align-self:end; width:100%; padding:44px 18px 16px; background:linear-gradient(transparent,#080c14 92%); text-shadow:0 1px 5px black }
+  }
+}
+.hw-page .hw-cover-rows {
+  list-style:none; margin:0; padding:5px 8px; background:#11171c; color:#def0ee;
+  li { display:grid; grid-template-columns:26% 1fr; align-items:center; gap:8px; padding:8px;
+    margin:0; border-left:3px solid transparent; font:500 16px/1.18 Rajdhani,sans-serif }
+  li + li { border-top:1px solid #ffffff1a }
+  li[aria-current] { background:color-mix(in srgb,var(--acc) 14%,transparent); border-left-color:var(--acc); font-weight:700; color:white }
+  b { color:color-mix(in srgb,var(--acc) 65%,white); font-size:14px; text-transform:uppercase; letter-spacing:.06em }
+  span { white-space:pre-line }
+}
+.hw-design-dialog {
+  --face:#9be2d0;
+  .hw-design { display:grid; grid-template-columns:minmax(255px, 2fr) minmax(330px, 3fr); gap:18px; max-height:calc(100vh - 185px); overflow-y:auto; padding:4px 5px; align-items:start }
+  .hw-design [hidden] { display:none }
+  .hw-design-fields, .hw-design-custom, .hw-design-rows { display:grid; gap:9px; min-width:0 }
+  .hw-design-fields { padding:0 8px 0 0 }
+  .hw-design-pair,.hw-design-row { display:grid; gap:6px; grid-template-columns:1fr 1fr }
+  .hw-design-pair:first-child { grid-template-columns:1fr 58px }
+  .hw-design-row { grid-template-columns:34% 1fr }
+  .hw-design-fields label { display:grid; gap:3px; min-width:0 }
+  .dialog-content .hw-design-fields :is(input[type="text"],select,textarea) { font-family:Rajdhani,sans-serif; font-weight:600; line-height:1.12 }
+  .hw-design-fields :is(input,textarea)::placeholder { color:#9ba9ac }
+  .hw-design-rows { border-top:1px solid #526766; padding-top:10px }
+  .hw-design-fields :is(label,strong),.hw-design-label { color:#b9e6db; font:700 13px/1.2 Rajdhani,sans-serif; letter-spacing:.08em; text-transform:uppercase }
+  .hw-design-fields :is(input,select,textarea) { font:500 15px/1.2 Rajdhani,sans-serif; text-transform:none; letter-spacing:normal; min-width:0; width:100% }
+  .hw-design-fields label.hw-design-check { display:flex; align-items:center; gap:8px }
+  .hw-design-check input[type=checkbox] { width:16px; height:16px; margin:0; flex:none }
+  .hw-design-fields file-picker { min-width:0; width:100% }
+  .hw-design-fields input[type=color] { height:32px; margin:0; cursor:pointer }
+  .hw-design-fields textarea { min-height:46px; padding:4px; resize:vertical }
+  .hw-design-right { min-width:0; position:sticky; top:0 }
+  .hw-design-preview { margin:9px 0; color:#edeeee; max-height:calc(100vh - 270px); overflow:auto }
+  .hw-design-fields small,.hw-design-right > p { font:500 14px/1.25 Rajdhani,sans-serif; color:#c1ccca }
+  .form-footer [data-action=remove] { color:#ff959a }
+}

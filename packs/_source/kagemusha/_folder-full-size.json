@@ -1,0 +1,17 @@
+{
+  "_id": "e59276e62ac34294",
+  "name": "Full size",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 400000,
+  "color": "#28594c",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!e59276e62ac34294"
+}

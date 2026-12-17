@@ -2,7 +2,7 @@
   "id": "hardwipe-ruleset",
   "title": "Hardwipe Ruleset",
   "description": "Hardwipe cyberware, wall cover and breaches, integrated Wall Effects for areas, Shield Block, Strikes, Edge, scene Mission Heat, and Braindance memories.",
-  "version": "0.7.52",
+  "version": "0.7.53",
   "socket": true,
   "compatibility": {
     "minimum": "14.367",
@@ -81,7 +81,12 @@
     "styles/eye.css",
     "styles/manufacturers.css",
     "styles/maker-lines.css",
-    "styles/legendary.css"
+    "styles/legendary.css",
+    "styles/table.css",
+    "styles/gear-table.css",
+    "styles/pale-art.css",
+    "styles/kagemusha.css",
+    "styles/item-page.css"
   ],
   "languages": [
     {
@@ -134,6 +139,18 @@
         "ASSISTANT": "OWNER"
       },
       "flags": {}
+    },
+    {
+      "name": "kagemusha",
+      "label": "Hardwipe · Kagemusha",
+      "path": "packs/kagemusha",
+      "type": "Item",
+      "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
     }
   ],
   "packFolders": [
@@ -144,12 +161,13 @@
       "packs": [
         "cyberware",
         "weapons",
-        "npcs"
+        "npcs",
+        "kagemusha"
       ]
     }
   ],
   "url": "https://github.com/TobbyClay/hardwipe-ruleset",
   "manifest": "https://github.com/TobbyClay/hardwipe-ruleset/releases/latest/download/module.json",
-  "download": "https://github.com/TobbyClay/hardwipe-ruleset/releases/download/v0.7.52/hardwipe-ruleset-0.7.52.zip",
+  "download": "https://github.com/TobbyClay/hardwipe-ruleset/releases/download/v0.7.53/hardwipe-ruleset-0.7.53.zip",
   "bugs": "https://github.com/TobbyClay/hardwipe-ruleset/issues"
 }

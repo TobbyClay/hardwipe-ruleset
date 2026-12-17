@@ -1,4 +1,5 @@
-import { escapeHTML, plainActivityLabel } from "./hardwipe-state.js";
+import { escapeHTML, plainActivityLabel, repeatsLabel } from "./hardwipe-state.js";
+import { gearBrand } from "./hardwipe-manufacturers.js";
 import { CyberwareManager } from "./hardwipe-cyberware.js";
 import { abilityColor, actionStrip, bindBrief, briefHTML, decorateRollCard, messagesAfter, placeActions, rarityClasses, saveBlock, saveState, shownRarity } from "./hardwipe-attack-cards.js";
 import { cardUses, effectsHTML } from "./hardwipe-implant-cards.js";
@@ -26,16 +27,14 @@ export function renderGearCard(message, element) {
   const item = message.getAssociatedItem?.();
   if (!content || !item) return false;
   const activity = message.getAssociatedActivity?.();
+  const maker = gearBrand(element, item);
   const feature = FEATURE_TYPES.has(item.type);
-  const t = key => game.i18n.localize(`HARDWIPE.Gear.${key}`);
   element.classList.add("hardwipe-attack-message", "hardwipe-gear-message");
   content.querySelector(":scope > .hardwipe-gear")?.remove();
 
   const saves = saveState(message, element);
   const rarity = feature ? "" : rarityClasses(item);
-  const uses = cardUses(message, item, activity);
-  const recovery = recoveryLabel(item, activity);
-  const side = feature ? String(item.system?.requirements ?? "").trim() : quantityLabel(item);
+  const side = feature ? String(item.system?.requirements ?? "").trim() : [maker, quantityLabel(item)].filter(Boolean).join(" · ");
   const panel = document.createElement("div");
   panel.className = `hardwipe-gear ${feature ? "is-feature" : "is-item"}`;
   panel.innerHTML = `
@@ -50,33 +49,45 @@ export function renderGearCard(message, element) {
         ${activityHTML(activity)}
       </div>
     </div>
-    ${chipsHTML(item, activity)}
-    ${uses ? usesHTML(uses, recovery, t) : ""}
-    ${infoRowsHTML(content)}
-    ${effectsHTML(activity)}
+    ${itemDetailsHTML(message, item, activity, content)}
     <div class="hardwipe-gear-saves"></div>
     ${briefHTML(item)}`;
 
+  content.prepend(panel);
+  element.classList.add("hardwipe-gear-ready");
+  finishItemCard(message, element, panel, saves, item, activity);
+  // Consumables fold the roll card and the actions into one card (hardwipe-consumable-cards.js).
+  if (item.type === "consumable") renderConsumable(message, element, panel, item, activity);
+  else if (feature && ["heal", "utility", "save", "damage"].includes(activity?.type)) renderConsumable(message, element, panel, item, activity, { feature: true });
+  if (item.type === "tool") renderTool(message, element, panel, item, activity);
+  return true;
+}
+
+/** Weapon save strips already carry the challenge. Keep the activity chips, uses and effects. */
+export function itemDetailsHTML(message, item, activity, content = null) {
+  const uses = cardUses(message, item, activity);
+  const t = key => game.i18n.localize(`HARDWIPE.Gear.${key}`);
+  const action = content ? "" : plainActivityLabel(activity?.name);
+  return chipsHTML(item, activity, action)
+    + (uses ? usesHTML(uses, recoveryLabel(item, activity), t) : "")
+    + (content ? infoRowsHTML(content) : "")
+    + effectsHTML(activity);
+}
+
+/** Keep the native actions, save ownership and damage lock independent of the item's frame. */
+export function finishItemCard(message, element, panel, saves, item, activity) {
+  const content = element.querySelector(".message-content");
   const slot = panel.querySelector(".hardwipe-gear-saves");
-  if (saves) slot.append(saveBlock(message, saves, { variant: "card" }));
+  if (saves) slot.append(saveBlock(message, saves, { variant: panel.classList.contains("hardwipe-weapon-head") ? "weapon" : "card" }));
   const checks = checkResults(message);
   if (checks) slot.append(checks);
   if (!slot.childElementCount) slot.remove();
 
   // The action strip under the rolls. A save button gives way to the save block when the card knows who must save.
-  const actions = actionStrip(content, feature ? "is-feature" : "is-item", action => action === "rollAttack" || (!!saves && action === "rollSave"), { message, activity });
-  content.prepend(panel);
-  element.classList.add("hardwipe-gear-ready");
+  const actions = actionStrip(content, FEATURE_TYPES.has(item.type) ? "is-feature" : "is-item", action => action === "rollAttack" || (!!saves && action === "rollSave"), { message, activity });
   bindBrief(message, element, item);
   decorateRollCard(message, element, { pending: !!saves?.pending.length, saveResults: saves });
   placeActions(content, panel, actions);
-  // Consumables fold the roll card and the actions into one card (hardwipe-consumable-cards.js).
-  if (item.type === "consumable") renderConsumable(message, element, panel, item, activity);
-  // Features that heal, buff, force a save or just engage get the same one-card layout; attacks keep theirs.
-  else if (feature && ["heal", "utility", "save", "damage"].includes(activity?.type)) renderConsumable(message, element, panel, item, activity, { feature: true });
-  // Tools get their own Roll check and a scope by family (hardwipe-tool-cards.js).
-  if (item.type === "tool") renderTool(message, element, panel, item, activity);
-  return true;
 }
 
 /**
@@ -149,7 +160,7 @@ function activityHTML(activity) {
 }
 
 /** Activation, range or target, duration, concentration and the item's properties as chips. */
-function chipsHTML(item, activity) {
+function chipsHTML(item, activity, action = "") {
   const labels = activity?.labels ?? {};
   const instant = game.i18n.localize("DND5E.TimeInst");
   const chips = [];
@@ -157,6 +168,7 @@ function chipsHTML(item, activity) {
     const text = String(label ?? "").trim();
     if (text && !chips.some(([, existing]) => existing === text)) chips.push([icon, text]);
   };
+  if (action && !repeatsLabel(action, item.name, game.i18n.localize("HARDWIPE.Cards.SaveTitle"))) add("fa-shield-halved", action);
   add("fa-bolt", labels.activation);
   add("fa-ruler-horizontal", labels.range);
   add("fa-bullseye", labels.target);

@@ -142,6 +142,13 @@ const joined = (...parts) => parts.filter(Boolean).join(" · ");
 const kicker = p => p.kicker ? `<div class="hwl-kicker">${p.kicker}</div>` : "";
 const quote = p => p.quote ? `<div class="hwl-quote">${p.quote}</div>` : "";
 const art = p => p.art ? `<img class="hwl-art" src="${p.art}" alt="" draggable="false">` : "";
+// Preserve custom art in preference to the item's image, including the image slot in Studio copies.
+const photo = (p, fallback = "") => {
+  if (p.art) return "";
+  const image = `<img class="hwl-item-photo hwl-fold" src="${p.img}" alt="" draggable="false">`;
+  if (!p.templating) return p.img ? image : fallback;
+  return `{{#img}}${image}{{/img}}${fallback ? `{{^img}}${fallback}{{/img}}` : ""}`;
+};
 const KATANA = '<svg class="hws-blade" viewBox="0 0 240 24">'
   + '<path d="M64 10.5C120 9 180 7 236 3.5c2-.1 3 .9 1.5 1.7C182 10.5 122 13.6 64 14.5z" fill="#d8dde2"/>'
   + '<path d="M64 13.6C122 12.8 182 10 237 5" stroke="#fff" stroke-width="0.8" fill="none" opacity="0.9"/>'
@@ -172,7 +179,7 @@ const when = (p, tone, html, otherwise = "") => p.templating
 const BASES = {
   engraved: p => `<div class="hwl-rail">${top(p, `<span class="hwl-edition">${p.rarity}</span>`)}</div>
     <div class="hwl-plate hwl-show">${art(p)}${["tl", "tr", "bl", "br"].map(corner => `<i class="hwl-filigree is-${corner}">${FILIGREE}</i>`).join("")}
-      ${p.kicker || p.maker ? `<div class="hwl-over">${p.kicker || p.maker}</div>` : ""}${title(p)}
+      ${photo(p)}${p.kicker || p.maker ? `<div class="hwl-over">${p.kicker || p.maker}</div>` : ""}${title(p)}
       <div class="hwl-rule"><i></i><b></b><i></i></div>
       <div class="hwl-sub">${p.subtitle || joined(p.type, `No. ${p.serial}`)}</div>${quote(p)}</div>
     ${tail(p)}`,
@@ -182,32 +189,34 @@ const BASES = {
       <div class="hwl-sub">${p.subtitle || joined(p.type, p.maker)}</div>${quote(p)}<i class="hwl-foil"></i></div>
     ${tail(p)}`,
   evidence: p => `<div class="hwl-tab">${top(p, `<b>${tx("Evidence")}</b><span class="hwl-case">No. ${p.serial}</span>`)}</div>
-    <div class="hwl-sheet hwl-show">${art(p)}<i class="hwl-clip hwl-fold">${CLIP}</i><span class="hwl-stamp">${p.badge || tx("Stamp")}</span>
-      <div class="hwl-label">${p.kicker || tx("Item")}</div>${title(p)}${p.subtitle ? `<div class="hwl-sub">${p.subtitle}</div>` : ""}
+    <div class="hwl-sheet hwl-show">${art(p)}<i class="hwl-clip hwl-fold">${CLIP}</i><div class="hwl-ticket"><div class="hwl-label">${p.kicker || tx("Item")}</div>
+        <span class="hwl-stamp">${p.badge || tx("Stamp")}</span></div>
+      ${photo(p)}${title(p)}${p.subtitle ? `<div class="hwl-sub">${p.subtitle}</div>` : ""}
       <dl class="hwl-fields hwl-fold"><div><dt>${tx("Class")}</dt><dd>${p.type || "—"}</dd></div>
         <div><dt>${tx("Grade")}</dt><dd>${p.rarity || "—"}</dd></div>
         <div><dt>${tx("Maker")}</dt><dd>${p.maker || `<s class="hwl-redact">${tx("Unknown")}</s>`}</dd></div></dl>${quote(p)}</div>
     ${tail(p)}`,
   neon: p => `<div class="hwl-top">${top(p, `<span class="hwl-tag">${p.rarity}</span>`)}</div>
-    <div class="hwl-sign hwl-show">${art(p)}<i class="hwl-halo hwl-fold"></i>${kicker(p)}${title(p)}
+    <div class="hwl-sign hwl-show">${art(p)}<i class="hwl-halo hwl-fold"></i>${photo(p)}${kicker(p)}${title(p)}
       <div class="hwl-sub">${p.subtitle || joined(p.type, p.maker)}</div>${quote(p)}</div>
     ${tail(p)}`,
   backstage: p => `<i class="hwl-dots"></i><div class="hwl-top">${top(p, `<span class="hwl-tour">${p.rarity}</span>`)}</div>
     <div class="hwl-pass hwl-show">${art(p)}<i class="hwl-strap hwl-fold"></i><i class="hwl-punch"></i><i class="hwl-slash"></i><i class="hwl-burn hwl-fold"></i>
-      <div class="hwl-access">${p.badge || tx("AllAccess")}</div>${kicker(p)}${title(p)}
+      <div class="hwl-access">${p.badge || tx("AllAccess")}</div>${photo(p)}${kicker(p)}${title(p)}
       <div class="hwl-sub">${p.subtitle || joined(p.maker, p.type)}</div>${quote(p)}</div>
     ${tail(p)}`,
   gilded: p => `<div class="hwl-top">${top(p, `<span class="hwl-rarity">${p.rarity}</span>`)}</div>
     <div class="hwl-picado hwl-fold">${PICADO.map(color => `<i style="--c:${color}"></i>`).join("")}</div>
-    <div class="hwl-gold hwl-show">${art(p)}<i class="hwl-flower is-l">${MARIGOLD}</i><i class="hwl-flower is-r">${MARIGOLD}</i>
+    <div class="hwl-gold hwl-show">${art(p)}<div class="hwl-wreath"><i class="hwl-flower">${MARIGOLD}</i>${photo(p)}<i class="hwl-flower">${MARIGOLD}</i></div>
       ${kicker(p)}${title(p)}<div class="hwl-sub">${p.subtitle || joined(p.type, p.maker)}</div>${quote(p)}</div>
     ${tail(p)}`,
   ink: p => `<div class="hwl-top">${top(p, `<span class="hwl-rarity">${p.rarity}</span>`)}</div>
-    <div class="hwl-washi hwl-show">${art(p)}<i class="hwl-enso hwl-fold">${ENSO}</i><span class="hwl-hanko">${p.badge || "悟"}</span>
+    <div class="hwl-washi hwl-show">${art(p)}<div class="hwl-brush">${photo(p)}
+        <div class="hwl-seal"><i class="hwl-enso hwl-fold">${ENSO}</i><span class="hwl-hanko">${p.badge || "悟"}</span></div></div>
       ${kicker(p)}${title(p)}<div class="hwl-sub">${p.subtitle || joined(p.maker, p.type)}</div>${quote(p)}</div>
     ${tail(p)}`,
   smartlink: p => `<div class="hwl-top">${top(p, `<span class="hwl-rarity">${p.rarity}</span>`)}</div>
-    <div class="hwl-screen hwl-show">${art(p)}<div class="hwl-chat"><span class="hwl-face"><i></i><i></i><b></b></span>
+    <div class="hwl-screen hwl-show">${art(p)}${photo(p)}<div class="hwl-chat"><span class="hwl-face"><i></i><i></i><b></b></span>
       <span class="hwl-bubble">${p.badge || say(p, `Smartlink.${outcome(p.tone)}`)}</span></div>
       ${kicker(p)}${title(p)}<div class="hwl-sub">${p.subtitle || joined(p.type, p.maker)}</div>${quote(p)}</div>
     ${tail(p)}`
@@ -215,6 +224,54 @@ const BASES = {
 export const BASE_IDS = Object.keys(BASES);
 
 /* The signature cards --------------------------------------------------------------------------- */
+
+// Signatures print the item's maker on the trim. The illustration is specific to the weapon,
+// and a GM's crest can replace it without replacing the actual item image.
+const makerTrim = p => `<div class="hwl-top hws-imprint">${top(p, `<span class="hwl-rarity">${p.rarity}</span><span class="hws-maker">${p.maker}</span>`)}</div>`;
+const imprint = (p, design) => `${makerTrim(p)}<div class="hws-printwork">${design}</div>${tail(p)}`;
+const emblem = (p, drawing, viewBox = "0 0 100 100") => logoOr(p, "hws-device",
+  `<svg aria-hidden="true" class="hws-device" viewBox="${viewBox}" fill="currentColor">${drawing}</svg>`);
+const paired = (half, width = 100) => `${half}<g transform="translate(${width} 0) scale(-1 1)">${half}</g>`;
+
+// All shapes are local to the card. No IDs or references shared by different chat messages.
+const TIGER = paired(`<path d="M50 13 32 15Q8 -1 6 13L12 36 2 54 14 52 6 69 21 64 18 77 33 75 37 90 50 96Z"/>
+  <path fill="#201538" d="M11 14 29 20 16 31ZM50 16 35 19 48 23 50 33ZM50 26 29 27 46 32 49 41 50 39ZM18 32 39 39 43 54 36 47 23 45 14 38 28 41ZM12 48 32 51 22 55ZM14 62 33 55 25 63ZM23 72 40 59 36 71ZM50 61 39 61 46 67 48 73 38 77 30 73 38 81 50 77ZM42 84 50 82 50 90Z"/>
+  <path fill="#ff2187" d="M21 39 38 42 40 47 32 46Z"/><path fill="#21122b" d="M31 40 35 42 33 46Z"/>
+  <path fill="#49e8ff" d="M10 12 26 18 17 20ZM34 66 39 58 42 61Z"/>`);
+const CROWN = `<g fill="none" stroke="currentColor"><circle cx="50" cy="50" r="46" stroke-width="2"/>
+  <circle cx="50" cy="50" r="41" stroke-width="3" stroke-dasharray="1 3"/><path d="M28 68Q50 60 72 68M36 73Q50 67 64 73" stroke-width="2"/></g>
+  <path d="M20 35 36 46 50 25 64 46 80 35 72 62Q50 55 28 62Z"/><path fill="#183043" d="M50 36 55 47 50 53 45 47Z"/>
+  <circle cx="50" cy="21" r="3"/><circle cx="18" cy="31" r="3"/><circle cx="82" cy="31" r="3"/>`;
+const WINGS = paired(`<path d="M86 33C70 9 38 22 2 3 18 26 48 16 60 31 41 23 23 26 7 15 22 36 50 28 63 39 42 32 33 39 16 29 30 48 57 35 70 47 53 41 44 50 28 41 45 60 63 44 77 55 59 50 57 60 43 54 60 68 70 54 88 60L78 44Z"/>
+  <g fill="none" stroke="currentColor" stroke-width="1.3"><path d="M74 48Q57 16 24 9M72 23 78 6M76 24 84 11M65 19 63 9M77 65 85 62"/></g>`, 240)
+  + '<ellipse cx="120" cy="9" rx="29" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>';
+const MASK = paired(`<path d="M50 14 29 22 24 38 10 35 16 52 4 44 13 70 32 84 38 94 50 98Z"/>
+  <path d="M2 0 14 15 26 20 22 34 10 28Z"/><path fill="#140e19" d="M50 20 32 26 31 31 48 27 46 43 50 56ZM15 40 44 49 39 57 26 54ZM17 57 29 58 40 68 50 64 50 81 37 81 29 70 20 68ZM36 85 50 87 50 91 42 90Z"/>
+  <path fill="#fae0b8" d="M22 46 39 51 28 51ZM26 62 35 68 34 78ZM39 70 43 70 42 76ZM45 70 48 70 48 75Z"/>`);
+const ROUND = `<path d="M50 1 62 33 99 35 70 57 80 94 50 73 20 94 30 57 1 35 38 33Z" fill="#f2cb86"/>
+  <g transform="rotate(28 50 50)" stroke="#231817" stroke-width="3"><path d="M41 34Q42 19 50 8 58 19 59 34Z" fill="#d04024"/>
+  <path d="M39 35H61V84H39ZM37 85H63V91H37Z" fill="#ffc356"/><path d="M44 37V79" stroke="#fff3c8"/><path d="M56 35V83" stroke-width="5"/></g>`;
+const UNICORN = `<path d="M19 96 41 72 47 57 33 63 21 74 9 71 6 62 31 36 1 3 40 28 48 26 47 11 63 26 79 26 69 31Q89 32 97 53L80 44 95 66 78 55 91 78 71 64 77 85 62 72 58 94Z"/>
+  <path fill="#141528" d="M20 94 50 63 58 43 54 66 48 76 65 51 55 80 42 93ZM14 61 37 39 24 57ZM31 43 45 38 40 45ZM11 66 16 63 13 68ZM50 19 60 30 54 30ZM63 33 82 49 68 43 80 58 64 47Z"/>
+  <path stroke="#fff" stroke-width="1.6" d="M5 7 34 34M22 67 42 54M31 90 47 78"/>`;
+const DRINK = `<g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+  <path d="M8 30H92L50 73ZM50 73V91M30 92H70"/><path d="M20 41H79L50 71Z" fill="#ff3385" stroke="none"/>
+  <path d="M42 58 78 6" stroke="#63f8f7"/><circle cx="61" cy="29" r="10" fill="#ff406c" stroke="#ffc5da" stroke-width="2"/>
+  <path d="M16 6V22M8 14H24M83 63V75M77 69H89" stroke-width="2.5"/></g>`;
+const WIDOW = paired(`<g fill="none" stroke="#131e1d" stroke-width="4" stroke-linejoin="round">
+  <path d="M47 45 23 28 15 6M45 48 14 39 5 24M45 52 13 57 4 82M45 56 26 70 24 96"/></g>`)
+  + `<g fill="#10191a"><ellipse cx="50" cy="29" rx="19" ry="23"/><circle cx="50" cy="54" r="10"/><path d="M43 60 46 71 50 64 54 71 57 60Z"/></g>
+  <path d="M40 16H60L42 40H58Z" fill="#fa4723"/>`;
+const PULSE = '<path d="M0 22H29L34 17 39 22 45 22 51 3 58 37 65 16 70 22H106" stroke="currentColor" stroke-width="2.5" fill="none"/>';
+const SIGHT = `<g stroke="currentColor" fill="none" stroke-width="1.5"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="36" stroke-dasharray="1 4"/>
+  <path d="M50 1V39M50 61V99M1 50H40M60 50H99M46 72H54M43 79H57"/></g><path d="M50 44 58 54 50 49 42 54Z"/>`;
+const LILY = `<path d="M51 46Q18 34 28 16 14 35 38 42 2 34 5 54 14 40 39 49 12 54 18 72 22 59 46 51 26 80 45 90 35 75 51 54 68 76 55 86 82 79 57 53 83 60 83 74 96 49 62 48 86 37 94 53 91 28 60 43 82 21 66 11 72 30 53 42 60 5 42 12 55 22 51 46"/>
+  <g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M50 50Q53 13 94 12M50 50Q31 10 5 25M50 50Q35 25 51 3M50 50Q14 42 7 78M50 50Q65 29 99 34M50 50Q74 54 78 91M51 50Q44 70 52 100"/></g>
+  <circle cx="94" cy="12" r="2"/><circle cx="5" cy="25" r="2"/><circle cx="51" cy="3" r="2"/><circle cx="7" cy="78" r="2"/><circle cx="97" cy="34" r="2"/><circle cx="78" cy="91" r="2"/>`;
+const OPTIC = `<path d="M3 29 20 9H80L97 29 90 75 71 93H29L10 75Z" stroke="#6d706d" stroke-width="3" fill="#111516"/>
+  <path d="M7 33 23 15H77L93 33 79 41H21ZM15 63H85L68 84H32Z" fill="#424748"/>
+  <path d="M16 46H84L79 56H21Z" fill="#b61506"/><circle cx="62" cy="51" r="17" fill="#350607" stroke="#070808" stroke-width="4"/>
+  <circle cx="62" cy="51" r="11" fill="#fc240e"/><circle cx="62" cy="51" r="6" fill="#fff3cd"/><path d="M34 69V80M43 69V80M52 69V80M61 69V80" stroke="#181819" stroke-width="5"/>`;
 
 /**
  * Cards hand-built for one known weapon each. They take nothing from the editor: the weapon's name, type, maker, art and
@@ -232,12 +289,12 @@ const SIGNATURES = {
     ${tail(p)}`,
   // Johnny Silverhand's Malorian Arms 3516: a worn Samurai record sleeve, the record sliding out. The band's logo is
   // the GM's to add; without it the band's name is set in Hardwipe's own type.
-  "malorian-3516": p => `<div class="hwl-top">${top(p, `<span class="hwl-rarity">${p.rarity}</span>`)}</div>
+  "malorian-3516": p => `${makerTrim(p)}
     <div class="hws-deck"><i class="hws-record hwl-fold"><i class="hws-label"><b>3516</b><small>${tx("Sig.Side")}</small></i></i>
       <div class="hws-sleeve"><i class="hws-ring"></i><i class="hws-burn"></i>
         <div class="hws-band">${logoOr(p, "is-band", `<b>${tx("Sig.Band")}</b>`)}</div>
-        <div class="hws-artist">${tx("Sig.Artist")}</div>${title(p)}<div class="hws-live">${tx("Sig.Tracks")}</div>
-        <span class="hws-sticker hwl-fold">${tx("Sig.Sticker")}</span></div></div>
+        <div class="hws-artist">${tx("Sig.Artist")}</div>${photo(p)}${title(p)}
+        <div class="hws-live">${tx("Sig.Tracks")}<span class="hws-sticker hwl-fold">${tx("Sig.Sticker")}</span></div></div></div>
     ${tail(p)}`,
   // Skippy, the talking smart pistol: a message thread, and it has a word on every shot.
   skippy: p => {
@@ -246,49 +303,76 @@ const SIGNATURES = {
       : [t(`Sig.Skippy.${tone}`), tone === "pending" ? "" : t(`Sig.Skippy.${tone}2`)].filter(Boolean).map(line => escapeHTML(line));
     return `<div class="hwl-top">${top(p, `<span class="hwl-rarity">${p.rarity}</span>`)}</div>
       <div class="hws-phone"><div class="hws-contact"><span class="hws-avatar">${logoOr(p, "is-avatar", "<i></i><i></i><b></b>")}</span>
-        <span class="hws-who">${title(p)}<small>${when(p, "pending", tx("Sig.Typing"), tx("Sig.Online"))}</small></span><span class="hws-aim">${tx("Sig.Mode")}</span></div>
+        <div class="hws-who">${title(p)}<small>${when(p, "pending", tx("Sig.Typing"), tx("Sig.Online"))}</small></div>${photo(p)}</div>
         <div class="hws-thread">${lines.map(line => `<div class="hws-msg">${line}</div>`).join("")}
           ${when(p, "pending", '<div class="hws-msg hws-dots"><i></i><i></i><i></i></div>')}</div>
-        <div class="hws-meta">${joined(p.type, p.maker)}</div></div>
+        <div class="hws-meta">${joined(p.maker, p.type)}<span class="hws-aim">${tx("Sig.Mode")}</span></div></div>
       ${tail(p)}`;
   },
   // Guts, Rebecca's shotgun: a card bombed with stickers in pink and cyan.
   guts: p => `<div class="hwl-top">${top(p, `<span class="hwl-rarity">${p.rarity}</span>`)}</div>
     <div class="hws-bomb"><i class="hws-dots"></i><span class="hws-stickers hwl-fold">${STICKERS}${logoOr(p, "is-sticker")}</span><span class="hws-bang">${tx("Sig.Bang")}</span>
-      <div class="hws-tag"><small>${tx("Sig.Hello")}</small><b>${tx("Sig.Owner")}</b></div>${title(p)}
+      <div class="hws-tag"><small>${tx("Sig.Hello")}</small><b>${tx("Sig.Owner")}</b></div>${photo(p)}${title(p)}
       <div class="hws-sub">${joined(p.type, p.maker)}</div></div>
     ${tail(p)}`,
   // Plan B, Dexter DeShawn's pistol, which pays for every shot from the wallet: the fixer's card, and the bill.
-  "plan-b": p => `<div class="hwl-top">${top(p, `<span class="hwl-rarity">${p.rarity}</span>`)}</div>
+  "plan-b": p => `${makerTrim(p)}
     <div class="hws-deal"><div class="hws-bizcard">${logoOr(p, "is-crest", `<span class="hws-monogram">${tx("Sig.Monogram")}</span>`)}
-        <div class="hws-fixer"><b>${tx("Sig.Dex")}</b><small>${tx("Sig.Fixer")}</small></div>${title(p)}</div>
-      <div class="hws-receipt hwl-fold"><b>${tx("Sig.PlanB.Head")}</b><span><i>${tx("Sig.PlanB.Shot")}</i><i>€$</i></span><em>${say(p, `Sig.PlanB.${outcome(p.tone)}`)}</em></div></div>
+        <div class="hws-fixer"><b>${tx("Sig.Dex")}</b><small>${tx("Sig.Fixer")}</small></div>${photo(p)}${title(p)}</div>
+      <div class="hws-receipt hwl-fold"><b>${tx("Sig.PlanB.Head")}</b><span><i>${tx("Sig.PlanB.Shot")}</i><i>€$</i></span><b class="hws-barcode">#${p.serial}</b><em>${say(p, `Sig.PlanB.${outcome(p.tone)}`)}</em></div></div>
     ${tail(p)}`,
   // Overwatch, Panam Palmer's suppressed sniper rifle: the Badlands at dusk, its scope, the Aldecaldos.
   overwatch: p => `<div class="hwl-top">${top(p, `<span class="hwl-rarity">${p.rarity}</span>`)}</div>
     <div class="hws-badlands"><i class="hws-sun"></i><i class="hws-mesa"></i>
       <span class="hws-scope hwl-fold"><i class="hws-cross"></i><small>${tx("Sig.Range")}</small></span>
       ${logoOr(p, "is-patch", `<span class="hws-patch">${tx("Sig.Aldecaldos")}</span>`)}
-      ${title(p)}<div class="hws-sub">${joined(tx("Sig.Panam"), p.maker)}</div><span class="hws-suppressed">${tx("Sig.Suppressed")}</span></div>
+      ${photo(p)}${title(p)}<div class="hws-sub">${joined(tx("Sig.Panam"), p.maker)}</div></div>
     ${tail(p)}`,
   // Lizzie, the pink pistol from Judy's den at Lizzie's Bar: a braindance shard, a sticker, the Mox.
   lizzie: p => `<div class="hwl-top">${top(p, `<span class="hwl-rarity">${p.rarity}</span>`)}</div>
     <div class="hws-shard"><i class="hws-pins"></i>${logoOr(p, "is-sticker", '<span class="hws-heart">♥</span>')}
-      <div class="hws-shard-label"><span class="hws-club">${tx("Sig.Lizzies")}</span>${title(p)}<div class="hws-sub">${joined(tx("Sig.BD"), p.maker)}</div></div>
+      <div class="hws-shard-label"><span class="hws-club">${tx("Sig.Lizzies")}</span>${photo(p)}${title(p)}<div class="hws-sub">${joined(tx("Sig.BD"), p.maker)}</div></div>
       <span class="hws-mox">${tx("Sig.Mox")}</span></div>
     ${tail(p)}`,
   // La Chingona Dorada, Jackie Welles' pistols, left on his ofrenda at El Coyote Cojo: candles, marigolds, his frame.
-  "la-chingona-dorada": p => `<div class="hwl-top">${top(p, `<span class="hwl-rarity">${p.rarity}</span>`)}</div>
+  "la-chingona-dorada": p => `${makerTrim(p)}
     <div class="hws-ofrenda"><i class="hws-glow"></i>
-      <span class="hws-frame">${logoOr(p, "is-photo", '<i class="hws-silhouette"></i>')}<small>${tx("Sig.Jackie")}</small></span>
+      <span class="hws-frame">${logoOr(p, "is-photo", `<i class="hws-flower">${MARIGOLD}</i>`)}<small>${tx("Sig.Jackie")}</small></span>
+      <div class="hws-altar">${photo(p)}<span class="hws-petals hwl-fold">${MARIGOLD.repeat(3)}</span></div>
       <div class="hws-words">${title(p)}<div class="hws-sub">${tx("Sig.ParaJackie")}</div></div>
-      <span class="hws-candles hwl-fold">${"<i></i>".repeat(5)}</span><span class="hws-petals hwl-fold">${MARIGOLD.repeat(3)}</span></div>
+      <span class="hws-candles hwl-fold">${"<i></i>".repeat(5)}</span></div>
     ${tail(p)}`,
   // Satori, Saburo Arasaka's katana, taken in the Konpeki Plaza heist: a black lacquer case, the blade, a silk cord.
-  satori: p => `<div class="hwl-top">${top(p, `<span class="hwl-rarity">${p.rarity}</span>`)}</div>
+  satori: p => `${makerTrim(p)}
     <div class="hws-lacquer"><i class="hws-wave"></i><i class="hws-cord hwl-fold"></i>${logoOr(p, "is-mon", '<span class="hws-mon">荒坂</span>')}
-      <div class="hws-slip">${title(p)}<div class="hws-sub">${joined(tx("Sig.Saburo"), tx("Sig.Konpeki"))}</div></div>${KATANA}</div>
-    ${tail(p)}`
+      <div class="hws-slip">${title(p)}<div class="hws-sub">${joined(tx("Sig.Saburo"), tx("Sig.Konpeki"))}</div></div>${photo(p, KATANA)}</div>
+    ${tail(p)}`,
+  byakko: p => imprint(p, `<div class="hws-tattoo">${emblem(p, TIGER)}
+    <div><span class="hws-hanko">白虎</span><small>${tx("Sig.byakkoPrint")}</small>${title(p)}${photo(p, KATANA)}</div></div>`),
+  "her-majesty": p => imprint(p, `<div class="hws-dossier"><div class="hws-field">${emblem(p, CROWN)}
+    <div><small>${tx("Sig.her-majestyPrint")}</small>${title(p)}</div></div>
+    <div class="hws-negative"><i>#${p.serial}</i>${photo(p)}<b>${tx("Sig.Restricted")}</b></div></div>`),
+  archangel: p => imprint(p, `<div class="hws-tour"><small>${tx("Sig.archangelPrint")}</small>
+    <div class="hws-stage">${emblem(p, WINGS, "0 0 240 70")}${photo(p)}</div>${title(p)}</div>`),
+  "jinchu-maru": p => imprint(p, `<div class="hws-camo"><div class="hws-shift">${emblem(p, MASK)}</div>
+    <div class="hws-guard">${title(p)}${photo(p, KATANA)}<small>${tx("Sig.jinchu-maruPrint")}</small></div></div>`),
+  "comrades-hammer": p => imprint(p, `<div class="hws-broadside"><div class="hws-sunburst">
+    ${emblem(p, ROUND)}${photo(p)}<small>${tx("Sig.comrades-hammerPrint")}</small></div>${title(p)}</div>`),
+  "black-unicorn": p => imprint(p, `<div class="hws-forge"><div class="hws-moon">${emblem(p, UNICORN)}</div>
+    <div class="hws-etching">${title(p)}${photo(p, KATANA)}
+      <svg aria-hidden="true" viewBox="0 0 160 12" fill="none" stroke="currentColor"><path d="M0 6H22M138 6H160M30 1V11M26 2 30 6 34 2M42 11V1L49 6 42 8M54 1 63 11M63 1 54 11M69 3 73 1V11M80 1V11M76 5 80 1 84 5M92 1 88 6 92 11 96 6ZM103 1V11L110 1V11M116 1 123 10V1L116 10M130 1V11L135 6Z"/></svg></div></div>`),
+  "cocktail-stick": p => imprint(p, `<div class="hws-lounge"><div><small>${tx("Sig.cocktail-stickPrint")}</small>
+    ${title(p)}${photo(p, KATANA)}</div>${emblem(p, DRINK)}</div>`),
+  "widow-maker": p => imprint(p, `<div class="hws-snare"><div class="hws-web">${emblem(p, WIDOW)}</div>
+    <div>${photo(p)}${title(p)}<small>${tx("Sig.widow-makerPrint")}</small></div></div>`),
+  scalpel: p => imprint(p, `<div class="hws-sterile"><div class="hws-seal"><b>${tx("Sig.scalpelPrint")}</b>${emblem(p, PULSE, "0 0 106 40")}<small>№ ${p.serial}</small></div>
+    <div class="hws-blister">${photo(p, KATANA)}</div>${title(p)}</div>`),
+  rasetsu: p => imprint(p, `<div class="hws-nest"><div class="hws-sky"><i></i>${emblem(p, SIGHT)}${photo(p)}</div>
+    <div class="hws-rangeplate">${title(p)}<small>${tx("Sig.rasetsuPrint")}</small></div></div>`),
+  nehan: p => imprint(p, `<div class="hws-silk">${emblem(p, LILY)}<div class="hws-vow">
+    <small>${tx("Sig.nehanPrint")}</small>${title(p)}${photo(p)}</div><span>荒坂</span></div>`),
+  "ba-xing-chong": p => imprint(p, `<div class="hws-loader"><div class="hws-stencil"><small>${tx("Sig.ba-xing-chongPrint")}</small><i></i></div>
+    <div class="hws-rack"><i></i>${photo(p)}${emblem(p, OPTIC)}<i></i></div>${title(p)}</div>`)
 };
 export const SIGNATURE_IDS = Object.keys(SIGNATURES);
 
