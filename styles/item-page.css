@@ -148,7 +148,8 @@
   .kg-id .hardwipe-implant-region { font-size:14px; letter-spacing:.11em }
   .kg-view { margin:0; gap:4px; grid-template-columns:25% 1fr }
   .kg-map { height:clamp(103px,31cqi,151px) }
-  .hw-file-stat { --acc:var(--kg-metal) }
+  .hw-file-stat { --acc:var(--kg-metal); row-gap:3px }
+  .hw-file-cue { grid-column:1/-1; color:#e0e7e6; font:500 15px/1.15 Rajdhani,sans-serif }
   .hw-refits {
     margin:3px 7px; padding:0; list-style:none;
     li { display:grid; grid-template-columns:23% 1fr; align-items:center; gap:6px; margin:0;

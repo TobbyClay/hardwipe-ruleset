@@ -4,7 +4,7 @@ import { scan } from "./implant-diagrams.js";
 import { gearBrand } from "./hardwipe-manufacturers.js";
 import { ztMascot } from "./card-print.js";
 import { BODY_REGION_ANCHORS, BODY_REGION_PATHS, BODY_REGION_PINGS, CYBERWARE_SLOTS, CyberwareManager, MIRRORED_BODY_REGIONS } from "./hardwipe-cyberware.js";
-import { actionStrip, arrivalWindow, bindBrief, briefHTML, decorateRollCard, placeActions, rarityClasses, saveBlock, saveState, weaponSaveStripHTML, descriptionVisible, plainText } from "./hardwipe-attack-cards.js";
+import { actionStrip, arrivalWindow, bindBrief, briefHTML, decorateRollCard, placeActions, rarityClasses, saveBlock, saveState, weaponSaveStripHTML, plainText } from "./hardwipe-attack-cards.js";
 
 /**
  * Implant cards: an activated cyberware item posts a diagnostic panel. It shows the file name and
@@ -83,7 +83,7 @@ export function renderImplantCard(message, element, attack = null) {
     ${effectsHTML(activity)}
     ${attack ? `${attack.verdict}${attack.targets}` : ""}
     <div class="hardwipe-implant-saves"></div>
-    ${masked ? "" : briefHTML(item)}
+    ${masked ? "" : briefHTML(item, activity)}
     <div class="hardwipe-implant-foot">${element.classList.contains("hw-brand-zetatech") ? ztMascot() : ""}<b>${escapeHTML(maker)}</b><span class="hardwipe-program-spacer"></span><span class="hardwipe-program-note">${escapeHTML(footNote(uses, t))}</span></div>`;
 
   if (saves) panel.querySelector(".hardwipe-implant-saves").append(saveBlock(message, saves, { variant: saveStrip ? "weapon" : "card" }));
@@ -96,7 +96,7 @@ export function renderImplantCard(message, element, attack = null) {
     (action === "rollAttack" && hideAttack) || (action === "rollSave" && (!saveStrip || !!saves)), { message, activity });
   content.prepend(panel);
   element.classList.add("hardwipe-implant-ready");
-  bindBrief(message, element, item);
+  if (!part && !masked) bindBrief(message, element, item);
   decorateRollCard(message, element, { pending: !!attack?.pending || !!saves?.pending.length, saveResults: saves, tone: attack?.tone ?? null, locked: !!attack?.locked });
   placeActions(content, panel, actions);
   return true;
@@ -114,18 +114,17 @@ export function relicItemHeader(part, item) {
 function frameHTML(part, item, activity, message, uses) {
   const header = relicItemHeader(part, item);
   const showDC = game.user.isGM || message.shouldDisplayChallenge !== false;
-  const escapeDC = activity?.flags?.[MODULE_ID]?.escapeDC;
-  const cue = plainText(activity?.description?.value);
-  const text = escapeHTML(cue + (showDC && Number.isInteger(escapeDC) ? " Escape DC " + escapeDC + "." : ""));
+  const text = relicCue(activity, showDC);
   const trigger = activity?.flags?.[MODULE_ID]?.relicTrigger === true;
   const action = trigger ? relicSignal(part, `<p>${text}</p>`)
     : `<div class="kg-action-text"><strong class="hardwipe-gear-activity">${escapeHTML(activity?.name)}</strong>${text}</div>`;
-  // Full item descriptions can include fixed DCs. Do not reveal them to a viewer with hidden challenges.
-  const show = descriptionVisible(item) && showDC;
-  const notes = show && item.system?.description?.value
-    ? `<details><summary>${escapeHTML(game.i18n.localize("HARDWIPE.Cards.Description"))}</summary>
-        <div class="hardwipe-desc"><div class="hardwipe-desc-body">${escapeHTML(plainText(item.system.description.value))}</div></div></details>` : "";
-  return header + action + (uses ? usesHTML(uses) : "") + notes;
+  return header + action + (uses ? usesHTML(uses) : "");
+}
+
+export function relicCue(activity, showDC) {
+  const escapeDC = activity?.flags?.[MODULE_ID]?.escapeDC;
+  const cue = plainText(activity?.description?.value);
+  return escapeHTML(cue + (showDC && Number.isInteger(escapeDC) ? " Escape DC " + escapeDC + "." : ""));
 }
 
 function fileName(name) {

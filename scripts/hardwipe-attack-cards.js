@@ -1,6 +1,5 @@
 import { repositionButton } from "./hardwipe-area-reposition.js";
 import { MODULE_ID, StrikesManager, escapeHTML } from "./hardwipe-state.js";
-import { isAssembling } from "./hardwipe-assembly.js";
 import { dieIconHTML, impactDuration, showImpact } from "./card-readout.js";
 
 /**
@@ -148,7 +147,6 @@ export function arrivalWindow(message, part, duration) {
 function settleWindow(message, part, duration) {
   const key = `${message.id}:${part}`;
   const now = Date.now();
-  if (!settling.has(key) && isAssembling(message)) return 0;
   if (!settling.has(key)) {
     if (now - (message.timestamp ?? 0) > FRESH_MS) return 0;
     if (settling.size > 200) for (const [entry, end] of settling) if (end < now) settling.delete(entry);
@@ -162,7 +160,7 @@ function settleWindow(message, part, duration) {
 const lastResult = new WeakMap();
 
 export function outcomeWindow(message, tone, now = Date.now()) {
-  if (!tone || isAssembling(message)) return 0;
+  if (!tone) return 0;
   const previous = lastResult.get(message);
   if (previous?.tone === tone) return Math.max(0, previous.until - now);
   const fresh = previous || now - (message.timestamp ?? 0) <= FRESH_MS;
@@ -1124,11 +1122,13 @@ export function descriptionVisible(item) {
   return !!item && (game.user.isGM || !actor || actor.hasPlayerOwner || actor.testUserPermission(game.user, "OBSERVER"));
 }
 
-export function descriptionSource(item) {
+export function descriptionSource(item, activity) {
   if (!item) return "";
   const chat = item.system?.description?.chat;
-  if (descriptionVisible(item)) return item.system?.description?.value || chat || "";
-  return chat || "";
+  if (!descriptionVisible(item)) return chat || "";
+  // An attack can be one of several unrelated actions on the same item.
+  if (activity?.type === "attack") return activity.description?.value || chat || "";
+  return item.system?.description?.value || chat || "";
 }
 
 export function plainText(html) {
@@ -1139,10 +1139,10 @@ export function plainText(html) {
 
 const enriched = new Map();
 /** Enriched description, cached per item version. */
-export async function enrichDescription(item) {
-  const source = descriptionSource(item);
+export async function enrichDescription(item, activity) {
+  const source = descriptionSource(item, activity);
   if (!source) return "";
-  const key = `${item.uuid}:${item._stats?.modifiedTime ?? 0}:${source.length}`;
+  const key = `${item.uuid}:${item._stats?.modifiedTime ?? 0}:${item.isOwner}:${source}`;
   if (!enriched.has(key)) {
     if (enriched.size >= 100) enriched.delete(enriched.keys().next().value);
     const TextEditor = foundry.applications.ux?.TextEditor?.implementation ?? globalThis.TextEditor;
@@ -1152,15 +1152,15 @@ export async function enrichDescription(item) {
 }
 
 /** Fill an element with the enriched description once it is ready (the card may have re-rendered by then). */
-export function fillDescription(target, item) {
+export function fillDescription(target, item, activity) {
   if (!target) return;
   // The card may not be in the chat log yet; a stale copy from an earlier render is simply discarded.
-  void enrichDescription(item).then(html => { target.innerHTML = html; });
+  void enrichDescription(item, activity).then(html => { target.innerHTML = html; });
 }
 
 /** The weapon's description: a labelled disclosure for long entries. */
-export function briefHTML(item) {
-  const text = plainText(descriptionSource(item));
+export function briefHTML(item, activity) {
+  const text = plainText(descriptionSource(item, activity));
   if (!text) return "";
   const long = text.length > 140;
   const t = key => escapeHTML(game.i18n.localize(`HARDWIPE.Cards.${key}`));
@@ -1175,7 +1175,7 @@ export function bindBrief(message, element, item) {
   const panel = element.querySelector(".hardwipe-desc");
   if (!panel) return;
   // Plain text shows at once; the enriched description (bold, links, rolls) replaces it when ready.
-  fillDescription(panel.querySelector(".hardwipe-desc-body"), item);
+  fillDescription(panel.querySelector(".hardwipe-desc-body"), item, message.getAssociatedActivity?.());
   const button = panel.querySelector(".hardwipe-desc-more");
   if (!button) return;
   const key = `${message.id}:brief`;

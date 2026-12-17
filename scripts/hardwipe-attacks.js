@@ -6,7 +6,6 @@ import {
   aggregateCriticalDamage, bindBrief, briefHTML, decorateRollCard, fallenTargets, insertAfterDamage, markDamageTypes, stampHTML, propertyChipsHTML, rarityClasses, recordSaveTargets,
   recordWorkflowDamage, rollCriticalDice, saveBlock, saveState, shownRarity, weaponSaveStripHTML
 } from "./hardwipe-attack-cards.js";
-import { settleCard } from "./hardwipe-assembly.js";
 import { applyCoupDeGrace, coupDeGraceFor, coupTargets } from "./hardwipe-coup.js";
 import { brandCard, itemLine, itemMaker } from "./hardwipe-manufacturers.js";
 import { bindLegendControl, dressLegendary, legendControlHTML, legendaryDesign, legendaryHeadHTML, setWeaponPreview } from "./hardwipe-legendary.js";
@@ -89,15 +88,9 @@ export class AttackReviewManager {
     // The caster's client records who must save, so every client can list them while they roll.
     Hooks.on("midi-qol.preCheckSaves", workflow => recordSaveTargets(workflow));
     Hooks.on("midi-qol.RollComplete", workflow => recordSaveTargets(workflow));
-    // The card appears complete: once it waits on the GM (below), on saves, on a click, or when it is done.
     Hooks.on("midi-qol.RollComplete", async workflow => {
-      await settleCard(workflow?.chatCard);
       try { await recordWorkflowDamage(workflow); }
       catch (error) { console.warn(`${MODULE_ID} | Applied damage could not be logged on the card`, error); }
-    });
-    Hooks.on("midi-qol.preWaitForSaves", workflow => settleCard(workflow?.chatCard));
-    Hooks.on("midi-qol.AttackRollComplete", workflow => {
-      if (!rollsDamageAtOnce(workflow)) return settleCard(workflow?.chatCard);
     });
     this._keepDamageOnAttackChanges();
   }
@@ -278,7 +271,6 @@ export class AttackReviewManager {
     const card = workflow.chatCard;
     this._pending.get(card?.id)?.resolve(null);
     this._pending.delete(card?.id);
-    await settleCard(card);
     try { if (card) await card.setFlag(MODULE_ID, `${CARD_FLAG}.unavailable`, true); }
     catch (error) { console.warn(`${MODULE_ID} | Could not record unavailable approval`, error); }
     ui.notifications.error(game.i18n.localize("HARDWIPE.Attack.ReviewUnavailable"));
@@ -309,7 +301,6 @@ export class AttackReviewManager {
     if (!pending || pending.workflow !== workflow) return;
     // The player sees the damage roll while the GM decides; it is applied only after the decision.
     await workflow.displayDamageRolls();
-    await settleCard(card);
     await this._hold(workflow, card, pending);
   }
 
@@ -323,7 +314,6 @@ export class AttackReviewManager {
     const card = workflow?.chatCard;
     const pending = card && this._pending.get(card.id);
     if (!pending || pending.workflow !== workflow) return;
-    await settleCard(card);
     await this._hold(workflow, card, pending);
   }
 
@@ -735,16 +725,6 @@ function attackKey(workflow) {
     !!workflow?.isCritical, !!workflow?.isFumble, [...(workflow?.targets ?? [])].map(token => token.document.uuid).sort()]);
 }
 
-/** Midi rolls this workflow's damage without a click once the attack is in (Hardwipe's review counts pending targets as hits). */
-function rollsDamageAtOnce(workflow) {
-  if (!workflow?.activity?.hasDamage && !workflow?.otherActivity?.hasDamage) return false;
-  let config = null;
-  try { config = globalThis.MidiQOL?.configSettings?.(); } catch { config = null; }
-  const mode = game.user.isGM ? config?.gmAutoDamage : config?.autoRollDamage;
-  if (!mode || mode === "none") return false;
-  return mode === "always" || workflow.hitTargets?.size > 0 || workflow.hitTargetsEC?.size > 0;
-}
-
 /** Keep Midi's legacy preview fields consistent with the recalculated target detail. */
 function updateDamagePreview(damageItem, actor) {
   const hp = actor.system.attributes.hp;
@@ -900,11 +880,17 @@ function weaponView(message) {
 }
 
 // A roll without a target still has an attack type, but has no implied hit or miss.
-function unreviewedAttackView(message, activity) {
+export function unreviewedAttackView(message, activity) {
+  // Midi may publish provisional hit flags before hitsChecked posts the private GM review.
+  // Show the roll, but keep the verdict and damage controls pending for creature targets.
+  const midi = message.flags?.[MIDI];
+  if (activity?.attack && midi?.d20AttackRoll !== undefined && midi.targets?.length
+    && AttackReviewManager.enabled() && midi.targets.some(target => target?.uuid && foundry.utils.fromUuidSync(target.uuid)?.actor)) {
+    return { pending: true, tone: "pending", verdict: verdictLabel("pending", false), status: "", targets: [] };
+  }
   const result = midiAttackView(message);
   if (result) return result;
   if (activity?.type !== "attack" && !activity?.attack) return null;
-  const midi = message.flags?.[MIDI];
   const tone = midi?.isFumble ? "fumble" : midi?.isCritical ? "critical" : "attack";
   return { pending: false, tone, verdict: tone === "attack" ? "" : verdictLabel(tone, false), status: "", targets: [] };
 }
@@ -1042,7 +1028,7 @@ function weaponHeadHTML(view, item, activity, card = null, { preview = false, me
       : attackStripHTML(preview ? { kind: view.kind, tone: "attack" } : view,
         itemDistance(view.kind, item, activity, game.i18n.localize("HARDWIPE.Cards.Reach"))),
     targets: preview ? "" : view.isSave ? '<div class="hardwipe-gear-saves"></div>' : targetsHTML(view),
-    brief: preview ? "" : briefHTML(item),
+    brief: preview ? "" : briefHTML(item, activity),
     meta: !preview && view.application === "gm" ? `<div class="hardwipe-chat-meta">${escapeHTML(game.i18n.localize("HARDWIPE.Attack.AppliedByGM"))}</div>` : "",
     control: preview ? "" : legendControlHTML(item)
   };

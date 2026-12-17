@@ -93,11 +93,23 @@ test("the player reference agrees with all twelve pack entries, without the NPC 
   }
 });
 
+test("Gantry's four encounter sheets keep the player ladder inside a disclosure", () => {
+  for (const key of ["vice", "rivet", "kickstart", "lockdown"]) {
+    const item = stock("gantry-" + key);
+    const part = kagemushaPart(item);
+    const html = refitHTML(part, item.system.description.value, t);
+    assert.ok(html.includes(part.job));
+    assert.match(html, /kg-limit.*[\s\S]*<details[^>]*><summary>Refits<\/summary><ol/);
+    assert.equal(html.match(/<li>/g)?.length, 3);
+    assert.doesNotMatch(html, /aria-current/);
+  }
+});
+
 test("custom rich text and GM-only descriptions keep the original description body", () => {
   const item = stock("full-size-vice");
   const gm = stock("gantry-vice");
-  assert.equal(refitHTML(kagemushaPart(gm), gm.system.description.value, t), "");
   for (const suffix of ["<p>[[2d6]]</p>", '<section class="secret">Note</section>']) {
+    assert.equal(refitHTML(kagemushaPart(gm), gm.system.description.value + suffix, t), "");
     assert.equal(refitHTML(kagemushaPart(item), item.system.description.value + suffix, t), "");
   }
 });

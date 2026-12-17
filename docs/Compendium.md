@@ -68,6 +68,8 @@ Import Gantry from **Hardwipe NPCs** into Actors. His **Cyberware** tab has the 
 
 The GM tracks the fragment across the four limbs. Only a chromed creature can trigger it, only outside the wearer’s turn, at most once per creature per fight. The wearer may decline. One use per round covers the entire frame.
 
+In play mode, Gantry’s limb windows show his actions and the relic trigger. Expand **Player refits** or **Carrying** for the reference rules. **Text** opens the original description. The Kagemusha Frame feature summarizes the shared limits.
+
 **Hardwipe · Kagemusha** has four versions of each limb. Give the character the item for the current fit. **Gantry** includes his encounter actions. **Player fit**, **Refit 1** and **Full size** give the player versions with their own activities. A left and right piece can share a region. Replacing one side leaves its partner installed. Fitting a whole-region implant replaces both sides.
 
 ## What changed from the world copies

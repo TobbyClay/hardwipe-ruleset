@@ -1,7 +1,8 @@
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { attackStripHTML } from "../scripts/hardwipe-attacks.js";
-import { outcomeWindow, saveState, weaponSaveStripHTML } from "../scripts/hardwipe-attack-cards.js";
+import { registerCardTools } from "../scripts/hardwipe-card-tools.js";
+import { attackStripHTML, unreviewedAttackView } from "../scripts/hardwipe-attacks.js";
+import { descriptionSource, outcomeWindow, saveState, weaponSaveStripHTML } from "../scripts/hardwipe-attack-cards.js";
 import assert from "node:assert/strict";
 import { dieIconHTML, impactDuration, showImpact, itemDistance, waitingOnCard, compactReadout } from "../scripts/card-readout.js";
 
@@ -177,4 +178,74 @@ test("a weapon save keeps the melee or ranged frame and shows only the visible c
   globalThis.game.user.isGM = true;
   assert.match(weaponSaveStripHTML(hidden, activity, state, true), /CON[\s\S]*DC 16/);
   assert.doesNotMatch(weaponSaveStripHTML({}, {}, null, false), /undefined|DC |NaN/);
+});
+
+test("an attack uses its own reminder or the chat field, including when enriched", t => {
+  const before = globalThis.game;
+  t.after(() => { globalThis.game = before; });
+  globalThis.game = { user: { isGM: true } };
+  const item = { actor: { testUserPermission: () => false }, system: { description: { value: "Full rules", chat: "Public" } } };
+  const attack = { type: "attack", description: { value: "On hit" } };
+  assert.equal(descriptionSource(item, attack), "On hit");
+  assert.equal(descriptionSource(item, { type: "attack" }), "Public");
+  assert.equal(descriptionSource(item, { type: "utility" }), "Full rules");
+  globalThis.game.user.isGM = false;
+  assert.equal(descriptionSource(item, attack), "Public");
+  item.system.description.chat = "";
+  assert.equal(descriptionSource(item, attack), "");
+  globalThis.game.user.isGM = true;
+  assert.equal(descriptionSource(item, { type: "attack" }), "");
+});
+
+test("the first visible attack update withholds provisional hits, misses and crits until review", t => {
+  const original = { game: globalThis.game, foundry: globalThis.foundry };
+  t.after(() => Object.assign(globalThis, original));
+  let enabled = true;
+  globalThis.game = { settings: { get: () => enabled }, i18n: { localize: k => k } };
+  globalThis.foundry = { utils: { fromUuidSync: () => ({ actor: {} }) } };
+  const target = { uuid: "Scene.x.Token.y" };
+  const midi = { d20AttackRoll: 20, targets: [target], isCritical: true, hitTargetUuids: [target.uuid] };
+  const message = { flags: { "midi-qol": midi } };
+  const view = () => unreviewedAttackView(message, { type: "attack", attack: {} });
+  assert.equal(view().pending, true);
+  assert.equal(view().tone, "pending");
+  assert.deepEqual(view().targets, []);
+  enabled = false;
+  assert.equal(view().tone, "critical");
+  enabled = true;
+  midi.hitTargetUuids = [];
+  midi.isCritical = false;
+  assert.equal(view().tone, "pending");
+  midi.targets = [];
+  assert.equal(view().tone, "attack");
+  assert.equal(view().pending, false);
+});
+
+test("new rolls follow the pinned log without waiting for artwork or pulling a reader out of history", t => {
+  const original = { Hooks: globalThis.Hooks, ui: globalThis.ui, requestAnimationFrame: globalThis.requestAnimationFrame };
+  t.after(() => Object.assign(globalThis, original));
+  const hooks = {}, frames = [], calls = [];
+  globalThis.Hooks = { on: (event, fn) => { hooks[event] = fn; }, once: () => {} };
+  globalThis.requestAnimationFrame = fn => frames.push(fn);
+  const element = { querySelector: () => null, isConnected: true, parentElement: { matches: s => s === ".chat-log" } };
+  const chat = { isAtBottom: true, element: { contains: el => el === element }, scrollBottom: opts => calls.push(opts) };
+  globalThis.ui = { chat };
+  registerCardTools();
+  const roll = { isRoll: true };
+  hooks.renderChatMessageHTML(roll, element);
+  assert.equal(frames.length, 0);
+  hooks.createChatMessage(roll);
+  hooks.renderChatMessageHTML(roll, element);
+  frames.shift()();
+  assert.deepEqual(calls, [undefined]);
+  hooks.renderChatMessageHTML(roll, element);
+  chat.isAtBottom = false;
+  frames.shift()();
+  hooks.renderChatMessageHTML(roll, element);
+  assert.equal(frames.length, 0);
+  chat.isAtBottom = true;
+  element.nextElementSibling = {};
+  hooks.renderChatMessageHTML(roll, element);
+  frames.shift()();
+  assert.equal(calls.length, 1);
 });

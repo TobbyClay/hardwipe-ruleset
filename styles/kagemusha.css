@@ -103,10 +103,6 @@
 .kg-card .kg-live .hardwipe-implant-saves {margin-inline:6px}
 
 .kg-card .kg-live .kg-trigger {margin-top:3px}
-.kg-card .kg-live details summary {color:#a2efc8;font:700 12px/1.1 Rajdhani,sans-serif;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;margin:4px 8px}
-.kg-card .kg-live details summary:hover,.kg-card .kg-live details summary:focus-visible {color:#fff}
-.kg-card .kg-live .hardwipe-desc {margin:5px 8px}
-.kg-card .kg-live .hardwipe-desc-head {display:none}
 
 .chat-message.kg-card:has(.hardwipe-save-block.is-weapon) .message-content > .card-summary {display:none}
 .chat-message.hw-table.kg-card .kg-live .hardwipe-verdict.hw-attack-strip {margin:3px 6px 0}

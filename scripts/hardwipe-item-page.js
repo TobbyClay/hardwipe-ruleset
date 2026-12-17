@@ -1,6 +1,6 @@
 import { MODULE_ID, escapeHTML, plainActivityLabel } from "./hardwipe-state.js";
 import { CYBERWARE_SLOTS } from "./hardwipe-cyberware.js";
-import { dollHTML, relicItemHeader } from "./hardwipe-implant-cards.js";
+import { dollHTML, relicCue, relicItemHeader } from "./hardwipe-implant-cards.js";
 import { gearBrand } from "./hardwipe-manufacturers.js";
 import { renderWeaponPlate } from "./hardwipe-attacks.js";
 import { itemDistance } from "./card-readout.js";
@@ -118,7 +118,7 @@ function buildPlate(item, spec, doc, uid) {
     plate.classList.add("kg-card", "kg-" + part.key);
     if (refits) plate.classList.add("hw-has-refits");
     plate.innerHTML = `<div class="kg-part kg-${part.key}${part.fit ? " kg-wearer" : ""}">
-      ${relicItemHeader(part, item)}${statRows(item, activities)}${refits}</div>`;
+      ${relicItemHeader(part, item)}${statRows(item, activities, !!refits && !part.fit)}${refits}</div>`;
   } else if (spec.layout === "weapon") {
     // Manufacturer and Card Studio styles are scoped to this class. No message ID, listeners or chat actions.
     plate.classList.add("chat-message", "hardwipe-attack-message", "hardwipe-weapon-message");
@@ -175,19 +175,23 @@ function featureMark(healing) {
 }
 
 // Current actor values come from D&D5e, including proficiency and ability modifiers.
-function statRows(item, activities) {
+function statRows(item, activities, gantry = false) {
   return activities.map(activity => {
     const labels = activity.labels ?? {};
     const damage = (Array.isArray(labels.damages) ? labels.damages : [])
       .map(d => d?.formula || d?.label).filter(Boolean).join(" + ");
     const save = String(labels.save ?? "").trim();
-    if (!(damage || labels.toHit || save)) return "";
+    // Gantry's encounter actions replace the static stat block. The relic has its own panel.
+    if (gantry && activity.flags?.[MODULE_ID]?.relicTrigger) return "";
+    const cue = gantry ? relicCue(activity, true) : "";
+    if (!(damage || labels.toHit || save || cue)) return "";
     const abilities = save && Array.from(activity.save?.ability ?? []).join("/").toUpperCase();
     const reach = activity.attack?.type?.value === "ranged" || activity.flags?.[MODULE_ID]?.longRange
       ? itemDistance("ranged", item, activity) : labels.range;
     const stat = [labels.toHit, save, abilities, damage].filter(Boolean).join("  ·  ");
     return `<div class="hw-file-stat"><b>${escapeHTML(plainActivityLabel(activity.name))}</b>
-      <span>${escapeHTML(reach)}</span><strong>${escapeHTML(stat)}</strong></div>`;
+      <span>${escapeHTML(reach)}</span><strong>${escapeHTML(stat)}</strong>
+      ${cue ? `<div class="hw-file-cue">${cue}</div>` : ""}</div>`;
   }).join("");
 }
 
