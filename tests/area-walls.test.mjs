@@ -167,3 +167,90 @@ test("an area without a usable origin is refused unless it is an occupancy area"
   assert.throws(() => expose([wall("front", [100, 0, 100, 100])], [region({ origins: [{ x: Number.NaN, y: 0 }] })]), /no valid origin/);
   assert.equal(expose([wall("front", [100, 0, 100, 100])], [region({ origin: null, exposure: "occupancy" })]).length, 1);
 });
+
+// Foundry 14 shape polygons as D&D5e 6 places them: a cone's apex, a line's start and a rectangle's
+// anchor corner (anchor 0, 0) are each the shape's x, y and the blast's point of origin.
+const rotate = (origin, degrees) => (x, y) => {
+  const r = degrees * Math.PI / 180, cos = Math.cos(r), sin = Math.sin(r);
+  return [origin.x + x * cos - y * sin, origin.y + x * sin + y * cos];
+};
+const cone = (origin, radius, angle, rotation, steps = 16) => {
+  const at = rotate(origin, rotation), points = [origin.x, origin.y];
+  for (let i = 0; i <= steps; i++) {
+    const a = (-angle / 2 + angle * i / steps) * Math.PI / 180;
+    points.push(...at(radius * Math.cos(a), radius * Math.sin(a)));
+  }
+  return { points, hole: false };
+};
+const line = (origin, length, width, rotation) => {
+  const at = rotate(origin, rotation);
+  return { points: [...at(0, -width / 2), ...at(length, -width / 2), ...at(length, width / 2), ...at(0, width / 2)], hole: false };
+};
+const cube = (origin, size, rotation = 0) => {
+  const at = rotate(origin, rotation);
+  return { points: [...at(0, 0), ...at(size, 0), ...at(size, size), ...at(0, size)], hole: false };
+};
+const shaped = (origin, polygon) => region({ origin, sourcePolygons: [polygon], sourceAreas: [{ sourceShape: "shape", origin, sourcePolygons: [polygon] }] });
+const sections = hits => hits.map(hit => `${hit.wallId}:${hit.section}`);
+
+test("a cone hits the front wall across its spread, shields the wall behind and misses walls beside it", () => {
+  const origin = { x: 0, y: 0 }, area = shaped(origin, cone(origin, 600, 90, 0));
+  const hits = expose([
+    wall("front", [300, -400, 300, 400]),
+    wall("behind", [450, -400, 450, 400]),
+    wall("beside", [-50, 100, -50, 300])
+  ], [area]);
+  // At x=300 a 90-degree cone spans y -300..300: sections 1..6 of a wall anchored at y=-400.
+  assert.deepEqual(sections(hits), ["front:1", "front:2", "front:3", "front:4", "front:5", "front:6"]);
+});
+
+test("a cone pointed away from a wall never damages it, and rotation follows the shape", () => {
+  const origin = { x: 0, y: 0 };
+  const walls = [wall("east", [300, -100, 300, 100])];
+  assert.equal(expose(walls, [shaped(origin, cone(origin, 600, 53.13, 180))]).length, 0);
+  assert.equal(expose(walls, [shaped(origin, cone(origin, 600, 53.13, 0))]).length, 2);
+  assert.deepEqual(sections(expose([wall("south", [-100, 300, 100, 300])], [shaped(origin, cone(origin, 600, 53.13, 90))])), ["south:0", "south:1"]);
+});
+
+test("a line stops at the first wall it crosses and ignores walls beside it", () => {
+  const origin = { x: 0, y: 0 }, area = shaped(origin, line(origin, 1000, 100, 0));
+  const hits = expose([
+    wall("first", [400, -200, 400, 200]),
+    wall("second", [700, -200, 700, 200]),
+    wall("parallel", [0, 100, 1000, 100])
+  ], [area]);
+  // The 5 ft wide line covers y -50..50 at the first wall: sections 1 and 2 of a wall anchored at y=-200.
+  assert.deepEqual(sections(hits), ["first:1", "first:2"]);
+});
+
+test("a diagonal line damages the sections it crosses", () => {
+  const origin = { x: 0, y: 0 }, area = shaped(origin, line(origin, 900, 100, 45));
+  const hits = expose([wall("diagonal-target", [500, -200, 500, 1000])], [area]);
+  // The line's centre crosses x=500 at y=500; its 5 ft width covers y about 429..571.
+  assert.deepEqual(sections(hits), ["diagonal-target:6", "diagonal-target:7"]);
+});
+
+test("a cube spreads from its anchor corner: a wall through it shields the far side", () => {
+  const origin = { x: 100, y: 100 }, area = shaped(origin, cube(origin, 300));
+  const hits = expose([
+    wall("divider", [250, 100, 250, 400]),
+    wall("far", [350, 100, 350, 400]),
+    wall("outside", [500, 100, 500, 400])
+  ], [area]);
+  assert.deepEqual([...new Set(hits.map(hit => hit.wallId))], ["divider"]);
+});
+
+test("a grid-snapped cube whose corner sits on a wall line still damages walls inside it", () => {
+  // The room's wall runs along the cube's top edge and through its anchor corner.
+  const origin = { x: 100, y: 100 }, area = shaped(origin, cube(origin, 200));
+  const hits = expose([wall("edge", [0, 100, 400, 100]), wall("inside", [100, 200, 300, 200])], [area]);
+  assert.ok(hits.some(hit => hit.wallId === "inside"));
+  assert.deepEqual(sections(hits.filter(hit => hit.wallId === "edge")), ["edge:1", "edge:2"]);
+});
+
+test("a rotated cube keeps its corner origin", () => {
+  const origin = { x: 0, y: 0 }, area = shaped(origin, cube(origin, 300, 45));
+  // Rotated 45 degrees the cube points down from its corner; a wall across it at y=150 is hit, one below it is shielded.
+  const hits = expose([wall("near", [-300, 150, 300, 150]), wall("far", [-300, 300, 300, 300])], [area]);
+  assert.deepEqual([...new Set(hits.map(hit => hit.wallId))], ["near"]);
+});

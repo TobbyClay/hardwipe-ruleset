@@ -85,7 +85,7 @@ Ready Set Midi exposes `MidiQOL.hardwipeCoverBridgeVersion = 1` and the `midi-qo
 
 ## Limits that matter at the table
 
-Cover works within a scene level. A wall's height is its scene levels'; Foundry applies it to sight, light, sound and movement, and Hardwipe to cover lines. Area blasts use the levels of the area and the wall. Hardwipe does not model token silhouettes, ricochets, bullet penetration, destructive map painting, or automatic Tile damage. Direct wall targeting supports ordinary weapon attack activities.
+Cover works within a scene level. A wall's height is its scene levels'; Foundry applies it to sight, light, sound and movement, and Hardwipe to cover lines. Area blasts use the levels of the area and the wall. Hardwipe does not model token silhouettes, ricochets, bullet penetration, destructive map painting, or automatic Tile damage. Direct wall targeting supports weapon attacks and spell attacks that place no area.
 
 Generated sight/light helpers are module-managed and do not count as ballistic cover. Editing them manually can stop further damage or Undo until the parent is explicitly reconfigured. Undo retains up to 20 scene snapshots and refuses to overwrite intervening edits.
 

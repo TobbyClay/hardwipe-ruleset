@@ -481,6 +481,12 @@ export class CoverManager {
       whisper: gmIds, speaker: message.speaker, flags: { [MODULE_ID]: { coverReview: { sourceMessageId: message.id } } }
     });
     await message.setFlag(MODULE_ID, STATE_FLAG, { ...message.getFlag(MODULE_ID, STATE_FLAG), reviewPosted: true, reviewMessageId: review.id });
+    this._warnWithoutGM();
+  }
+
+  /** With no GM connected a proposal stays on its whispered review card until a GM joins and decides. */
+  static _warnWithoutGM() {
+    if (!game.users.activeGM) ui.notifications.warn(game.i18n.localize("HARDWIPE.Cover.WaitingForGM"));
   }
 
   static _sumDamage(rolls) {
@@ -517,12 +523,14 @@ export class CoverManager {
       if (!state?.pending) return false;
       if (dismiss) {
         await message.setFlag(MODULE_ID, STATE_FLAG, { ...state, pending: false, dismissedBy: sender.id });
+        if (state.mode === "area") await AreaWallManager.removeDecidedAreas(state);
         return true;
       }
       // Re-read inside the queue so duplicate approvals observe persisted receipts.
       const current = await this._verifyCard(message);
       await this._applyRecords(current);
       await message.setFlag(MODULE_ID, STATE_FLAG, { ...message.getFlag(MODULE_ID, STATE_FLAG), pending: false, confirmedBy: sender.id });
+      if (state.mode === "area") await AreaWallManager.removeDecidedAreas(state);
       return { applied: true, workflowId: current.workflowId };
     });
   }
