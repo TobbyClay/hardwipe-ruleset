@@ -369,6 +369,8 @@ function challenge(message, roll) {
   const fromRoll = Number.isFinite(dc);
   // A save asked for by an item card (Ready Set Midi's save requests) carries no DC on its roll; the card has it.
   if (!fromRoll && message.type === "save") dc = originDC(message) ?? NaN;
+  const sourceId = message.type === "save" && message.flags?.dnd5e?.originatingMessage;
+  if (sourceId && game.messages.get(sourceId)?.shouldDisplayChallenge === false) return null;
   if (!Number.isFinite(dc) || message.shouldDisplayChallenge === false || hidesChallenge(message)) return null;
   const success = (fromRoll ? roll.isSuccess : undefined) ?? (Number(roll.total) >= dc);
   return { dc, state: success ? "success" : "failure" };

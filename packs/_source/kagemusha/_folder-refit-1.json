@@ -1,0 +1,17 @@
+{
+  "_id": "90205e5940e2f254",
+  "name": "Refit 1",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 300000,
+  "color": "#28594c",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!90205e5940e2f254"
+}

@@ -1,0 +1,185 @@
+/* PALE. A strip of recovered footage beside the item. All distortion stays inside the exposure. */
+.chat-message.hw-pale-print.hw-mfr-pale {
+  --pale-light: #bdffde;
+  --pale-trace: #ff6860;
+  --m-rail: var(--pale-light);
+  --m-note: #a5c2b9;
+  --m-ink: var(--pale-light);
+  --m-bar: #071110;
+  --m-bg: linear-gradient(158deg, color-mix(in srgb, var(--pale-light) 8%, #060b0d), #060a0c 60%);
+}
+.chat-message.hw-pale-print.hw-line-pl-dormant { --pale-light: #9ccebd; --pale-trace: #fff8bc; }
+.chat-message.hw-pale-print.hw-line-pl-relic { --pale-light: #e4dcc5; --pale-trace: #ff804f; }
+.chat-message.hw-pale-print.hw-line-pl-overrun { --pale-light: #81ffbd; }
+.chat-message.hw-pale-print.hw-line-pl-quar { --pale-light: #ffd16e; }
+.chat-message.hw-pale-print.hw-line-pl-chorus { --pale-light: #c1e5ff; }
+.chat-message.hw-pale-print.hw-line-pl-hollow { --pale-light: #fff0e5; --m-rail: #d74747; }
+.chat-message.hw-pale-print.hw-line-pl-tty { --pale-light: #9feaca; }
+.chat-message.hw-pale-print.hw-line-pl-crash { --pale-light: #aaedff; --pale-trace: #ff416c; }
+.chat-message.hw-pale-print.hw-line-pl-tag { --pale-light: #f0dcb8; --pale-trace: #ed5249; }
+
+/* Clear the old teletype, crash screen and paper-tag treatments, including their generated text. */
+.chat-message.hw-pale-print .hardwipe-weapon-head { background: var(--m-bg); clip-path: none; }
+.chat-message.hw-pale-print .hardwipe-attack-namebar {
+  gap: 6px;
+  margin: 0 0 9px;
+  padding: 5px 11px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--pale-light) 34%, #0a1716);
+  background: var(--m-bar);
+  color: var(--pale-light);
+  transform: none;
+}
+.chat-message.hw-pale-print .hardwipe-attack-namebar :is(.hardwipe-attack-type, .hardwipe-attack-status):not(:empty) {
+  display: block;
+  min-width: 0;
+  letter-spacing: .04em;
+}
+.chat-message.hw-pale-print .hardwipe-attack-namebar .hwm-mark {
+  gap: 6px;
+  font: 800 14px/1.05 var(--hw-font-disp);
+  letter-spacing: .33em;
+  text-transform: uppercase;
+}
+.chat-message.hw-pale-print .hardwipe-attack-namebar .hwm-mark::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 13px;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px);
+  clip-path: polygon(0 26%, 45% 0, 100% 11%, 100% 65%, 57% 100%, 0 78%);
+}
+.chat-message.hw-pale-print .hwm-mark small {
+  color: var(--pale-light);
+  font: 500 10px/1.2 var(--hw-font-mono);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  opacity: .83;
+}
+.chat-message.hw-pale-print :is(.hardwipe-title-row, .hardwipe-attack-kind-row, .hardwipe-props, .hwm-plate) {
+  margin-inline: 12px;
+}
+.chat-message.hw-pale-print .hardwipe-title-row { flex-direction: row; align-items: center; }
+.chat-message.hw-pale-print .hardwipe-title-row::before,
+.chat-message.hw-pale-print .hardwipe-title-row::after,
+.chat-message.hw-pale-print .hardwipe-chat-title[data-text]::before,
+.chat-message.hw-pale-print .hardwipe-chat-title[data-text]::after,
+.chat-message.hw-pale-print.hw-line-pl-relic .hardwipe-target::after { content: none; }
+.chat-message.hw-pale-print .hardwipe-weapon-head .hardwipe-title-row .hardwipe-chat-title {
+  flex: 1;
+  color: #edf9f5;
+  font: 700 var(--pale-title, 21px)/1.05 var(--hw-font-disp);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+  opacity: 1;
+}
+.chat-message.hw-pale-print .hardwipe-weapon-head :is(.hardwipe-attack-kind, .hardwipe-prop) {
+  --hw-kind: var(--pale-light);
+  color: #e3eeea;
+  background: #0b1715;
+  border-color: #496359;
+  font-family: var(--hw-font-disp);
+}
+.chat-message.hw-pale-print .hardwipe-weapon-head :is(.hardwipe-attack-kind, .hardwipe-prop) > :is(i, svg) {
+  color: var(--pale-light);
+}
+
+/* Crop the scan to the right third, even when an item has a very long name. */
+.chat-message.hw-pale-print .hardwipe-weapon-head .hw-item-image {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-inline: 12px;
+  color: var(--pale-light);
+  border: 1px solid color-mix(in srgb, var(--pale-light) 32%, #060d0c);
+  background:
+    radial-gradient(ellipse 48% 95% at 32% 48%, #b7d7d527, transparent),
+    radial-gradient(ellipse 30% 100% at 85% 50%, color-mix(in srgb, var(--pale-light) 16%, transparent), transparent),
+    repeating-linear-gradient(0deg, #a5ccdd09 0 1px, transparent 1px 3px), #030709;
+}
+.chat-message.hw-pale-print .hardwipe-weapon-head .hw-item-image > img {
+  position: absolute;
+  inset: 4% auto 4% 2%;
+  width: 63%;
+  height: 92%;
+  object-fit: contain;
+  transform: none;
+  filter: saturate(.52) contrast(1.07) brightness(1.17) drop-shadow(0 1px 2px #000);
+}
+.chat-message.hw-pale-print .hwp-exposure {
+  display: block;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 34%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--pale-light);
+  border: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--pale-light) 24%, transparent));
+}
+.chat-message.hw-pale-print .hwp-trace { stroke: var(--pale-trace); }
+.chat-message.hw-pale-print .hw-item-image::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 66%;
+  width: auto;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(#0308084d 0 1px, transparent 1px 3px);
+  border-left: 1px dashed #e5fff12b;
+}
+
+/* A brand-only rendering can emit the emblem before the bar. Share the image row then. */
+.chat-message.hw-pale-print:not(.is-folded) .hardwipe-weapon-head:has(> .hwp-exposure) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.chat-message.hw-pale-print .hardwipe-weapon-head:has(> .hwp-exposure) > .hardwipe-attack-namebar { grid-area: 1 / 1; }
+.chat-message.hw-pale-print .hardwipe-weapon-head:has(> .hwp-exposure) > .hardwipe-title-row { grid-area: 2 / 1; }
+.chat-message.hw-pale-print .hardwipe-weapon-head:has(> .hwp-exposure) > .hw-item-image { grid-area: 3 / 1; }
+.chat-message.hw-pale-print .hardwipe-weapon-head > .hwp-exposure {
+  grid-area: 3 / 1;
+  position: relative;
+  place-self: center end;
+  z-index: 1;
+  width: 31%;
+  height: auto;
+  max-height: 80px;
+  margin-right: 12px;
+}
+
+.chat-message.hw-pale-print .hardwipe-weapon-head .hwm-plate {
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin-top: 8px;
+  padding: 6px 0 0;
+  border: 0;
+  border-top: 1px solid #a1cbb333;
+  background: none;
+  box-shadow: none;
+  color: var(--pale-light);
+  font: 500 10px/1.2 var(--hw-font-mono);
+  letter-spacing: .04em;
+  white-space: normal;
+}
+.chat-message.hw-pale-print .hwm-plate::before { content: none; }
+.chat-message.hw-pale-print .hardwipe-weapon-head .hwm-plate b {
+  color: #d3e1da;
+  font: 600 13px/1.15 var(--hw-font-disp);
+  letter-spacing: .01em;
+  text-shadow: none;
+  text-transform: none;
+}
+.chat-message.hw-pale-print.hw-line-pl-quar .hardwipe-attack-namebar {
+  background: repeating-linear-gradient(-52deg, #ffd16e 0 3px, transparent 3px 7px) 0 0 / 100% 2px no-repeat, var(--m-bar);
+}
+.chat-message.hw-pale-print.hw-line-pl-hollow .hardwipe-attack-namebar { box-shadow: inset 3px 0 #cf303f; }
+.chat-message.hw-pale-print.hw-line-pl-tag .hardwipe-weapon-head .hwm-plate b { font-family: Georgia, serif; font-style: italic; }
+.chat-message.hw-pale-print.is-folded { --pale-title: 16px; }
+.chat-message.hw-pale-print.is-folded :is(.hwp-exposure, .hw-item-image, .hwm-plate, .hwm-mark small) { display: none; }

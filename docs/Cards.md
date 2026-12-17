@@ -10,6 +10,8 @@ Hardwipe gives each kind of action its own software-inspired display. Click any 
 
 Use a weapon activity to make the roll; the GM confirms each target. The verdict, attack dice, damage breakdown, and apply controls share one card. [Combat and approval →](Combat.md)
 
+In 0.7.53 the strip shows reach or short/long range. A weapon save keeps the item artwork and replaces the attack strip with the save request. Click either total to inspect its dice. The quick fold option waits 15 seconds after resolution. Click the folded result to reopen it. Older captures below show the earlier layout.
+
 *Hit, critical and miss: 2026-10-18; critical miss: 0.7.38; GM review: 0.7.43.*
 
 <table>

@@ -1,4 +1,5 @@
 import { MODULE_ID, EdgeManager, StrikesManager, DownedManager, canControlActor, plainActivityLabel, responsibleFor } from "./hardwipe-state.js";
+import { itemDistance } from "./card-readout.js";
 import { CyberwareManager } from "./hardwipe-cyberware.js";
 import { CrewManager, crewData } from "./hardwipe-crew.js";
 import { isActionSurge } from "./hardwipe-consumable-cards.js";
@@ -937,7 +938,8 @@ function optionEntry(item, activity, slot, several, slotsLeft, { opportunity = f
   const labels = activity.labels ?? {};
   const damage = (Array.isArray(labels.damages) ? labels.damages : []).map(part => part?.label ?? part?.formula ?? part).filter(Boolean).join(" + ");
   const lead = labels.toHit || String(labels.save ?? "").trim();
-  const reach = labels.range && labels.range !== "Self" ? labels.range : "";
+  const reach = activity.flags?.[MODULE_ID]?.longRange ? itemDistance("ranged", item, activity)
+    : labels.range && labels.range !== "Self" ? labels.range : "";
   const timed = labels.duration && !/instant/i.test(labels.duration) ? labels.duration : "";
   const meta = (lead || damage) ? [lead, damage, reach] : [labels.range, timed];
   const level = group === "program" ? Number(item.system.level) || 0 : null;

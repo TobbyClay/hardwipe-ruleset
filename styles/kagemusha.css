@@ -1,0 +1,128 @@
+/* Arasaka security stock, overpainted and cut apart by Maelstrom. */
+.chat-message.hw-table.kg-card {
+  background:#0a0a0d;padding:4px;border:1px solid #504347;border-radius:2px;box-shadow:0 4px 14px #0006;
+}
+.chat-message.hw-table .hardwipe-implant.kg-part {
+  --acc:#aaf8cd;--kg-line:#46383b;--kg-red:#ff343d;--kg-metal:#ff8882;
+  border:1px solid #5c4846;border-top:2px solid #da1a26;padding:0 0 5px;
+  background:linear-gradient(173deg,#20191b,#131214 58%,#0d1314);color:#eee9e3;
+  font:500 14px/1.22 Rajdhani,'Arial Narrow',sans-serif;letter-spacing:0;
+  clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));
+}
+.chat-message.hw-table .kg-part.kg-rivet {--kg-metal:#ffac7d}
+.chat-message.hw-table .kg-part.kg-kickstart {--kg-metal:#95ffcf}
+.chat-message.hw-table .kg-part.kg-lockdown {--kg-metal:#f6c366}
+.kg-cap {position:relative;background:#0d0c0e;isolation:isolate}
+.kg-head {display:flex;align-items:center;gap:6px;height:21px;color:#c4c1bc;padding:0 0 0 5px;font:700 clamp(8px,3.54cqi,11px)/1 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}
+.kg-head b {position:relative;display:flex;align-items:center;gap:3px;font:700 italic clamp(11px,4.55cqi,16px)/1 Rajdhani,sans-serif;letter-spacing:.04em;color:#ffefdf}
+.kg-head b svg {width:1.35em;height:1.35em;flex:none;color:#f42b36}
+.kg-head b:after {content:"";position:absolute;inset:5px -5px 1px -3px;background:#fd1724;clip-path:polygon(0 87%,53% 40%,35% 50%,88% 0,77% 21%,100% 4%,61% 45%,83% 35%,30% 77%,53% 64%,11% 100%,18% 84%)}
+.kg-head span {padding-left:6px;border-left:1px solid #594445}
+.kg-head em {color:#151014;background:#b8ada3;letter-spacing:0;padding:1px 3px;font:inherit}
+.kg-id {position:relative}
+.kg-label {position:relative;isolation:isolate;overflow:hidden;padding:3px 31% 3px 9px;background:#c01926;
+  background-image:repeating-linear-gradient(113deg,transparent 0 2px,#0b080815 2px 3px,transparent 3px 8px),linear-gradient(101deg,#9e0c19,#e41620 53%,#380c16 79%,#0b0b0e);color:#fff2d8}
+.kg-label:before,.kg-label:after {content:"";position:absolute;pointer-events:none;inset:0;z-index:-1}
+.kg-label:after {background:#100e10;opacity:.9;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 94%,12% 88%,9% 94%,26% 93%,17% 98%,53% 94%,48% 100%,61% 91%,77% 89%,77% 0,63% 0,52% 9%,55% 3%,34% 5%,35% 0,19% 10%,23% 2%,3% 6%,0 25%)}
+.kg-id .hardwipe-item-title {
+  display:block;width:100%;font:400 clamp(23px,10.5cqi,35px)/1 Impact,Haettenschweiler,'Arial Narrow',sans-serif;
+  color:inherit;text-transform:uppercase;text-shadow:1px 1px #200711;letter-spacing:.056em;overflow-wrap:anywhere;
+}
+.kg-id .hardwipe-implant-region {display:block;margin:0;padding:4px 29% 4px 8px;color:#d6c8bd;background:none;border:0;font:700 clamp(9px,4.04cqi,12px)/1 Rajdhani,sans-serif;letter-spacing:.07em;white-space:normal;text-transform:uppercase}
+.kg-graft {position:absolute;right:1px;top:-1px;width:34%;height:calc(100% + 4px);z-index:2;pointer-events:none}
+.kg-graft:before {content:"";position:absolute;inset:5% 0 0 -14%;background:#09080b;clip-path:polygon(34% 0,100% 4%,100% 100%,30% 99%,5% 90%,32% 81%,0 81%,22% 70%,3% 56%,22% 56%,4% 46%,23% 45%,10% 34%,30% 31%,12% 28%,36% 22%)}
+.kg-mask,.kg-tag {display:block;overflow:visible}
+.kg-graft .kg-mask {position:absolute;bottom:0;right:0;height:79%;width:100%;transform:rotate(-6deg)}
+.kg-graft .kg-tag {position:absolute;top:1px;right:1px;width:102%;height:29%;transform:rotate(-6deg);z-index:1}
+.kg-vice .kg-label:before {background:#2e0d13;clip-path:polygon(66% 0,61% 49%,72% 0,76% 0,63% 68%,71% 51%,63% 100%,53% 100%,60% 72%,46% 98%,64% 0)}
+.kg-rivet .kg-label {color:#151316;background:repeating-linear-gradient(169deg,#36262515 0 1px,transparent 1px 4px,transparent 4px 7px),linear-gradient(3deg,#77665e,#e6d3b9 26%,#f3e5d2 62%,#bfb6a6 80%,#756960);box-shadow:inset 0 1px #fff9,inset 0 -2px #4a3935;padding-left:15px}
+.kg-rivet .kg-label:before {background:radial-gradient(circle at 6px 50%,#110f11 0 2px,#948476 2px 3px,#fcead4 3px 4px,transparent 4px),repeating-linear-gradient(105deg,#331b18bd 0 2px,transparent 2px 5px,#331b18bd 5px 6px,transparent 6px 7px) 67% 50%/11% 70% no-repeat}
+.kg-rivet .hardwipe-item-title {text-shadow:none;letter-spacing:.035em}
+.kg-rivet .kg-graft .kg-mask {transform:rotate(6deg)}
+.kg-kickstart .kg-label {background:repeating-linear-gradient(117deg,#b8ffdc 0 6px,#101010 6px 10px,#ff212c 10px 18px,#090909 18px 22px) right/39% 100% no-repeat,linear-gradient(121deg,#ed1726 0 4%,#420b15 4% 6%,#0c0d10 6% 100%);padding-left:16px}
+.kg-kickstart .kg-label:before {background:#9ce7cf;clip-path:polygon(0 28%,44% 16%,12% 28%,3% 49%,33% 42%,0 58%,0 95%,57% 77%,37% 97%,0 100%);opacity:.6}
+.kg-kickstart .hardwipe-item-title {transform:skewX(-12deg);color:#e4fff0;text-shadow:-2px 1px #151515,-4px 1px #ce202e;letter-spacing:.016em}
+.kg-kickstart .kg-graft .kg-mask {transform:rotate(-12deg)}
+.kg-lockdown .kg-label {background:repeating-linear-gradient(120deg,#191713 0 6px,#e6aa42 6px 13px) 100% 50%/40% 100% no-repeat,linear-gradient(160deg,#ffdc72,#d49232 66%,#6d4627);color:#100e0d;box-shadow:inset 0 1px #ffe992,inset 0 -1px #5e3213}
+.kg-lockdown .kg-label:before {background:repeating-linear-gradient(178deg,transparent 0 2px,#1e130e44 2px 2.7px,transparent 3px 10px)}
+.kg-lockdown .hardwipe-item-title {text-shadow:none;letter-spacing:.032em;clip-path:polygon(0 0,100% 0,100% 46%,0 46%,0 50%,100% 50%,100% 100%,0 100%)}
+.kg-lockdown .kg-graft .kg-mask {transform:rotate(2deg)}
+@container hw (max-width:250px){
+  .kg-head {gap:4px;letter-spacing:.05em}
+  .kg-id .hardwipe-implant-region {letter-spacing:.03em}
+  .kg-id .hardwipe-item-title {font-size:clamp(19px,9.9cqi,24px)}
+}
+.kg-view {display:grid;grid-template-columns:26% minmax(0,1fr);gap:3px;margin:0 5px 5px;border-block:1px solid var(--kg-line);isolation:isolate}
+.kg-view .kg-map {height:clamp(84px,36cqi,113px);margin:0;border:0;background:repeating-linear-gradient(90deg,#b0e0e10d 0 1px,transparent 1px 13px),repeating-linear-gradient(#b0e0e10d 0 1px,transparent 1px 13px),#080e11}
+.kg-view .kg-map image {opacity:.95;filter:grayscale(1) brightness(1.35)}
+.kg-view .kg-map .kg-glow {fill:#a1ffcb;stroke:#d7ffcd;stroke-width:13px;filter:drop-shadow(0 0 18px #94ffc2)}
+.kg-part-photo {position:relative;overflow:hidden;background:repeating-linear-gradient(172deg,#ffffff07 0 1px,transparent 1px 4px),radial-gradient(ellipse at center,#543335,#170e13 82%)}
+.kg-rivet .kg-part-photo {background:repeating-linear-gradient(93deg,#fdb28313 0 2px,transparent 2px 7px),linear-gradient(#452922,#1a1416)}
+.kg-kickstart .kg-part-photo {background:repeating-linear-gradient(155deg,#a2efd524 0 1px,transparent 1px 4px),#0b191b}
+.kg-lockdown .kg-part-photo {background:repeating-linear-gradient(90deg,#09090a80 0 4px,#b5987026 4px 7px,transparent 7px 24px),#282420}
+.kg-backplate,.kg-part-photo img {position:absolute;inset:0;width:100%;height:100%;border:0}
+.kg-part-photo img {object-fit:contain;filter:drop-shadow(1px 2px 1px #000) drop-shadow(0 0 2px #0009)}
+.kg-part-photo .kg-backplate {opacity:.8}
+.kg-kickstart .kg-part-photo .kg-backplate {opacity:.72}
+.kg-part-photo:after {content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#03040518 0 1px,transparent 1px 4px);box-shadow:inset 0 0 5px #0008}
+
+.kg-spec {margin:0 7px;display:grid;gap:3px}
+.kg-rule {display:grid;align-items:baseline;gap:5px;grid-template-columns:24% minmax(0,1fr);padding:3px 2px;font:500 14px/1.13 Rajdhani,sans-serif;color:#e4ecea;text-wrap:pretty}
+.kg-rule b,.kg-action b {font:700 12px/1.13 Rajdhani,sans-serif;letter-spacing:.025em;color:var(--kg-metal);text-transform:uppercase}
+.kg-part button.kg-action {display:grid;grid-template-columns:25% minmax(0,1fr) 12px;gap:1px 5px;align-items:center;text-align:left;border-radius:0;width:100%;height:auto;min-height:35px;color:#dbdedf;background:linear-gradient(109deg,#271c1e,#1e1a1c);padding:3px 6px;border:0;border-left:2px solid var(--kg-metal);font:600 13px/1.08 Rajdhani,sans-serif;letter-spacing:.03em;cursor:pointer}
+.kg-action b {grid-row:1/3;grid-column:1}
+.kg-action span {grid-column:2;grid-row:1}
+.kg-action strong {grid-column:2;grid-row:2;color:#fff;font-weight:700}
+.kg-action:after {content:"+";grid-column:3;grid-row:1/3;color:#ff9890;font:16px/1 Consolas,monospace}
+.kg-action[aria-expanded=true]:after {content:"−"}
+.kg-part button.kg-action:is(:hover,:focus-visible,[aria-expanded=true]){background:#442a2f;outline:1px solid #c75253}
+.kg-trigger {margin:6px 7px 0;padding:0 7px 6px;background:linear-gradient(125deg,#122b25,#101919 78%);border:1px solid #396056;border-left:2px solid #97dfbb}
+.kg-trigger .kg-signal {display:flex;align-items:center;gap:6px;color:var(--acc);border-bottom:1px solid #3e6054;padding:4px 0;text-transform:uppercase;font:700 10px/1 Consolas,monospace;letter-spacing:.06em}
+.kg-trigger .kg-signal strong {color:var(--acc);font:700 15px/1 Rajdhani,sans-serif;letter-spacing:.05em;margin:0 0 0 auto;padding:0;opacity:1}
+.kg-card .hw-recap .hw-detail {color:#a5ebc9}
+.kg-spec .kg-action[data-limb-action="toss"] span {letter-spacing:0}
+.kg-card .kg-part.kg-wearer .kg-map .kg-eyes {display:none}
+.kg-signal svg {width:35px;height:15px}
+.kg-trigger p,.kg-notes p {font:500 14px/1.13 Rajdhani,sans-serif;margin:5px 0 0;text-wrap:pretty;color:#c5d8d0}
+.kg-trigger p:last-of-type {color:#f4fff8;font-weight:600}
+.kg-limit {display:flex;align-items:center;margin:5px 7px 3px;justify-content:space-between;gap:4px;border-bottom:1px solid var(--kg-line);padding-bottom:3px;color:#aaedcf;font:700 clamp(10px,4.35cqi,13px)/1.12 Rajdhani,sans-serif;text-transform:uppercase}
+.kg-limit b:last-child {text-align:right}
+.kg-cost {margin:0 7px;color:#c6d0d1;font:500 12px/1.19 Rajdhani,sans-serif}
+.kg-notes {margin:5px 7px 0;border-top:1px dashed #586466}
+.kg-notes summary {padding:5px 0 1px;color:#a7bbb9;cursor:pointer;font:700 11px/1.12 Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.kg-notes summary:is(:focus-visible,:hover) {color:white}
+.kg-notes .kg-rule {border-bottom:1px solid var(--kg-line);padding-block:6px}
+.kg-notes .kg-rule b {color:#96b9b3}
+.kg-notes .kg-current b {color:var(--acc)}
+.kg-notes p {padding-bottom:4px}
+
+.kg-card .kg-part.kg-live .kg-map {height:clamp(74px,30cqi,96px)}
+.kg-card .kg-live .kg-action-text {margin:0 7px 5px;color:#dae5e3;font:500 14px/1.16 Rajdhani,sans-serif;overflow-wrap:anywhere}
+.kg-card .kg-action-text strong {font-weight:700;letter-spacing:.025em;color:var(--kg-metal);text-transform:uppercase;margin-right:6px}
+.kg-card .kg-live .kg-signal strong {overflow-wrap:anywhere}
+.kg-card .kg-live .hardwipe-implant-saves {margin-inline:6px}
+
+.kg-card .kg-live .kg-trigger {margin-top:3px}
+.kg-card .kg-live details summary {color:#a2efc8;font:700 12px/1.1 Rajdhani,sans-serif;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;margin:4px 8px}
+.kg-card .kg-live details summary:hover,.kg-card .kg-live details summary:focus-visible {color:#fff}
+.kg-card .kg-live .hardwipe-desc {margin:5px 8px}
+.kg-card .kg-live .hardwipe-desc-head {display:none}
+
+.chat-message.kg-card:has(.hardwipe-save-block.is-weapon) .message-content > .card-summary {display:none}
+.chat-message.hw-table.kg-card .kg-live .hardwipe-verdict.hw-attack-strip {margin:3px 6px 0}
+@container attack-strip (max-width:273px) {
+  .chat-message.hw-table.kg-card .hw-attack-strip>b[data-brief] {font-size:0}
+  .chat-message.hw-table.kg-card .hw-attack-strip>b[data-brief]:after {content:attr(data-brief);font-size:12px}
+}
+
+
+.kg-card .kg-trigger .kg-signal:after {content:"";width:14px;height:10px;transform:skewX(-23deg);background:repeating-linear-gradient(to right,#72b599 0 2px,transparent 2px 4px)}
+.kg-card .kg-trigger .kg-signal {background:repeating-linear-gradient(0deg,#8effbd0a 0 1px,transparent 1px 3px)}
+.chat-message.hw-table.kg-card .hw-recap {position:relative;padding-left:46px;border-left-color:#ec2030;background:linear-gradient(100deg,#3c1117,#151416 46%,#101c19)}
+.kg-card .hw-recap .kg-mask {position:absolute;width:44px;left:0;top:50%;transform:translateY(-50%);pointer-events:none}
+.chat-message.hw-table.kg-card .hw-recap .hw-maker {letter-spacing:.035em;color:#f39791}
+@container hw (max-width:255px) {
+ .chat-message.hw-table.kg-card .hw-recap {padding-left:36px;padding-right:5px;column-gap:3px}
+ .kg-card .hw-recap .kg-mask {width:35px}
+ .chat-message.hw-table.kg-card .hw-recap .hw-title {font-size:15px}
+}

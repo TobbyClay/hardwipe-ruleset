@@ -1,0 +1,196 @@
+/* Hardwipe 0.7.52 · the maker frames the item. Activity and result colours remain native. */
+.chat-message.hw-table .hardwipe-gear {
+  --hw-case: var(--hw-maker, var(--hw-gear, #87c9b5));
+  --hw-case-edge: color-mix(in srgb, var(--hw-case) 36%, #172329);
+  --hw-case-ink: color-mix(in srgb, var(--hw-case) 76%, white);
+  --hw-case-stock: color-mix(in srgb, var(--hw-case) 12%, #0a1216);
+  margin: 2px 0 8px;
+  background: linear-gradient(135deg, var(--hw-case-stock), #0a1115 65%);
+  border-color: var(--hw-case-edge);
+  border-left-color: var(--hw-case);
+  font-variant-numeric: tabular-nums;
+}
+.hw-table .hardwipe-gear:not(.hardwipe-cons) { padding-bottom: 10px; }
+.hw-table .hardwipe-gear-bar {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 6px 18px 6px 10px;
+  color: var(--hw-case-ink);
+  background: var(--hw-case-stock);
+  border-bottom: 1px solid var(--hw-case-edge);
+  box-shadow: none;
+  letter-spacing: .065em;
+}
+.hw-table .hardwipe-gear-tag {
+  flex: 1 1 115px;
+  overflow: visible;
+  white-space: normal;
+}
+.hw-table .hardwipe-gear-tag > span,
+.hw-table .hardwipe-gear-side,
+.hw-table .hardwipe-cons-vials > em,
+.hw-table .hardwipe-tool-prof {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  letter-spacing: .04em;
+}
+.hw-table .hardwipe-gear-side { font-weight: 600; opacity: 1; }
+.hw-table .hardwipe-cons-vials { flex-wrap: wrap; max-width: 100%; }
+.hw-table .hardwipe-gear-body { gap: 10px; margin: 10px 10px 0; }
+.hw-table .hardwipe-gear-icon {
+  display: grid;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  color: var(--hw-case-ink);
+  background: radial-gradient(ellipse at top left, var(--hw-case-stock), #050e12);
+  clip-path: none;
+  border: 1px solid var(--hw-case-edge);
+  filter: none;
+}
+.hw-table .hardwipe-gear-icon > :is(svg, img) {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+.hw-table .hardwipe-gear-icon > svg { padding: 4px; }
+.hw-table .hardwipe-gear-main { gap: 5px; grid-template-columns: minmax(0, 1fr); }
+.hw-table .hardwipe-gear-name { gap: 7px; }
+.hw-table .hardwipe-gear-name > b {
+  font-size: 20px;
+  line-height: 1.02;
+  letter-spacing: .012em;
+  text-shadow: none;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.hw-table .hardwipe-gear-activity { gap: 4px; letter-spacing: .035em; }
+.hw-table .hardwipe-gear-activity > span { max-width: 100%; color: var(--hw-case-ink); border-color: var(--hw-case-edge); }
+.hw-table .hardwipe-gear-activity > b { color: #c4d2d7; }
+.hw-table .hardwipe-gear :is(.hardwipe-gear-info, .hardwipe-gear-uses, .hardwipe-props, .hardwipe-gear-saves) {
+  margin-inline: 10px;
+  overflow-wrap: anywhere;
+}
+.hw-table .hardwipe-gear :is(.hardwipe-gear-activity, .hardwipe-cons-line, .hardwipe-gear-info > span) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hw-table .hardwipe-gear > .hardwipe-props { margin-top: 9px; }
+.hw-table .hardwipe-gear .hardwipe-prop {
+  max-width: 100%;
+  height: auto;
+  min-height: 21px;
+  padding: 2px 6px;
+  letter-spacing: .04em;
+  white-space: normal;
+  color: #cad8dc;
+  background: #0c151a;
+  border-color: var(--hw-case-edge);
+}
+.hw-table .hardwipe-gear :is(.hardwipe-prop > i, .hardwipe-gear-info > i) { color: var(--hw-case-ink); }
+.hw-table .hardwipe-gear-info {
+  padding: 6px 8px;
+  border: 0;
+  border-left: 2px solid var(--hw-case);
+  background: var(--hw-case-stock);
+  font: 600 14px/1.25 var(--hw-font-disp);
+}
+.hw-table .hardwipe-gear-uses { letter-spacing: .06em; }
+.hw-table .hardwipe-gear-uses > i { box-shadow: none; }
+.hw-table .hardwipe-cons-line { color: #b8c9cf; font-size: 11px; line-height: 1.25; }
+
+/* Inventory plates, garment labels and the family of small personal devices. */
+.hw-table.hw-gear-equipment:is(.hw-sub-light,.hw-sub-medium,.hw-sub-heavy,.hw-sub-shield,.hw-sub-natural) .hardwipe-gear-bar {
+  background: repeating-linear-gradient(-60deg, transparent 0 4px, #07111424 4px 6px), var(--hw-case-ink);
+  color: #091215;
+}
+.hw-table.hw-gear-equipment.hw-sub-clothing .hardwipe-gear-bar {
+  border-block: 1px dashed var(--hw-case-ink);
+  margin-block: 3px;
+}
+.hw-table.hw-gear-equipment:is(.hw-sub-wand,.hw-sub-rod,.hw-sub-ring,.hw-sub-trinket,.hw-sub-wondrous) .hardwipe-gear-icon {
+  border-radius: 50%;
+  outline: 1px dashed var(--hw-case-edge);
+  outline-offset: 2px;
+  padding: 5px;
+}
+.hw-table:is(.hw-gear-container,.hw-gear-loot,.hw-gear-facility) .hardwipe-gear {
+  --hw-case: var(--hw-maker, #dac4a1);
+  border-left-width: 1px;
+  border-top: 3px double var(--hw-case);
+}
+.hw-table:is(.hw-gear-container,.hw-gear-loot,.hw-gear-facility) .hardwipe-gear-bar {
+  border-bottom-style: dashed;
+  font-family: var(--hw-font-mono);
+  font-size: 11px;
+}
+.hw-table .hardwipe-gear.is-feature .hardwipe-gear-icon {
+  background: var(--hw-case-stock);
+  border: 0;
+  padding: 5px;
+}
+.hw-table .hardwipe-gear.is-feature .hardwipe-gear-bar {
+  background: linear-gradient(115deg, var(--hw-case-stock) 67%, transparent 67.2%);
+}
+.hw-table.hw-gear-consumable .hardwipe-gear-icon {
+  border-radius: 4px;
+  border-bottom: 3px solid var(--pay, var(--hw-case));
+}
+.hw-table .hardwipe-tool .hardwipe-gear-icon,
+.hw-table.hw-sub-vehicle .hardwipe-gear-icon {
+  background:
+    linear-gradient(90deg, #aae1f414 1px, transparent 1px) center / 9px 9px,
+    linear-gradient(#aae1f414 1px, transparent 1px) center / 9px 9px,
+    #0a151b;
+}
+
+/* Neither a long effect name nor a translated meter can be clipped by a fixed-height scope.
+   Keep space for the original target pin coordinates on the left. */
+.hw-table .hardwipe-cons-scope {
+  display: grid;
+  grid-template-columns: minmax(103px, 44%) minmax(0, 1fr);
+  align-items: center;
+  min-height: 78px;
+  height: auto;
+}
+.hw-table .hardwipe-cons-readout {
+  grid-column: 2;
+  position: relative;
+  inset: auto;
+  min-width: 0;
+  max-width: none;
+  padding: 6px 7px 6px 0;
+  overflow-wrap: anywhere;
+}
+.hw-table .hardwipe-cons-readout > :is(small, .hardwipe-cons-word, .hardwipe-tool-stamp) {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  text-shadow: none;
+  letter-spacing: .025em;
+}
+.hw-table .hardwipe-cons-word { font-size: 17px; font-style: normal; }
+.hw-table .hardwipe-tool-art {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: auto;
+  margin-left: 6px;
+}
+.hw-table .hardwipe-tool-art svg { width: 100%; height: auto; display: block; }
+.hw-table .hardwipe-tool-meter {
+  grid-column: 1 / -1;
+  position: static;
+  padding: 3px 7px;
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: .045em;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}

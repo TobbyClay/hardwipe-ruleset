@@ -1,0 +1,194 @@
+{
+  "_id": "b7964e4fd6c7acca",
+  "name": "The Vice · Full size",
+  "type": "equipment",
+  "folder": "e59276e62ac34294",
+  "img": "modules/hardwipe-ruleset/assets/kagemusha/vice.svg",
+  "system": {
+    "identifier": "kagemusha-full-size-vice",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Kagemusha"
+    },
+    "type": {
+      "value": "hardwipe-arms",
+      "baseItem": ""
+    },
+    "quantity": 1,
+    "rarity": "legendary",
+    "proficient": 1,
+    "equipped": false,
+    "identified": true,
+    "unidentified": {
+      "name": "Unidentified cyberware",
+      "description": ""
+    },
+    "attunement": "",
+    "attuned": false,
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "description": {
+      "value": "<p><strong>Left arm · Full size</strong></p><p>Your strikes deal 2d8. A hit grapples the target. Hold one creature at a time.</p><p><strong>Detain</strong> A chromed creature tries to escape your grapple with the Vice. The escape attempt fails.</p><p>The wearer chooses whether to trigger the fragment. It costs no action, bonus action or reaction. Only chromed creatures can trigger it, never on the wearer’s turn. All four limbs share one use per round. Each target can trigger the fragment only once per fight.</p><p>Carrying a loose limb requires both hands and reduces speed by 10 ft. It can serve as an improvised weapon. Installation requires a ripper willing to fit relic chrome.</p>",
+      "chat": ""
+    },
+    "activities": {
+      "9341dbe3e7e9f6ee": {
+        "_id": "9341dbe3e7e9f6ee",
+        "name": "Strike",
+        "type": "attack",
+        "sort": 100000,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "override": true
+        },
+        "description": {
+          "value": "Grapple one creature on a hit."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "ft",
+          "value": "5",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "effects": [],
+        "flags": {},
+        "attack": {
+          "ability": "str",
+          "flat": false,
+          "critical": {},
+          "type": {
+            "value": "melee",
+            "classification": "weapon"
+          }
+        },
+        "damage": {
+          "includeBase": false,
+          "critical": {},
+          "parts": [
+            {
+              "number": 2,
+              "denomination": 8,
+              "bonus": "@mod",
+              "types": [
+                "bludgeoning"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "number": 1
+              }
+            }
+          ]
+        }
+      },
+      "5613a50dac92d9c3": {
+        "_id": "5613a50dac92d9c3",
+        "name": "Detain",
+        "type": "utility",
+        "sort": 200000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": true
+        },
+        "description": {
+          "value": "A chromed creature tries to escape your grapple with the Vice. The escape attempt fails."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "value": "",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "effects": [],
+        "flags": {
+          "hardwipe-ruleset": {
+            "relicTrigger": true
+          }
+        }
+      }
+    }
+  },
+  "flags": {
+    "hardwipe-ruleset": {
+      "manufacturer": "Arasaka",
+      "kagemusha": {
+        "part": "vice",
+        "fit": 3
+      },
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "sort": 100000,
+  "_key": "!items!b7964e4fd6c7acca"
+}

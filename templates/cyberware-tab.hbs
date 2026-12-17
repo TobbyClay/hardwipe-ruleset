@@ -100,6 +100,7 @@
           <div class="hardwipe-cyberware-item-name">
             <button type="button" class="unbutton always-interactive {{#if ../rarityColors}}item-name{{/if}}" data-action="hardwipeCyberware" data-cyberware-action="open">{{name}}</button>
             <div class="hardwipe-cyberware-item-meta">
+              {{#if clinic}}<i class="fas fa-user-doctor" data-tooltip="{{../labels.clinicSwap}}" aria-label="{{../labels.clinicSwap}}"></i>{{/if}}
               {{#if installed}}<span>{{../labels.installed}}</span>{{/if}}
               <span class="hardwipe-state is-{{stateKey}}">{{stateLabel}}</span>
               {{#if queued}}<span class="hardwipe-queued"><i class="fas fa-clock" inert></i> {{queuedLabel}}</span>{{/if}}

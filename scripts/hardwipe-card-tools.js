@@ -1,5 +1,6 @@
+import { compactReadout, waitingOnCard } from "./card-readout.js";
 import { MODULE_ID } from "./hardwipe-state.js";
-import { applyTextSize, foldAfterMinutes } from "./hardwipe-attack-cards.js";
+import { applyTextSize, foldDelayMs, QUICK_FOLD_MS } from "./hardwipe-attack-cards.js";
 import { usesOf } from "./hardwipe-implant-cards.js";
 
 /**
@@ -12,6 +13,48 @@ import { usesOf } from "./hardwipe-implant-cards.js";
  */
 const folds = new Map(); // Message id -> folded (true) or opened (false), as this viewer chose.
 const FOLD_SWEEP_MS = 30000;
+const quickTimers = new WeakMap();
+let quickObserver;
+
+function quickFold(element, message) {
+  if (typeof IntersectionObserver !== "function" || quickTimers.has(element)) return;
+  const stop = () => clearTimeout(quickTimers.get(element)?.timer);
+  const state = { timer: null, visible: false, start };
+  function start() {
+    stop();
+    if (!state.visible || folds.has(message.id) || element.classList.contains("is-folded") || document.hidden) return;
+    state.timer = setTimeout(() => {
+      if (!element.isConnected || !state.visible || folds.has(message.id) || foldDelayMs() !== QUICK_FOLD_MS || document.hidden) return;
+      if (!settled(element, message) || element.matches(":hover, :focus-within") || element.querySelector(".is-open, details[open]")) return;
+      const log = element.closest(".chat-scroll") ?? element.closest(".chat-log");
+      const distance = log ? log.scrollHeight - log.scrollTop - log.clientHeight : 0;
+      if (distance > 120) return start();
+      const height = element.offsetHeight;
+      setFold(element, message, true, false);
+      if (height > element.offsetHeight && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        element.animate([{ height: height + "px", overflow: "clip" }, { height: element.offsetHeight + "px", overflow: "clip" }],
+          { duration: 220, easing: "ease-out" });
+      }
+      if (log) log.scrollTop = log.scrollHeight - log.clientHeight - distance;
+    }, QUICK_FOLD_MS);
+  }
+  quickTimers.set(element, state);
+  quickObserver ??= new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const current = quickTimers.get(entry.target);
+      if (!current) continue;
+      current.visible = entry.isIntersecting;
+      current.start();
+    }
+  });
+  quickObserver.observe(element);
+  element.addEventListener("pointerenter", stop);
+  element.addEventListener("pointerleave", start);
+  element.addEventListener("focusin", stop);
+  element.addEventListener("focusout", start);
+  element.addEventListener("toggle", start, true);
+  element.addEventListener("click", start, true);
+}
 
 const watched = new Set();
 let visibility = null;
@@ -31,6 +74,9 @@ function pruneMotion() {
   for (const element of watched) {
     if (element.isConnected) continue;
     visibility?.unobserve(element);
+    quickObserver?.unobserve(element);
+    clearTimeout(quickTimers.get(element)?.timer);
+    quickTimers.delete(element);
     watched.delete(element);
   }
 }
@@ -43,6 +89,9 @@ export function registerCardTools() {
   Hooks.once("ready", () => {
     applyTextSize();
     setInterval(foldSweep, FOLD_SWEEP_MS);
+    document.addEventListener("visibilitychange", () => {
+      for (const element of watched) quickTimers.get(element)?.start();
+    });
   });
   Hooks.on("deleteActiveEffect", effect => refreshConcentration(effect));
 }
@@ -81,27 +130,31 @@ function refreshConcentration(effect) {
 
 /* Folding ------------------------------------------------------------------------------------- */
 
-function settled(element) {
-  return !element.classList.contains("hardwipe-review-pending")
-    && !element.querySelector(".hardwipe-save-row.is-pending, .hardwipe-verdict.is-pending, .hardwipe-program-status.is-running, .hardwipe-wall-card.is-review:not(.is-resolved), .hardwipe-review-actions button:not(:disabled)");
+function settled(element, message) {
+  return !waitingOnCard(element, message?.flags?.[MODULE_ID]);
 }
 
 function shouldFold(message, element) {
-  const minutes = foldAfterMinutes();
-  return minutes > 0 && Date.now() - (message.timestamp ?? 0) > minutes * 60000 && settled(element);
+  const delay = foldDelayMs();
+  return delay > QUICK_FOLD_MS && Date.now() - (message.timestamp ?? 0) > delay && settled(element, message);
 }
 
 function foldControl(message, html) {
   const element = html?.querySelector ? html : html?.[0];
   // Attack, spell, implant, item and feature cards, and Hardwipe's system cards and GM reviews.
-  if (!element?.classList.contains("hardwipe-attack-message") && !element?.querySelector(".message-content .hardwipe-chat-card:not(.hardwipe-msg-card)")) return;
-  element.classList.add("hardwipe-foldable");
+  if (!element || message.isContentVisible === false) return;
+  if (!element.classList.contains("hardwipe-attack-message") && !element.querySelector(".hardwipe-request-card .hardwipe-save-block") && !element?.querySelector(".message-content .hardwipe-chat-card:not(.hardwipe-msg-card)")) return;
+  element.classList.add("hardwipe-foldable", "hw-table");
   const content = element.querySelector(".message-content");
   if (content) content.dataset.hwFoldHint = game.i18n.localize("HARDWIPE.Cards.FoldHint");
   const meta = element.querySelector(".message-header .message-metadata");
   if (meta && !meta.querySelector(".hardwipe-fold-toggle")) {
-    meta.insertAdjacentHTML("afterbegin", `<a class="hardwipe-fold-toggle" role="button"><i class="fas fa-compress" inert></i></a>`);
-    meta.querySelector(".hardwipe-fold-toggle").addEventListener("click", event => {
+    meta.insertAdjacentHTML("afterbegin", `<a class="hardwipe-fold-toggle" role="button" tabindex="0"><i class="fas fa-compress" inert></i></a>`);
+    const button = meta.querySelector(".hardwipe-fold-toggle");
+    button.addEventListener("keydown", event => {
+      if (["Enter", " "].includes(event.key)) { event.preventDefault(); button.click(); }
+    });
+    button.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
       setFold(element, message, !element.classList.contains("is-folded"), true);
@@ -114,15 +167,22 @@ function foldControl(message, html) {
     event.stopImmediatePropagation();
     setFold(element, message, false, true);
   }, { capture: true });
+  // A new review on a previously folded attack must get a full reading window.
+  if (!settled(element, message) && folds.get(message.id) === true) folds.delete(message.id);
   setFold(element, message, folds.get(message.id) ?? shouldFold(message, element), false);
+  if (foldDelayMs() === QUICK_FOLD_MS && settled(element, message)) quickFold(element, message);
 }
 
 function setFold(element, message, folded, chosen) {
+  if (folded && !settled(element, message)) folded = false;
   if (chosen) folds.set(message.id, folded);
   element.classList.toggle("is-folded", folded);
   const toggle = element.querySelector(".hardwipe-fold-toggle");
-  if (!toggle) return;
   const label = game.i18n.localize(folded ? "HARDWIPE.Cards.Unfold" : "HARDWIPE.Cards.Fold");
+  compactReadout(element, folded, label);
+  if (!toggle) return;
+  toggle.setAttribute("aria-expanded", String(!folded));
+  toggle.hidden = !settled(element, message);
   toggle.dataset.tooltip = label;
   toggle.setAttribute("aria-label", label);
   toggle.querySelector("i").className = `fas ${folded ? "fa-expand" : "fa-compress"}`;
@@ -131,9 +191,10 @@ function setFold(element, message, folded, chosen) {
 /** Fold cards that have aged past the setting, unless the viewer is reading further up the log. */
 function foldSweep() {
   pruneMotion();
-  if (!foldAfterMinutes()) return;
+  if (foldDelayMs() <= QUICK_FOLD_MS) return;
   for (const log of document.querySelectorAll("#chat .chat-log, .chat-popout .chat-log")) {
-    const fromBottom = log.scrollHeight - log.scrollTop - log.clientHeight;
+    const scroller = log.closest(".chat-scroll") ?? log;
+    const fromBottom = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight;
     if (fromBottom > 120) continue;
     let changed = false;
     for (const element of log.querySelectorAll(".chat-message.hardwipe-foldable:not(.is-folded)")) {
@@ -143,6 +204,6 @@ function foldSweep() {
       changed = true;
     }
     // Keep the view anchored to the bottom of the log.
-    if (changed) log.scrollTop = log.scrollHeight - log.clientHeight - fromBottom;
+    if (changed) scroller.scrollTop = scroller.scrollHeight - scroller.clientHeight - fromBottom;
   }
 }

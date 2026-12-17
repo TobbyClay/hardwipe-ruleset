@@ -1,0 +1,17 @@
+{
+  "_id": "a3a113c55dc17d1f",
+  "name": "Gantry · Full size",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 100000,
+  "color": "#a51d2a",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!a3a113c55dc17d1f"
+}

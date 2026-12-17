@@ -1,0 +1,163 @@
+{
+  "_id": "eeafaafeb1396fb8",
+  "name": "Lockdown · Refit 1",
+  "type": "equipment",
+  "folder": "90205e5940e2f254",
+  "img": "modules/hardwipe-ruleset/assets/kagemusha/lockdown.svg",
+  "system": {
+    "identifier": "kagemusha-refit-1-lockdown",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Kagemusha"
+    },
+    "type": {
+      "value": "hardwipe-legs",
+      "baseItem": ""
+    },
+    "quantity": 1,
+    "rarity": "legendary",
+    "proficient": 1,
+    "equipped": false,
+    "identified": true,
+    "unidentified": {
+      "name": "Unidentified cyberware",
+      "description": ""
+    },
+    "attunement": "",
+    "attuned": false,
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "description": {
+      "value": "<p><strong>Right leg · Refit 1</strong></p><p>You can’t be knocked prone.</p><p><strong>Hold the post</strong> A chromed creature comes within 5 ft of you or tries to pass you. Its movement ends. Its speed is 0 until the end of its turn.</p><p>The wearer chooses whether to trigger the fragment. It costs no action, bonus action or reaction. Only chromed creatures can trigger it, never on the wearer’s turn. All four limbs share one use per round. Each target can trigger the fragment only once per fight.</p><p>Carrying a loose limb requires both hands and reduces speed by 10 ft. It can serve as an improvised weapon. Installation requires a ripper willing to fit relic chrome.</p>",
+      "chat": ""
+    },
+    "activities": {
+      "3bbd9a71df00e003": {
+        "_id": "3bbd9a71df00e003",
+        "name": "Anchor",
+        "type": "utility",
+        "sort": 100000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": true
+        },
+        "description": {
+          "value": "You can’t be knocked prone."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "value": "",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "effects": [],
+        "flags": {}
+      },
+      "46048b4d09988298": {
+        "_id": "46048b4d09988298",
+        "name": "Hold the post",
+        "type": "utility",
+        "sort": 200000,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": true
+        },
+        "description": {
+          "value": "A chromed creature comes within 5 ft of you or tries to pass you. Its movement ends. Its speed is 0 until the end of its turn."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "range": {
+          "units": "self",
+          "value": "",
+          "override": true
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "effects": [],
+        "flags": {
+          "hardwipe-ruleset": {
+            "relicTrigger": true
+          }
+        }
+      }
+    }
+  },
+  "flags": {
+    "hardwipe-ruleset": {
+      "manufacturer": "Arasaka",
+      "kagemusha": {
+        "part": "lockdown",
+        "fit": 2
+      },
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "sort": 400000,
+  "_key": "!items!eeafaafeb1396fb8"
+}

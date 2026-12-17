@@ -92,8 +92,47 @@ test("NPC implants are installed, and their copies point back at the packs", () 
       if (!region.startsWith("hardwipe-")) continue;
       assert.equal(item.flags[MODULE].cyberware.installed, true, `${file} → ${item.name}`);
       assert.equal(item.system.equipped, true, `${file} → ${item.name}`);
-      const source = item._stats.compendiumSource.split(".").at(-1);
-      assert.ok(packs.cyberware.some(({ doc: pack }) => pack._id === source), `${file} → ${item.name}: compendium source`);
+      const pack = item.flags[MODULE].kagemusha ? "kagemusha" : "cyberware";
+      const source = packs[pack].find(({ doc }) => item._stats.compendiumSource ===
+        `Compendium.${MODULE}.${pack}.Item.${doc._id}`);
+      assert.ok(source, `${file} → ${item.name}: compendium source`);
+      assert.equal(source.doc.system.type.value, region);
     }
   }
+});
+
+test("Gantry has a Large hostile token, dermal plating, optics and his listed proficiencies", () => {
+  const actor = packs.npcs.find(({ doc }) => doc._id === "GantryKagemusha1").doc;
+  const { system: s, prototypeToken: token } = actor;
+  assert.deepEqual([actor.name, s.details.cr, s.traits.size], ["Gantry", 6, "lg"]);
+  assert.deepEqual([token.width, token.height, token.actorLink, token.disposition], [2, 2, false, -1]);
+  for (const path of [actor.img, token.texture.src]) {
+    assert.ok(path.startsWith("modules/" + MODULE + "/assets/kagemusha/"));
+    assert.ok(readFileSync(path.slice(("modules/" + MODULE + "/").length)).length > 0);
+  }
+  const { ac, hp, movement, senses } = s.attributes;
+  assert.deepEqual([ac.flat, hp.value, hp.max, hp.formula, Number(movement.walk), senses.ranges.darkvision],
+    [17, 136, 136, "16d10 + 48", 30, 60]);
+  const abilities = ["str", "dex", "con", "int", "wis", "cha"];
+  assert.deepEqual(abilities.map(k => s.abilities[k].value), [22, 12, 16, 10, 13, 14]);
+  assert.deepEqual(abilities.filter(k => s.abilities[k].proficient), ["str", "con"]);
+  assert.deepEqual(["ath", "itm", "ins"].map(k => [s.skills[k].value, s.skills[k].ability]), [[1, "str"], [1, "cha"], [1, "wis"]]);
+});
+
+test("Gantry carries the four original activity sets and a two-attack Maelstrom feature", () => {
+  const { items } = packs.npcs.find(({ doc }) => doc._id === "GantryKagemusha1").doc;
+  const limbs = items.filter(i => i.flags[MODULE]?.kagemusha);
+  assert.equal(limbs.length, 4);
+  for (const part of ["vice", "rivet", "kickstart", "lockdown"]) {
+    const limb = limbs.find(i => i.flags[MODULE].kagemusha.part === part);
+    const pack = packs.kagemusha.find(entry => entry.file === "gantry-" + part + ".json").doc;
+    assert.equal(limb.flags[MODULE].kagemusha.fit, 0);
+    assert.equal(limb._stats.compendiumSource, "Compendium." + MODULE + ".kagemusha.Item." + pack._id);
+    assert.deepEqual(limb.system.activities, pack.system.activities);
+  }
+  const multi = items.find(i => i.name === "Multiattack").flags[MODULE];
+  assert.equal(multi.attacksPerAction, 2);
+  assert.equal(multi.itemCover.layout, "maelstrom");
+  assert.equal(multi.itemCover.rows.length, 3);
+  assert.ok(items.some(i => i.name === "Kagemusha Frame"));
 });

@@ -1,6 +1,8 @@
 import { MODULE_ID, escapeHTML } from "./hardwipe-state.js";
 import { hashSeed, seededRandom } from "./hardwipe-eye.js";
 import { rerenderCards } from "./hardwipe-attack-cards.js";
+import { paleArt } from "./pale-art.js";
+import { lettering } from "./card-print.js";
 import { LINES, NEW_BRANDS, PALE_HANDS } from "./hardwipe-maker-lines.js";
 
 /**
@@ -15,7 +17,7 @@ import { LINES, NEW_BRANDS, PALE_HANDS } from "./hardwipe-maker-lines.js";
 const FLAG = "manufacturer";
 const LINE_FLAG = "makerLine";
 const SHEET_TYPES = new Set(["weapon", "equipment", "consumable", "tool"]);
-const CLASSES = ["hardwipe-branded", "hw-mfr-clean", "hw-mfr-damaged"];
+const CLASSES = ["hw-pale-print", "hardwipe-branded", "hw-mfr-clean", "hw-mfr-damaged"];
 
 /** Suggestions for the field: the styled makers first, then the rest of Night City's. */
 export const MAKERS = [
@@ -232,15 +234,23 @@ function lineParts(line, id) {
   };
 }
 
-/**
- * Brand a weapon attack card after its head is drawn: the maker's style, the plain name for a maker without one,
- * nothing for an unbranded weapon. Safe to run on every render.
- * @param {HTMLElement} element  The message element.
- * @param {string} maker
- * @param {string} uid           Something unique to the card (its message id), for the SVG ids.
- * @param {string} [lineKey]     The weapon's Card: one of the maker's lines or takes, or "" for the maker's own.
- */
-export function brandCard(element, maker, uid, lineKey = "") {
+/** Frame gear and implants without replacing their native activities or result blocks. */
+export function gearBrand(element, item) {
+  const maker = item?.system?.identified === false && !game.user.isGM ? "" : itemMaker(item);
+  const slug = brandSlug(maker);
+  const subtype = item.system?.type?.value || item.system?.type?.baseItem || "";
+  element.classList.add("hw-table", "hw-gear-" + String(item.type).replace(/[^a-zA-Z0-9_-]/g, ""));
+  if (/^[a-zA-Z0-9_-]+$/.test(subtype)) element.classList.add("hw-sub-" + subtype);
+  if (slug) element.classList.add("hw-brand-" + slug);
+  if (maker) element.dataset.hwBrand = maker;
+  return maker;
+}
+
+/** Dress a freshly drawn weapon head. The message id keeps SVG ids unique. */
+export function brandCard(element, maker, uid, lineKey = "", blunt = false) {
+  element.classList.add("hw-table");
+  if (maker) element.dataset.hwBrand = maker;
+  else delete element.dataset.hwBrand;
   element.classList.remove(...CLASSES, ...[...element.classList].filter(name => name.startsWith("hw-mfr-") || name.startsWith("hw-line-")));
   const head = element.querySelector(".hardwipe-attack-head");
   const bar = head?.querySelector(".hardwipe-attack-namebar");
@@ -253,7 +263,9 @@ export function brandCard(element, maker, uid, lineKey = "") {
   }
   const id = String(uid ?? "x").replace(/[^A-Za-z0-9]/g, "");
   const line = lineFor(slug, lineKey);
-  const style = line ? lineParts(line, id) : brand;
+  const key = line?.key ?? slug;
+  const style = slug === "pale" ? paleArt(key) : line ? lineParts(line, id) : brand;
+  if (slug === "pale") element.classList.add("hw-pale-print");
   element.classList.add("hardwipe-branded", `hw-mfr-${slug}`);
   if (line) element.classList.add(`hw-line-${line.key}`);
   if (style.clean) element.classList.add("hw-mfr-clean");
@@ -261,8 +273,13 @@ export function brandCard(element, maker, uid, lineKey = "") {
   bar.insertAdjacentHTML("afterbegin", `<span class="hwm-mark" aria-label="${escapeHTML(maker)}">${style.mark}</span>`);
   if (style.barEnd) bar.insertAdjacentHTML("beforeend", style.barEnd);
   if (style.afterBar) bar.insertAdjacentHTML("afterend", style.afterBar);
-  head.insertAdjacentHTML("afterbegin", typeof style.emblems === "function" ? style.emblems(id) : style.emblems);
-  const plate = typeof style.plate === "function" ? style.plate(id) : style.plate;
+  const melee = !!head.querySelector(".hardwipe-attack-kind.is-melee");
+  element.classList.toggle("close-range", melee);
+  const tone = ["hit","miss","critical","fumble"].find(t => head.classList.contains("is-" + t));
+  const { emblems, plate } = lettering({ key, emblems: typeof style.emblems === "function" ? style.emblems(id) : style.emblems,
+    plate: typeof style.plate === "function" ? style.plate(id) : style.plate }, { melee, blunt }, tone);
+  const picture = head.querySelector(".hw-item-image");
+  (slug === "pale" && picture ? picture : head).insertAdjacentHTML("afterbegin", emblems);
   head.insertAdjacentHTML("beforeend", `<div class="hwm-plate">${plate}</div>`);
 }
 
