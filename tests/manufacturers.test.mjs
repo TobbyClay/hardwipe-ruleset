@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MAKERS, STYLED, brandSlug, circuitHand, lineFor, makerKey, makerLines, paleHands } from "../scripts/hardwipe-manufacturers.js";
+import { MAKERS, STYLED, brandSlug, cardField, circuitHand, frameOptions, lineFor, makerFrame, makerKey, makerLines, paleHands } from "../scripts/hardwipe-manufacturers.js";
 import { LINES, NEW_BRANDS, PALE_HANDS } from "../scripts/hardwipe-maker-lines.js";
 
 test("a maker's name matches its style however it's written", () => {
@@ -82,7 +82,27 @@ test("every styled maker has lines and takes, each key unique and complete", () 
   assert.equal(keys.size, 196);
 });
 
-test("a weapon's Card only counts for its own maker", () => {
+test("the grouped card list works without a manufacturer and preserves the old per-maker choices", () => {
+  globalThis.game = { i18n: { localize: key => key } };
+  globalThis.foundry = { utils: { escapeHTML: s => s } };
+  const html = cardField({ type: "weapon" }, true);
+  assert.equal(html.match(/<optgroup /g).length, STYLED.length);
+  const ids = [...html.matchAll(/value="(maker:[^"]+)"/g)].map(match => match[1]);
+  assert.equal(ids.length, 219);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const id of ids) {
+    const frame = makerFrame(id);
+    assert.equal(frame.id, id);
+    if (frame.line) assert.ok(lineFor(brandSlug(frame.maker), frame.line));
+  }
+  assert.match(frameOptions("maker:tw-plate", "Arasaka"), /value="maker:tw-plate" selected/);
+  assert.match(frameOptions("zt-vol", "Zetatech"), /value="zt-vol" selected/);
+  assert.doesNotMatch(frameOptions("zt-vol", "Arasaka"), / selected/);
+  assert.equal(makerFrame("maker:constructor"), null);
+  assert.equal(cardField({ type: "feat" }, true), "");
+});
+
+test("a legacy line only counts for its own maker", () => {
   assert.equal(lineFor("budget-arms", "ba-receipt")?.label, "Till receipt");
   assert.equal(lineFor("budget-arms", " ba-receipt ")?.key, "ba-receipt");
   assert.equal(lineFor("arasaka", "ba-receipt"), null);

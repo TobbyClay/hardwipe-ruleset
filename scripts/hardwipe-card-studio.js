@@ -1,4 +1,5 @@
 import { MODULE_ID, escapeHTML } from "./hardwipe-state.js";
+import { frameOptions, makerFrame } from "./hardwipe-manufacturers.js";
 
 /**
  * The Card Studio: legendary cards the GM writes in HTML and CSS, kept in the world (setting `legendaryStudio`) and
@@ -108,6 +109,7 @@ export function normalizeCard(input) {
   const lines = Object.fromEntries(OUTCOMES.map(tone => [tone, String(input.lines?.[tone] ?? "").trim().slice(0, LIMITS.line)]).filter(([, line]) => line));
   return {
     schema: 1, name: text("name", LIMITS.name).trim() || "Untitled card", hint: text("hint", LIMITS.hint).trim(),
+    ...(makerFrame(input.frame) ? { frame: input.frame } : {}),
     unique: input.unique !== false, html: text("html", LIMITS.html), css: text("css", LIMITS.css), lines
   };
 }
@@ -222,7 +224,7 @@ const STATUS_MARK = '<i data-hwc-status=""></i>';
 export function studioBodyHTML(card, p, status = "") {
   const tone = OUTCOMES.includes(p.tone) ? p.tone : "attack";
   const values = { name: p.name, type: p.type, rarity: p.rarity, maker: p.maker, img: p.img, logo: p.logo, serial: p.serial, tone,
-    line: escapeHTML(card.lines?.[tone] || card.lines?.attack || ""), title: `<div class="hardwipe-chat-title hwl-title">${p.name}</div>`,
+    line: escapeHTML(card.lines?.[tone] || card.lines?.attack || ""), title: p.title ?? `<div class="hardwipe-chat-title hwl-title">${p.name}</div>`,
     status: STATUS_MARK, ...Object.fromEntries(OUTCOMES.map(key => [key, key === tone ? "1" : ""])) };
   return cleanCardHTML(renderTemplate(card.html, values)).replaceAll(STATUS_MARK, status);
 }
@@ -267,7 +269,7 @@ const BLANK = {
 
 /**
  * @param {object} env
- * @param {(item: Item|object, spec: object, tone: string) => string} env.preview   A weapon's head as a card.
+ * @param {(stage: HTMLElement, item: Item|object, spec: object, tone: string) => void} env.preview
  * @param {() => Item[]} env.weapons                                                  The world's weapons, for the preview.
  * @param {(kind: string, id: string) => object} env.builtin                          A built-in card as a studio card.
  * @param {{signatures: string[], bases: string[], label: (kind: string, id: string) => string}} env.starts
@@ -307,6 +309,7 @@ function buildStudio(env) {
         weapons: weapons.map(item => ({ uuid: item.uuid, name: item.actor ? `${item.name} · ${item.actor.name}` : item.name, selected: item.uuid === this._sample })),
         signatures: env.starts.signatures.map(id => ({ value: `signature:${id}`, label: env.starts.label("signature", id) })),
         bases: env.starts.bases.map(id => ({ value: `base:${id}`, label: env.starts.label("base", id) })),
+        frames: frameOptions(),
         tokens: ["status", "title", "name", "type", "rarity", "maker", "img", "logo", "serial", "line", "tone", "outcome"].map(key => ({ key, text: s(`Token.${key}`) }))
       };
     }
@@ -329,7 +332,8 @@ function buildStudio(env) {
     /** The card as the form has it now. */
     _draft() {
       const data = new foundry.applications.ux.FormDataExtended(this.element).object;
-      return { card: normalizeCard({ ...data, unique: !!data.unique, lines: Object.fromEntries(OUTCOMES.map(tone => [tone, data[`line-${tone}`]])) }),
+      return { card: normalizeCard({ ...data, frame: studioCards()[this._selected]?.frame,
+          unique: !!data.unique, lines: Object.fromEntries(OUTCOMES.map(tone => [tone, data[`line-${tone}`]])) }),
         logo: String(data.logo ?? "").trim(), sample: data.sample, tone: OUTCOMES.includes(data.tone) ? data.tone : "hit" };
     }
 
@@ -354,8 +358,7 @@ function buildStudio(env) {
       }
       const item = env.weapons().find(weapon => weapon.uuid === sample)
         ?? { name: s("SampleWeapon"), type: "weapon", img: "icons/svg/sword.svg", uuid: "sample", system: {}, flags: {} };
-      stage.className = "hwc-stage hardwipe-legendary hwc hwc-draft";
-      stage.innerHTML = env.preview(item, { kind: "studio", id: "draft", card, logo }, tone);
+      env.preview(stage, item, { kind: "studio", id: "draft", card, logo }, tone);
     }
 
     async _confirmLeave() {
@@ -387,6 +390,7 @@ function buildStudio(env) {
       const start = this.element.querySelector("[name='start']")?.value ?? "blank";
       const [kind, id] = start.split(":");
       const card = normalizeCard(kind === "blank" ? BLANK : env.builtin(kind, id));
+      if (!card) return;
       const newId = studioId(card.name, foundry.utils.randomID(6));
       await this._write({ ...studioCards(), [newId]: card }, newId);
     }

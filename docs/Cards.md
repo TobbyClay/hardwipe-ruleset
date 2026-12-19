@@ -41,7 +41,9 @@ Twenty-three makers have a style: **Arasaka**, **Militech**, **Kang Tao**, **Tsu
 
 #### Lines and different takes
 
-Every styled maker has more cards than its own. Under the weapon's Manufacturer, **Card** lists them: the maker's card (the default), its **lines**, the same card in another dress (Budget Arms' Clearance or Gold Edition, Kang Tao's Jailbroken, PALE's Dormant or Overrun), and its **different takes**, the card rebuilt around another idea of the maker: a Budget Arms till receipt, a Kabuki knock-off Arasaka hang card, a Militech briefing sheet, a Zetatech lab poster. Pick one per weapon; it applies to that weapon's cards, the ones already in chat too. A Card that isn't one of the weapon's current maker's is ignored, so changing the maker falls back to the new maker's own card.
+**Details → Corpo or gang card** lists all 219 designs grouped by maker, even on an unbranded weapon. Choose **Follow manufacturer** for the automatic style. Picking an explicit design leaves the manufacturer alone. Existing selections from the old maker-specific list still follow their original manufacturer. An active custom, signature or Studio card takes priority. The GM can switch back through **Weapon card → Edit → Corpo / gang**.
+
+For a different design on the item’s first page, choose **Design card → Weapon card** and select a frame. Leave it on **Use the weapon’s chat card** to follow chat automatically.
 
 <img src="media/maker-lines.webp" alt="Twelve different takes, one confirmed hit each: a Budget Arms till receipt, a knock-off Arasakka hang card, a Militech briefing sheet, a Kang Tao targeting overlay, a Malorian test target, a PALE finder's tag, a ???? missing-asset error box, a Maelstrom gig flyer, a Midnight Arms lift placard on an Autocannon, an IEC front panel, a Tsukasa toy box and a Zetatech lab poster" width="900">
 

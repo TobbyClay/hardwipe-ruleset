@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   exportCards, normalizeCard, outsideSites, parseCards, placesStatus, renameAnimations, renderTemplate, safeAttribute, safeDeclaration, safeURL, studioId
 } from "../scripts/hardwipe-card-studio.js";
-import { cardSpec, heldElsewhere, rootClasses } from "../scripts/hardwipe-legendary.js";
+import { cardDesign, cardSpec, heldElsewhere, rootClasses } from "../scripts/hardwipe-legendary.js";
 
 test("a card may use this Foundry's files, fragments and https; nothing else", () => {
   for (const ok of ["worlds/x/logo.webp", "modules/m/a.gif", "#grad", "https://i.imgur.com/a.gif", "", "icons/svg/sword.svg"]) assert.equal(safeURL(ok), true, ok);
@@ -97,6 +97,23 @@ test("studio cards on weapons: chosen by flag, one weapon at a time like signatu
   const items = [{ uuid: "A", flags: flag("c-plate-1") }, { uuid: "B", flags: flag("c-plate-1") }];
   assert.deepEqual(heldElsewhere(items, "c-plate-1", "A", studio).map(item => item.uuid), ["B"]);
   assert.equal(rootClasses({ kind: "studio", id: "c-plate-1" }), "hardwipe-legendary hwc hwc-c-plate-1");
+});
+
+test("a Studio frame survives sharing and works on a common identified weapon without relaxing other cards", () => {
+  const [copy] = parseCards(exportCards([{ frame: "maker:zt-vol", html: "{{title}}", unique: false }]));
+  assert.equal(copy.frame, "maker:zt-vol");
+  assert.equal(copy.unique, false);
+  const item = { type: "weapon", system: { rarity: "common" },
+    flags: { "hardwipe-ruleset": { cardIdentity: { schema: 1, mode: "studio", studio: "c-test" } } } };
+  const options = { table: { common: "Common", rare: "Rare" }, studio: { "c-test": copy }, isGM: false };
+  assert.equal(cardDesign(item, options)?.id, "c-test");
+  item.system.identified = false;
+  assert.equal(cardDesign(item, options), null);
+  options.isGM = true;
+  assert.equal(cardDesign(item, options)?.id, "c-test");
+  options.studio["c-test"] = normalizeCard({ ...copy, frame: "maker:invalid" });
+  assert.equal(options.studio["c-test"].frame, undefined);
+  assert.equal(cardDesign(item, options), null);
 });
 
 test("a card that places {{status}} keeps its own top row; one that doesn't gets Hardwipe's", () => {

@@ -4,7 +4,9 @@
 
 ## What Foundry installs today
 
-The public release is **Hardwipe Ruleset 0.7.53** with **Ready Set Midi 14.0.10.3**; both are attached to the [release](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest), and Hardwipe's manifest installs the companion as a dependency. Release notes: [0.7.53](RELEASE-0.7.53.md), [0.7.52](RELEASE-0.7.52.md), [0.7.51](RELEASE-0.7.51.md), [0.7.50](RELEASE-0.7.50.md), [0.7.49](RELEASE-0.7.49.md), [0.7.48](RELEASE-0.7.48.md).
+The [public release](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest) includes **Hardwipe Ruleset 0.7.55** and **Ready Set Midi 14.0.10.3**. Hardwipe's manifest installs the companion as a dependency.
+
+**Release notes** · [0.7.55](RELEASE-0.7.55.md) · [0.7.54](RELEASE-0.7.54.md) · [0.7.53](RELEASE-0.7.53.md) · [0.7.52](RELEASE-0.7.52.md) · [0.7.51](RELEASE-0.7.51.md) · [0.7.50](RELEASE-0.7.50.md) · [0.7.49](RELEASE-0.7.49.md) · [0.7.48](RELEASE-0.7.48.md)
 
 Ready Set Midi 14.0.10.3 is built from the TypeScript source of the [ready-set-midi](https://github.com/TobbyClay/ready-set-midi) workspace: the 14.0.10.2 companion's changes, now in source, plus the built-in cover calculation adapted from Simple Cover 5e (MIT). Its JavaScript SHA256 is `84693456C81911ABB73BE9286770A11F59FF2C57B408E5D8A5A8407A1DCCD382`.
 
