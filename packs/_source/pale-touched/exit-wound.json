@@ -1,0 +1,56 @@
+{
+  "_id": "bXHYHJaUuuxeodWw",
+  "name": "Exit Wound",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "folder": "zoVLGr1pH6RBkHI6",
+  "sort": 400000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ ACTION ]</code> Once per Long Rest, let it out for one second. Each creature of your choice within 20 feet that has installed cyberware makes an Intelligence save against your Pale DC. On a failure it takes 6d6 psychic damage and is Stunned until the end of its next turn. On a success it takes half damage and is not Stunned.</p><section class=\"secret\" id=\"secret-JzlXABvKaq1fWy1G\"><p><strong>Tell.</strong> Every light in the room goes Pale green for one second, and everything tied to the Frequency in the district knows where you are.</p></section>",
+      "chat": ""
+    },
+    "identifier": "exit-wound",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "four other Pale Touched feats",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Deep"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!bXHYHJaUuuxeodWw"
+}

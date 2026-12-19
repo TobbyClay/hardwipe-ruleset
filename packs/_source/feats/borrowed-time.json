@@ -1,0 +1,56 @@
+{
+  "_id": "7SQ3NC5Mawcq9e4Y",
+  "name": "Borrowed Time",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "folder": "NGsPl3W3Q9YhHhcF",
+  "sort": 200000,
+  "system": {
+    "description": {
+      "value": "<p>While you carry two Strikes, you have nothing left to save. Your melee attacks crit when they beat AC by 5 or more, and you add your PB to all weapon damage.</p>",
+      "chat": ""
+    },
+    "identifier": "borrowed-time",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Level 4",
+    "prerequisites": {
+      "level": 4,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Downed, Strikes and shields"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!7SQ3NC5Mawcq9e4Y"
+}

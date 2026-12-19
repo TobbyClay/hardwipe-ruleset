@@ -1,0 +1,56 @@
+{
+  "_id": "7AC1N9scUTNtPQdC",
+  "name": "City Works (Night Corp)",
+  "type": "feat",
+  "img": "icons/svg/cowled.svg",
+  "folder": "MhYdSt0Ga03zF0j1",
+  "sort": 1400000,
+  "system": {
+    "description": {
+      "value": "<p>Once per mission, pick one:</p><ul><li><strong>Service tunnel.</strong> Find a maintenance route between two points in the same building or block. It skips one guarded area and marks no Heat.</li><li><strong>Lights out.</strong> Kill the power to one building for 1 minute: lights, cameras and mag-locked doors.</li><li><strong>Soft spot.</strong> Point at one wall section. Until the mission ends it has no armor and no threshold.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "city-works-night-corp",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Night Corp work history",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Gangs and corps"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!7AC1N9scUTNtPQdC"
+}

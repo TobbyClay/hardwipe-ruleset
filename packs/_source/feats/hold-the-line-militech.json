@@ -1,0 +1,56 @@
+{
+  "_id": "c8bbTNd0D8tbAlr7",
+  "name": "Hold the Line (Militech)",
+  "type": "feat",
+  "img": "icons/svg/cowled.svg",
+  "folder": "MhYdSt0Ga03zF0j1",
+  "sort": 1000000,
+  "system": {
+    "description": {
+      "value": "<p>While your shield has Shield HP left, enemies can't move past you through any space within 5 feet of you. Once per round, a Shield Block doesn't use your reaction.</p>",
+      "chat": ""
+    },
+    "identifier": "hold-the-line-militech",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Militech service or contract, and you carry a shield",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Gangs and corps"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!c8bbTNd0D8tbAlr7"
+}

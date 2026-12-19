@@ -1,0 +1,56 @@
+{
+  "_id": "va96xYMSGE3eEHez",
+  "name": "Accelerant (Petrochem)",
+  "type": "feat",
+  "img": "icons/svg/cowled.svg",
+  "folder": "MhYdSt0Ga03zF0j1",
+  "sort": 1500000,
+  "system": {
+    "description": {
+      "value": "<p>You always have fuel on you. Once per Short Rest, double the radius of one fire or explosion you cause, and it keeps burning for 1 minute. Your fires and explosions deal full damage to walls instead of half. Given 1 minute alone with any vehicle, you can make it blow on a timer or a trigger.</p>",
+      "chat": ""
+    },
+    "identifier": "accelerant-petrochem",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Petrochem convoy work",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Gangs and corps"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!va96xYMSGE3eEHez"
+}

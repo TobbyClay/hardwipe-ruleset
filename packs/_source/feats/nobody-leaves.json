@@ -1,0 +1,57 @@
+{
+  "_id": "lo2GFyNFNjYr9s7X",
+  "name": "Nobody Leaves",
+  "type": "feat",
+  "img": "icons/svg/fire.svg",
+  "folder": "bDqrtiMwBAHbHaGc",
+  "sort": 500000,
+  "system": {
+    "description": {
+      "value": "<p>At LOCKDOWN the VIPs get pulled out, but not past you. When Heat hits zero, the GM tells you which route the extraction is taking. You and any crewmates who follow you can be standing in it when they arrive.</p><p>The escort is surprised when you step out, and until the end of your first turn you and those crewmates have advantage on attacks against it.</p>",
+      "chat": ""
+    },
+    "identifier": "nobody-leaves",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Level 8",
+    "prerequisites": {
+      "level": 8,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Heat and the job",
+        "balancePass": "Rebalanced 19 Dec"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!lo2GFyNFNjYr9s7X"
+}

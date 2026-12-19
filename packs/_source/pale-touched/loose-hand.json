@@ -1,0 +1,56 @@
+{
+  "_id": "UutMVLu0ZB7ioX3r",
+  "name": "Loose Hand",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "folder": "dt1J5CWPcFpx5G8W",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ BONUS ]</code> Detach your cyberarm, or give it an order while it is within 60 feet. On its own it moves 30 feet a turn, climbs, and can carry, press, pull and open small things. You feel what it touches, and any feat of yours that needs a touch can be delivered by the hand. If it takes damage, it goes limp until you pick it up.</p><section class=\"secret\" id=\"secret-CFHdm4xZ34JSndtZ\"><p><strong>Tell.</strong> Left behind, it starts crawling toward you.</p></section>",
+      "chat": ""
+    },
+    "identifier": "loose-hand",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "a cyberware arm slot",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Borrowed chrome"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!UutMVLu0ZB7ioX3r"
+}

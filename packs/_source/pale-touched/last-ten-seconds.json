@@ -1,0 +1,56 @@
+{
+  "_id": "COLAPqPp2qq1jr5P",
+  "name": "Last Ten Seconds",
+  "type": "feat",
+  "img": "icons/svg/skull.svg",
+  "folder": "bFFBl7LgbqRU1tKX",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ ACTION ]</code> Touch a dead body that has installed cyberware. You live its last ten seconds the way it did: sight, sound and pain. The age of the body doesn't matter as long as the chrome is intact.</p><section class=\"secret\" id=\"secret-87hogoWSxDEM01xr\"><p><strong>Tell.</strong> Your chrome twitches through their last movements.</p></section>",
+      "chat": ""
+    },
+    "identifier": "last-ten-seconds",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "The dead"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!COLAPqPp2qq1jr5P"
+}

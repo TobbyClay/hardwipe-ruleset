@@ -1,0 +1,17 @@
+{
+  "_id": "jixS0FNU0W5ae0O5",
+  "name": "Quickhacks",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 800000,
+  "color": null,
+  "description": "Quickhacks have Save Crits. These feats make a crit travel, hide the kill, or start the hack with a punch.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!jixS0FNU0W5ae0O5"
+}

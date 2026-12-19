@@ -1,0 +1,17 @@
+{
+  "_id": "P0ajjKQ7RNIx5CZP",
+  "name": "Survival",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 200000,
+  "color": null,
+  "description": "The passenger needs a working host. These feats are it protecting its investment.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!P0ajjKQ7RNIx5CZP"
+}

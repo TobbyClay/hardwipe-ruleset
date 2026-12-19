@@ -1,0 +1,56 @@
+{
+  "_id": "x4FBihgLGQDjIThu",
+  "name": "Fire and Maneuver (6th Street)",
+  "type": "feat",
+  "img": "icons/svg/cowled.svg",
+  "folder": "MhYdSt0Ga03zF0j1",
+  "sort": 400000,
+  "system": {
+    "description": {
+      "value": "<p>When you fire a Volley, every ally who can see you can immediately move up to half their speed for free. That movement doesn't provoke attacks.</p>",
+      "chat": ""
+    },
+    "identifier": "fire-and-maneuver-6th-street",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "6th Street standing",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Gangs and corps"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!x4FBihgLGQDjIThu"
+}

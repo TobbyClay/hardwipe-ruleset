@@ -1,0 +1,56 @@
+{
+  "_id": "80ilq28Sj0APm4EE",
+  "name": "Shot First",
+  "type": "feat",
+  "img": "icons/svg/lightning.svg",
+  "folder": "Gd7w75AZWlczsDGl",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>When a fight starts while you are talking, blending in or undercover, you take one action before anyone rolls initiative. Your target counts as surprised.</p>",
+      "chat": ""
+    },
+    "identifier": "shot-first",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Initiative"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!80ilq28Sj0APm4EE"
+}

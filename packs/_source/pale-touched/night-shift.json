@@ -1,0 +1,57 @@
+{
+  "_id": "ZTxzX2zT7GJIMQ6F",
+  "name": "Night Shift",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "folder": "P0ajjKQ7RNIx5CZP",
+  "sort": 400000,
+  "system": {
+    "description": {
+      "value": "<p>Your chrome stays awake when you don't. You can't be surprised while asleep, you wake instantly and on your feet, and you still get the full benefit of the rest. You only need 4 hours of sleep for a Long Rest, and your chrome keeps watch for the rest of it.</p><section class=\"secret\" id=\"secret-H0otIkflZq3FvFns\"><p><strong>Tell.</strong> Your chrome keeps working while you sleep, optics tracking the room and fingers tapping.</p></section>",
+      "chat": ""
+    },
+    "identifier": "night-shift",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Survival",
+        "balancePass": "Rebalanced 19 Dec"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!ZTxzX2zT7GJIMQ6F"
+}

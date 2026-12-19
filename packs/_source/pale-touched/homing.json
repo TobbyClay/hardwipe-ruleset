@@ -1,0 +1,56 @@
+{
+  "_id": "R2d7FDuRIA9Wkv1B",
+  "name": "Homing",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "folder": "3qdaVYtmM9Lbe6xF",
+  "sort": 600000,
+  "system": {
+    "description": {
+      "value": "<p>You can't get lost in the Pale. You always know which ring you're in and the direction of Arasaka Tower, and you feel the nearest powered relic within a few blocks.</p><section class=\"secret\" id=\"secret-ziALlYFozLGjv6Vt\"><p><strong>Tell.</strong> Left alone, your chrome pulls toward the Tower like a compass needle.</p></section>",
+      "chat": ""
+    },
+    "identifier": "homing",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Pale and relics"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!R2d7FDuRIA9Wkv1B"
+}

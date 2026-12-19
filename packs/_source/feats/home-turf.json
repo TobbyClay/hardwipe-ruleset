@@ -1,0 +1,57 @@
+{
+  "_id": "AFB9pdxcVuSO5xIf",
+  "name": "Home Turf",
+  "type": "feat",
+  "img": "icons/svg/lightning.svg",
+  "folder": "Gd7w75AZWlczsDGl",
+  "sort": 200000,
+  "system": {
+    "description": {
+      "value": "<p>Pick a district when you take this feat. While you're in it, you roll initiative with advantage.</p><p>Once per session, in that district, call in the neighborhood. Pick one: a local hides you, lies to a cop or lends you a ride, or you know a back way out of the building you're in.</p>",
+      "chat": ""
+    },
+    "identifier": "home-turf",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Initiative",
+        "balancePass": "Rebalanced 19 Dec"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!AFB9pdxcVuSO5xIf"
+}

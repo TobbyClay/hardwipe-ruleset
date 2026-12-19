@@ -1,0 +1,17 @@
+{
+  "_id": "u7CDHE3qCQnSOpfj",
+  "name": "Infiltration and Heat",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 300000,
+  "color": null,
+  "description": "Machines have trouble seeing you properly. These feats are for the quiet half of a job, and for when it stops being quiet.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!u7CDHE3qCQnSOpfj"
+}

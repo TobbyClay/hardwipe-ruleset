@@ -1,0 +1,56 @@
+{
+  "_id": "9UG9qOqeoKWolSZj",
+  "name": "Let It Show",
+  "type": "feat",
+  "img": "icons/svg/mystery-man.svg",
+  "folder": "r1sGVWoPgsRRcqcq",
+  "sort": 700000,
+  "system": {
+    "description": {
+      "value": "<p>You have advantage on Intimidation checks when you let the green come up. Anyone who knows what the Pale is knows what they're looking at.</p><section class=\"secret\" id=\"secret-1nfbBmCGyrfTiRkh\"><p><strong>Tell.</strong> Green floods every seam and optic of your chrome at once. This one is the whole point.</p></section>",
+      "chat": ""
+    },
+    "identifier": "let-it-show",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Roleplay and social"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!9UG9qOqeoKWolSZj"
+}

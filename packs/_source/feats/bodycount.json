@@ -1,0 +1,56 @@
+{
+  "_id": "TeoP5j37qIZCrT6E",
+  "name": "Bodycount",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "folder": "vbVHC1gsNCztB6uH",
+  "sort": 200000,
+  "system": {
+    "description": {
+      "value": "<p>When you spend Edge on Execute, keep going. You drop one mook after another, up to your PB, as long as each one is within 30 feet and you can see it.</p>",
+      "chat": ""
+    },
+    "identifier": "bodycount",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Edge"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!TeoP5j37qIZCrT6E"
+}

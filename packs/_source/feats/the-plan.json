@@ -1,0 +1,56 @@
+{
+  "_id": "o7M27yu2eGw2512O",
+  "name": "The Plan",
+  "type": "feat",
+  "img": "icons/svg/fire.svg",
+  "folder": "bDqrtiMwBAHbHaGc",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>Once per mission, call a flashback and say what you set up before the job. Pick one:</p><ul><li><strong>Covered.</strong> The crew was about to mark Heat. You planned for this exact mistake, and the point isn't marked.</li><li><strong>Stashed.</strong> One ordinary piece of gear is waiting in a vent, a locker or a dumpster: a weapon, a tool, a uniform, a burner.</li><li><strong>Bought.</strong> One mook on site is on your payroll. They look away, open a door or walk off shift.</li></ul>",
+      "chat": ""
+    },
+    "identifier": "the-plan",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Level 4",
+    "prerequisites": {
+      "level": 4,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Heat and the job"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!o7M27yu2eGw2512O"
+}

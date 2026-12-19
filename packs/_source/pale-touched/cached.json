@@ -1,0 +1,56 @@
+{
+  "_id": "tFyzv8vOH5mHJlAH",
+  "name": "Cached",
+  "type": "feat",
+  "img": "icons/svg/eye.svg",
+  "folder": "lrmzo9EPVR7n4rPh",
+  "sort": 700000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ ACTION ]</code> Touch a phone, a terminal or a recorder. You see everything deleted from it in the last week: messages, logs, footage. Nothing is ever really deleted near you.</p><section class=\"secret\" id=\"secret-ojHSaQu0g7JveI97\"><p><strong>Tell.</strong> The deleted files flash back onto the screen in green for a second.</p></section>",
+      "chat": ""
+    },
+    "identifier": "cached",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "The city answers"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!tFyzv8vOH5mHJlAH"
+}

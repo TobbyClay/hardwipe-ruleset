@@ -1,0 +1,57 @@
+{
+  "_id": "jMUYeHf6SyfUg8c7",
+  "name": "Meatball Surgery",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "folder": "NGsPl3W3Q9YhHhcF",
+  "sort": 400000,
+  "system": {
+    "description": {
+      "value": "<p>PB times per Long Rest, getting a Downed ally up costs you 10 feet of movement instead of an action, and they come back with HP equal to your level instead of 1.</p><p>Once per Long Rest, spend 10 minutes cutting, stapling and swearing over an ally. They clear one Strike.</p>",
+      "chat": ""
+    },
+    "identifier": "meatball-surgery",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Medicine, Level 4",
+    "prerequisites": {
+      "level": 4,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Downed, Strikes and shields",
+        "balancePass": "Rebalanced 19 Dec"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!jMUYeHf6SyfUg8c7"
+}

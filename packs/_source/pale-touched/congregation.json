@@ -1,0 +1,56 @@
+{
+  "_id": "hl0pjhu5qSIyaKqP",
+  "name": "Congregation",
+  "type": "feat",
+  "img": "icons/svg/mystery-man.svg",
+  "folder": "r1sGVWoPgsRRcqcq",
+  "sort": 800000,
+  "system": {
+    "description": {
+      "value": "<p>People tied to the Pale recognize you: Frequency listeners, relic hunters, street prophets. You have advantage on Persuasion checks with them, and they share rumors with you without being asked. They also remember you.</p><section class=\"secret\" id=\"secret-tRTZI2VChOBWZNeA\"><p><strong>Tell.</strong> They nod at you in the street before you've said a word.</p></section>",
+      "chat": ""
+    },
+    "identifier": "congregation",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Roleplay and social"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!hl0pjhu5qSIyaKqP"
+}

@@ -1,0 +1,17 @@
+{
+  "_id": "zoVLGr1pH6RBkHI6",
+  "name": "Deep",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 900000,
+  "color": null,
+  "description": "These need other Pale Touched feats first, or can't be picked at all. The further in you go, the more of the work the passenger does.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!zoVLGr1pH6RBkHI6"
+}

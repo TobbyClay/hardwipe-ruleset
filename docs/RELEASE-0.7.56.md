@@ -6,7 +6,11 @@
 
 **They are the stock fit of the Tier 1 chrome.** Items are named with “(Tier 0)” so they sit beside the full versions without clashing. The three Arms pieces (Gorilla Arm Mk0, Mantis Blade Lite, Monowire Trainer Coil) carry attack activities. Nightlight grants darkvision while installed. Fourteen pieces are new and use placeholder icons for now.
 
-Nothing else changes in this release. Existing packs, cards and settings are untouched.
+**Feats as items.** Two more compendiums arrive. **Hardwipe · Feats** holds the 50 General feats in ten folders, and players can browse it. **Hardwipe · Pale Touched** holds the 60 Pale Touched feats in nine folders and is hidden from players, with each feat's Tell kept as a secret block for the GM.
+
+**The balance pass wording is in.** Fourteen feats carry their reworked text, among them Domino (the Coup de Grace chain reaches a mook within 5 feet), Share the Wealth (a free hand-off of your own Edge), Home Turf, Meatball Surgery, Rhythm, Take the Arm and All Natural. Feats are rules text with their gate in the Requirements field. None of them is automated yet.
+
+Existing packs, cards and settings are untouched.
 
 ## Installation
 

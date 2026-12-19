@@ -1,0 +1,56 @@
+{
+  "_id": "hAJ4Mz9FgpTCTavq",
+  "name": "Overwrite",
+  "type": "feat",
+  "img": "icons/svg/sword.svg",
+  "folder": "bHVS7p1RNHO5wvlj",
+  "sort": 700000,
+  "system": {
+    "description": {
+      "value": "<p>Once per Short Rest, when you hit a creature that has installed cyberware with a melee attack, push the fragment through the contact point. The target makes a Constitution save against your Pale DC. On a failure its chrome locks up: its speed is 0 and it has disadvantage on attacks until the end of its next turn. If it fails by 10 or more, it is Stunned instead.</p><section class=\"secret\" id=\"secret-o8EN0XcJc5T0IqUA\"><p><strong>Tell.</strong> Green crawls from your hand into their seams for as long as it holds.</p></section>",
+      "chat": ""
+    },
+    "identifier": "overwrite",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Combat"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!hAJ4Mz9FgpTCTavq"
+}

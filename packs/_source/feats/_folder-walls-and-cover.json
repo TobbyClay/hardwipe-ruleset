@@ -1,0 +1,17 @@
+{
+  "_id": "z4PC0GjBUCbaVs8u",
+  "name": "Walls and cover",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 600000,
+  "color": null,
+  "description": "Walls in Hardwipe have HP, armor and a threshold, and a shot that just misses hits the cover. These feats treat the building as part of the fight.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!z4PC0GjBUCbaVs8u"
+}

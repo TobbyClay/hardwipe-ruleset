@@ -90,6 +90,25 @@ test("Tier 0 chrome is common, carried, and covers all ten regions", () => {
   assert.equal(used.size, regions.size);
 });
 
+test("feat packs hold feats with rules text, and only the general ones are open to players", () => {
+  const open = Object.fromEntries(manifest.packs.map(pack => [pack.name, pack.ownership.PLAYER]));
+  assert.deepEqual([open.feats, open["pale-touched"]], ["OBSERVER", "NONE"]);
+  for (const [name, count] of [["feats", 50], ["pale-touched", 60]]) {
+    const feats = packs[name].filter(({ doc }) => !isFolder(doc));
+    assert.equal(feats.length, count, name);
+    for (const { file, doc } of feats) {
+      assert.equal(doc.type, "feat", file);
+      assert.equal(doc.system.type.value, "feat", file);
+      assert.ok(doc.folder, `${file}: folder`);
+      assert.ok(doc.system.description.value.length > 40, `${file}: description`);
+      assert.doesNotMatch(doc.system.description.value, /Balance pass|Before this pass|<aside/, file);
+      assert.equal(doc.system.description.value.includes('class="secret"'), name === "pale-touched", `${file}: Tell`);
+    }
+  }
+  const domino = packs.feats.find(({ doc }) => doc.name === "Domino").doc;
+  assert.match(domino.system.description.value, /within 5 feet/);
+});
+
 test("a weapon with a maker sits in that maker's folder", () => {
   const folders = new Map(packs.weapons.filter(({ doc }) => isFolder(doc)).map(({ doc }) => [doc._id, doc.name]));
   for (const { file, doc } of packs.weapons) {

@@ -1,0 +1,17 @@
+{
+  "_id": "r1sGVWoPgsRRcqcq",
+  "name": "Roleplay and social",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 400000,
+  "color": null,
+  "description": "There are two of you now, you and the thing in your chrome, and people can tell. These feats give the passenger a voice at the table.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!r1sGVWoPgsRRcqcq"
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "tiA3SZBIOHOX4seL",
+  "name": "Chorus",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "folder": "zoVLGr1pH6RBkHI6",
+  "sort": 200000,
+  "system": {
+    "description": {
+      "value": "<p>You and it react separately. You get one extra reaction each round.</p><section class=\"secret\" id=\"secret-ba8UAjL41xjt7QQI\"><p><strong>Tell.</strong> Your chrome and the rest of you sometimes do two different things at once.</p></section>",
+      "chat": ""
+    },
+    "identifier": "chorus",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "three other Pale Touched feats",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Deep"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!tiA3SZBIOHOX4seL"
+}

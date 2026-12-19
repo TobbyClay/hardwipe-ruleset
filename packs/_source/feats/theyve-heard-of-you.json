@@ -1,0 +1,56 @@
+{
+  "_id": "GtcMPLf941t7jwkB",
+  "name": "They've Heard of You",
+  "type": "feat",
+  "img": "icons/svg/mystery-man.svg",
+  "folder": "8MZVT9wgcE0KT859",
+  "sort": 500000,
+  "system": {
+    "description": {
+      "value": "<p>You start every mission holding Edge. You have a reputation to perform.</p><p>Once per Long Rest, when a fight starts, say your name. Every mook who hears it is surprised until the end of your first turn.</p>",
+      "chat": ""
+    },
+    "identifier": "theyve-heard-of-you",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Notoriety NAME",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Street"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!GtcMPLf941t7jwkB"
+}

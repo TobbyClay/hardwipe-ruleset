@@ -1,0 +1,57 @@
+{
+  "_id": "SY0hJBTCMzTA7Sz2",
+  "name": "Hardline",
+  "type": "feat",
+  "img": "icons/svg/lightning.svg",
+  "folder": "jixS0FNU0W5ae0O5",
+  "sort": 200000,
+  "system": {
+    "description": {
+      "value": "<p>After you hit a chromed target with a melee attack, your next Quickhack against it before the end of your next turn gives it disadvantage on the save. You jacked in with your fist.</p>",
+      "chat": ""
+    },
+    "identifier": "hardline",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Quickhacks",
+        "balancePass": "Rebalanced 19 Dec"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!SY0hJBTCMzTA7Sz2"
+}

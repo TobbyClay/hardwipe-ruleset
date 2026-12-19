@@ -1,0 +1,56 @@
+{
+  "_id": "SEp5ZkeL4vI83kit",
+  "name": "Kill Routine",
+  "type": "feat",
+  "img": "icons/svg/sword.svg",
+  "folder": "bHVS7p1RNHO5wvlj",
+  "sort": 500000,
+  "system": {
+    "description": {
+      "value": "<p>Once per turn, when you score a melee critical hit (beat AC by 10+), the passenger finishes the motion. Make one extra melee attack against a different creature within reach.</p><section class=\"secret\" id=\"secret-Vhp78GHwP62n8iom\"><p><strong>Tell.</strong> The follow-up is the same motion every time, and it isn't your motion.</p></section>",
+      "chat": ""
+    },
+    "identifier": "kill-routine",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Combat"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!SEp5ZkeL4vI83kit"
+}

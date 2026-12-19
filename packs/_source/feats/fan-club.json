@@ -1,0 +1,56 @@
+{
+  "_id": "JZzBPVYTTLCUPtDy",
+  "name": "Fan Club",
+  "type": "feat",
+  "img": "icons/svg/mystery-man.svg",
+  "folder": "8MZVT9wgcE0KT859",
+  "sort": 300000,
+  "system": {
+    "description": {
+      "value": "<p>Once per session, someone in the scene recognizes you from the feed and is a fan. They do you one favor right now: open a door, lie to a cop, hide you in the back.</p>",
+      "chat": ""
+    },
+    "identifier": "fan-club",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Notoriety KNOWN",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Street"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!JZzBPVYTTLCUPtDy"
+}

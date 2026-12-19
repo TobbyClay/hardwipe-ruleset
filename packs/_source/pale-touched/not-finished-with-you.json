@@ -1,0 +1,56 @@
+{
+  "_id": "pic5WGtUg4mqsqls",
+  "name": "Not Finished With You",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "folder": "zoVLGr1pH6RBkHI6",
+  "sort": 700000,
+  "system": {
+    "description": {
+      "value": "<p>Once per campaign, when your third Strike would kill you, it doesn't. You stand up at 1 HP at the start of your next turn. You and the GM talk privately about what changed.</p><section class=\"secret\" id=\"secret-s3woFzfSvoTFAELm\"><p><strong>Tell.</strong> One piece of your chrome, an optic or a seam, stays green for good.</p></section>",
+      "chat": ""
+    },
+    "identifier": "not-finished-with-you",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Granted by the GM · can’t be picked",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Deep"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!pic5WGtUg4mqsqls"
+}

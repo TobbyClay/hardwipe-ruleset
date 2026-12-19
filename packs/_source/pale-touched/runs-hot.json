@@ -1,0 +1,56 @@
+{
+  "_id": "2LbMXq9UAbVOU93y",
+  "name": "Runs Hot",
+  "type": "feat",
+  "img": "icons/svg/invisible.svg",
+  "folder": "u7CDHE3qCQnSOpfj",
+  "sort": 700000,
+  "system": {
+    "description": {
+      "value": "<p>While Heat is at CRITICAL or LOCKDOWN, your speed increases by 10 feet and you have advantage on initiative. It likes it when things go wrong.</p><section class=\"secret\" id=\"secret-93DvZVHjNlVWmER5\"><p><strong>Tell.</strong> Your chrome hums and runs warm, like it's enjoying itself.</p></section>",
+      "chat": ""
+    },
+    "identifier": "runs-hot",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Infiltration and Heat"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!2LbMXq9UAbVOU93y"
+}

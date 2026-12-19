@@ -1,0 +1,56 @@
+{
+  "_id": "cSr3EUZnAPKUGFld",
+  "name": "Breacher",
+  "type": "feat",
+  "img": "icons/svg/target.svg",
+  "folder": "z4PC0GjBUCbaVs8u",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>You can use Target wall with any attack, and your attacks against walls ignore the damage threshold. When you breach a section, every creature within 5 feet of the hole on the far side is knocked prone by the debris and can't take reactions until the end of your turn.</p>",
+      "chat": ""
+    },
+    "identifier": "breacher",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Walls and cover"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!cSr3EUZnAPKUGFld"
+}

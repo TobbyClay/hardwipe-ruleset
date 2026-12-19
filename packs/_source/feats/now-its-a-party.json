@@ -1,0 +1,56 @@
+{
+  "_id": "ZQoPeABYKFjqjPZe",
+  "name": "Now It's a Party",
+  "type": "feat",
+  "img": "icons/svg/fire.svg",
+  "folder": "bDqrtiMwBAHbHaGc",
+  "sort": 400000,
+  "system": {
+    "description": {
+      "value": "<p>The first time each mission that Heat hits CRITICAL, you gain Edge. From then on, every time you drop a non-mook you gain Edge again. You do your best work when the plan is dead.</p>",
+      "chat": ""
+    },
+    "identifier": "now-its-a-party",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Heat and the job"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!ZQoPeABYKFjqjPZe"
+}

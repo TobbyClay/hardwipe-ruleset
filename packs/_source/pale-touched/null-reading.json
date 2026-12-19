@@ -1,0 +1,56 @@
+{
+  "_id": "Sb19TyXLWyEWEZZ5",
+  "name": "Null Reading",
+  "type": "feat",
+  "img": "icons/svg/invisible.svg",
+  "folder": "u7CDHE3qCQnSOpfj",
+  "sort": 200000,
+  "system": {
+    "description": {
+      "value": "<p>Automated security scanners read you as clean or broken. Body scanners, weapon detectors and chrome scans don't flag your installed cyberware or one concealed weapon. A human guard with eyes still sees what's there, and a medical scan still shows the passenger.</p><section class=\"secret\" id=\"secret-aDrxePqKe0cShXXU\"><p><strong>Tell.</strong> The scanner's screen glitches for one frame as you pass, and an operator who is watching can catch it.</p></section>",
+      "chat": ""
+    },
+    "identifier": "null-reading",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Infiltration and Heat"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!Sb19TyXLWyEWEZZ5"
+}

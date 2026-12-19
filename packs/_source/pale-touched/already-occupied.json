@@ -1,0 +1,56 @@
+{
+  "_id": "3imaIoBEstEsx3Bp",
+  "name": "Already Occupied",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "folder": "P0ajjKQ7RNIx5CZP",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>You have advantage on saves against Quickhacks and anything else that tries to read or control you or your chrome. When you succeed, the source takes 2d6 psychic damage. There was no room, Choom.</p><section class=\"secret\" id=\"secret-Kqb0eOtTDf0wi4co\"><p><strong>Tell.</strong> Whoever tried it sees green on their own screen for a second.</p></section>",
+      "chat": ""
+    },
+    "identifier": "already-occupied",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Survival"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!3imaIoBEstEsx3Bp"
+}

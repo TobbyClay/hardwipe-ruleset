@@ -1,0 +1,56 @@
+{
+  "_id": "t6jw3lrilSD6JplN",
+  "name": "First Frame",
+  "type": "feat",
+  "img": "icons/svg/sword.svg",
+  "folder": "bHVS7p1RNHO5wvlj",
+  "sort": 200000,
+  "system": {
+    "description": {
+      "value": "<p>Add your PB to initiative. You can't be surprised while you are conscious. It was already looking at the door.</p><section class=\"secret\" id=\"secret-OMhdpfSWRTojC6GR\"><p><strong>Tell.</strong> Your chrome flinches toward trouble a second before you do.</p></section>",
+      "chat": ""
+    },
+    "identifier": "first-frame",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Combat"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!t6jw3lrilSD6JplN"
+}

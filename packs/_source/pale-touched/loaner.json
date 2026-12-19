@@ -1,0 +1,56 @@
+{
+  "_id": "2wWpdwKcj9ZbwSN3",
+  "name": "Loaner",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "folder": "dt1J5CWPcFpx5G8W",
+  "sort": 200000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ ACTION ]</code> Touch a piece of cyberware that is not installed in a living person: a severed limb, shop stock, the chrome on a corpse. Fire one of its abilities or built-in weapons once, using your own numbers. Each piece works for you once per Long Rest.</p><section class=\"secret\" id=\"secret-FaW0OCt8v0rteHyI\"><p><strong>Tell.</strong> The piece keeps twitching for a minute after you let go.</p></section>",
+      "chat": ""
+    },
+    "identifier": "loaner",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Borrowed chrome"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!2wWpdwKcj9ZbwSN3"
+}

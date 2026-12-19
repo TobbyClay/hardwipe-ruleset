@@ -1,0 +1,56 @@
+{
+  "_id": "XjP0VTAk2TwXko1i",
+  "name": "Wrong Address",
+  "type": "feat",
+  "img": "icons/svg/mystery-man.svg",
+  "folder": "8MZVT9wgcE0KT859",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>You always have a clean burner. Once per mission, phone in an anonymous tip that sends NCPD or Militech to an address of your choice. They show up within minutes, and they show up angry.</p>",
+      "chat": ""
+    },
+    "identifier": "wrong-address",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Street"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!XjP0VTAk2TwXko1i"
+}

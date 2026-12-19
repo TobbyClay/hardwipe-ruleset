@@ -1,0 +1,56 @@
+{
+  "_id": "agoCIljlKCKsgQzf",
+  "name": "Salvage Rite (Maelstrom)",
+  "type": "feat",
+  "img": "icons/svg/cowled.svg",
+  "folder": "MhYdSt0Ga03zF0j1",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>During a Short Rest, wire one piece of salvaged cyberware onto yourself with no ripperdoc. It works until your next Long Rest, then burns out.</p>",
+      "chat": ""
+    },
+    "identifier": "salvage-rite-maelstrom",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Maelstrom standing, any installed cyberware",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Gangs and corps"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!agoCIljlKCKsgQzf"
+}

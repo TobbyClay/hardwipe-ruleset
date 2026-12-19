@@ -1,0 +1,56 @@
+{
+  "_id": "vY7vGkTlGrkrzM3R",
+  "name": "Legally Dead",
+  "type": "feat",
+  "img": "icons/svg/eye.svg",
+  "folder": "lrmzo9EPVR7n4rPh",
+  "sort": 800000,
+  "system": {
+    "description": {
+      "value": "<p>Every ID check on you comes back as someone who died in the Hardwipe: face scans, prints, checkpoint readers, NCPD lookups. Warrants and flags don't stick to a dead name. The dead person had a life, though, and people who remember them may come asking.</p><section class=\"secret\" id=\"secret-FiJbmq9D0HPN5PWH\"><p><strong>Tell.</strong> The reader shows a death date in 2020 and the clerk looks at you twice.</p></section>",
+      "chat": ""
+    },
+    "identifier": "legally-dead",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "The city answers"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!vY7vGkTlGrkrzM3R"
+}

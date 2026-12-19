@@ -1,0 +1,56 @@
+{
+  "_id": "kolwNMg0BIRlyfQw",
+  "name": "Chrome Sense",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "folder": "3qdaVYtmM9Lbe6xF",
+  "sort": 300000,
+  "system": {
+    "description": {
+      "value": "<p>Your chrome feels other installed cyberware within 30 feet, through walls. You know how many chromed creatures are there and roughly how much chrome each one carries. More chrome means more threat, and you know it before you open the door.</p><section class=\"secret\" id=\"secret-YFYC4T2qS7F4FPGS\"><p><strong>Tell.</strong> You count under your breath when you walk into a building.</p></section>",
+      "chat": ""
+    },
+    "identifier": "chrome-sense",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Pale and relics"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!kolwNMg0BIRlyfQw"
+}

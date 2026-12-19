@@ -1,0 +1,56 @@
+{
+  "_id": "IBdFVFgbBQWmrr7x",
+  "name": "Bad Luck Charm",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "folder": "vbVHC1gsNCztB6uH",
+  "sort": 400000,
+  "system": {
+    "description": {
+      "value": "<p>When you spend Edge to Reroll an enemy's attack and the new roll misses, the attack hits another enemy of your choice within its reach or range instead.</p>",
+      "chat": ""
+    },
+    "identifier": "bad-luck-charm",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Edge"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!IBdFVFgbBQWmrr7x"
+}

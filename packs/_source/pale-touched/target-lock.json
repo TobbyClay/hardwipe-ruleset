@@ -1,0 +1,56 @@
+{
+  "_id": "IThtwFXUfdArLssX",
+  "name": "Target Lock",
+  "type": "feat",
+  "img": "icons/svg/sword.svg",
+  "folder": "bHVS7p1RNHO5wvlj",
+  "sort": 300000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ BONUS ]</code> Mark a creature you can see. Until it drops or you mark another, you ignore half and three-quarters cover against it, and you know where it is within 60 feet even if you can't see it.</p><section class=\"secret\" id=\"secret-2Ezs8dhz7RRdm3C7\"><p><strong>Tell.</strong> One piece of your chrome stays pointed at the target wherever you turn.</p></section>",
+      "chat": ""
+    },
+    "identifier": "target-lock",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Combat"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!IThtwFXUfdArLssX"
+}

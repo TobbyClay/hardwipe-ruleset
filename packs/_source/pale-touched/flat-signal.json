@@ -1,0 +1,56 @@
+{
+  "_id": "5DKsFIQmcN6NDfoG",
+  "name": "Flat Signal",
+  "type": "feat",
+  "img": "icons/svg/mystery-man.svg",
+  "folder": "r1sGVWoPgsRRcqcq",
+  "sort": 600000,
+  "system": {
+    "description": {
+      "value": "<p>Your chrome gives nothing away and smooths over what your body would. Vibes checks against you have disadvantage. Lie detectors, voice-stress tools and biometric reads come back flat. Nobody can tell which of you is answering.</p><section class=\"secret\" id=\"secret-BGQGZgN7wKlJAGBW\"><p><strong>Tell.</strong> Every readout you give is a flat line, and people who notice don't like it.</p></section>",
+      "chat": ""
+    },
+    "identifier": "flat-signal",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Roleplay and social"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!5DKsFIQmcN6NDfoG"
+}

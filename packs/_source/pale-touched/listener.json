@@ -1,0 +1,56 @@
+{
+  "_id": "rx7FM2DAcHuh9GVY",
+  "name": "Listener",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "folder": "zoVLGr1pH6RBkHI6",
+  "sort": 600000,
+  "system": {
+    "description": {
+      "value": "<p>Once per session, ask the GM what the Frequency wants right now. The answer is a sensation, never language, and it is always partial.</p><section class=\"secret\" id=\"secret-8Q17YL2shQLPURAx\"><p><strong>Tell.</strong> You stop mid-sentence and look toward the Tower.</p></section>",
+      "chat": ""
+    },
+    "identifier": "listener",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Granted by the GM · can’t be picked",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Deep"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!rx7FM2DAcHuh9GVY"
+}

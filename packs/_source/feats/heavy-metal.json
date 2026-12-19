@@ -1,0 +1,56 @@
+{
+  "_id": "9ww4bVD5aEKw5Qtm",
+  "name": "Heavy Metal",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "folder": "3BgEmGnPkdtGyiR0",
+  "sort": 500000,
+  "system": {
+    "description": {
+      "value": "<p>Nothing smaller than a vehicle can knock you prone or move you against your will. You can use a two-handed weapon in one hand, which leaves the other free for a shield or a second gun. You can walk through a wall section that has 20 HP or less: it breaches and costs you 10 feet of movement.</p>",
+      "chat": ""
+    },
+    "identifier": "heavy-metal",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "four or more slots filled",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Chips and cyberware"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!9ww4bVD5aEKw5Qtm"
+}

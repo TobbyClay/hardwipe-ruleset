@@ -1,0 +1,56 @@
+{
+  "_id": "5GbHWpiRwUti3cgO",
+  "name": "Stuck Record",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "folder": "dt1J5CWPcFpx5G8W",
+  "sort": 500000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ ACTION ]</code> Once per Short Rest, force a loop on a creature with installed cyberware within 30 feet. It makes a Wisdom save against your Pale DC. On a failure, its next turn repeats its last turn exactly: same movement, same action, aimed at the same spot. If it fails by 10 or more, it repeats for two turns.</p><section class=\"secret\" id=\"secret-xn6PTEFBE1ViaPOf\"><p><strong>Tell.</strong> Green shows in its seams and it says the same words it said last turn.</p></section>",
+      "chat": ""
+    },
+    "identifier": "stuck-record",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Borrowed chrome"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!5GbHWpiRwUti3cgO"
+}

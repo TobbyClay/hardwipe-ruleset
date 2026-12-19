@@ -1,0 +1,56 @@
+{
+  "_id": "qIz4ILUYGiFyXhzs",
+  "name": "Gunsmith",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "folder": "3BgEmGnPkdtGyiR0",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>Over a Long Rest, work on one weapon. It has one extra Chip socket for as long as you maintain it, and you can keep one weapon this way at a time.</p><p><code>[ BONUS ]</code> Move one Chip between any two weapons you are holding or carrying.</p><p>Once per Short Rest, fire a weapon Chip's ability that is already spent.</p>",
+      "chat": ""
+    },
+    "identifier": "gunsmith",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Level 4",
+    "prerequisites": {
+      "level": 4,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Chips and cyberware"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!qIz4ILUYGiFyXhzs"
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "Px9eoun9tLT817Rp",
+  "name": "Break It on Them",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "folder": "NGsPl3W3Q9YhHhcF",
+  "sort": 300000,
+  "system": {
+    "description": {
+      "value": "<p>You can use Shield Block for an ally within 5 feet, and the damage comes off your shield's HP.</p><p>When you use Shield Block, you can let the shield go. It drops to 0 Shield HP, the hit is negated completely, and the attacker is knocked prone.</p>",
+      "chat": ""
+    },
+    "identifier": "break-it-on-them",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "you carry a shield",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Downed, Strikes and shields"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!Px9eoun9tLT817Rp"
+}
