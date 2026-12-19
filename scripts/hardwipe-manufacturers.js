@@ -15,7 +15,7 @@ import { LINES, NEW_BRANDS, PALE_HANDS } from "./hardwipe-maker-lines.js";
  * maker's own card.
  */
 const FLAG = "manufacturer";
-const LINE_FLAG = "makerLine";
+export const LINE_FLAG = "makerLine";
 const SHEET_TYPES = new Set(["weapon", "equipment", "consumable", "tool"]);
 const CLASSES = ["hw-pale-print", "hardwipe-branded", "hw-mfr-clean", "hw-mfr-damaged"];
 
@@ -305,22 +305,43 @@ function sheetField(app, html) {
   </fieldset>`);
 }
 
-/** The Card list: the maker's own card, its lines and its takes. Only for a weapon whose maker has any. */
-function cardField(item, editable) {
-  // Only weapons have attack cards to dress.
-  const lines = item.type === "weapon" ? makerLines(brandSlug(itemMaker(item))) : [];
-  if (!lines.length) return "";
-  const current = itemLine(item);
-  const options = group => lines.filter(line => line.group === group)
-    .map(line => `<option value="${escapeHTML(line.key)}" ${line.key === current ? "selected" : ""}>${escapeHTML(line.label)}</option>`).join("");
-  const lineOptions = options("line"), takeOptions = options("take");
+// Explicit choices work independently of the item's manufacturer. Legacy keys remain maker-specific.
+const frames = new Map();
+const frameGroups = MAKERS.filter(name => brandSlug(name)).sort((a, b) => a.localeCompare(b)).map(name => {
+  const slug = brandSlug(name);
+  const cards = [{ key: "", label: "" }, ...makerLines(slug)].map(({ key, label }) => {
+    const frame = { id: "maker:" + (key || slug), maker: name, line: key, label };
+    frames.set(frame.id, frame);
+    return frame;
+  });
+  return { name, cards };
+});
+
+export function makerFrame(id) {
+  return frames.get(id) ?? null;
+}
+
+export function frameLabel(frame) {
+  return frame.maker + " · " + (frame.label || game.i18n.localize("HARDWIPE.Legend.Mode.default"));
+}
+
+/** Shared by Details, the GM picker, the item cover and Card Studio. */
+export function frameOptions(value = "", maker = "") {
+  const current = makerFrame(value) ?? (lineFor(brandSlug(maker), value) && makerFrame("maker:" + value));
+  return frameGroups.map(({ name, cards }) => `<optgroup label="${escapeHTML(name)}">${cards.map(frame => {
+    const selected = frame === current;
+    return `<option value="${escapeHTML(selected ? value : frame.id)}"${selected ? " selected" : ""}>${escapeHTML(frameLabel(frame))}</option>`;
+  }).join("")}</optgroup>`).join("");
+}
+
+export function cardField(item, editable, name = `flags.${MODULE_ID}.${LINE_FLAG}`) {
+  if (item.type !== "weapon") return "";
   return `<div class="form-group"><label>${escapeHTML(t("Line"))}</label>
-      <div class="form-fields"><select name="flags.${MODULE_ID}.${LINE_FLAG}" ${editable ? "" : "disabled"}>
-        <option value="">${escapeHTML(t("LineOwn"))}</option>
-        ${lineOptions ? `<optgroup label="${escapeHTML(t("LineLines"))}">${lineOptions}</optgroup>` : ""}
-        ${takeOptions ? `<optgroup label="${escapeHTML(t("LineTakes"))}">${takeOptions}</optgroup>` : ""}
-      </select></div>
-      <p class="hint">${escapeHTML(t("LineHint"))}</p></div>`;
+    <div class="form-fields"><select aria-label="${escapeHTML(t("Line"))}" name="${name}"${editable ? "" : " disabled"}>
+      <option value="">${escapeHTML(t("LineOwn"))}</option>
+      ${frameOptions(itemLine(item), itemMaker(item))}
+    </select></div>
+    <p class="hint">${escapeHTML(t("LineHint"))}</p></div>`;
 }
 
 export function registerManufacturers() {

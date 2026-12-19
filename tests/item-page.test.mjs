@@ -58,6 +58,15 @@ test("foreign and unsafe cover data never supply arbitrary layouts, styles, embe
   assert.equal(readCover(feat, { ...card, art: "https://example.net/logo.webp" }).art, "https://example.net/logo.webp");
 });
 
+test("weapon covers can follow chat or use a validated frame before activities are added", () => {
+  const item = { type: "weapon", system: {} };
+  const cover = { schema: 1, layout: "weapon", frame: "maker:un-missing" };
+  assert.equal(readCover(item, cover).frame, cover.frame);
+  assert.equal(readCover(item, { ...cover, frame: "maker:bad" }).frame, "");
+  assert.equal(readCover(item, { ...cover, layout: "gear" }).frame, "");
+  assert.equal(readCover({ type: "feat" }, cover), null);
+});
+
 test("ordinary player flag updates pass through, cover edits and deletion need the GM", () => {
   globalThis.game = { user: { isGM: false } };
   globalThis.foundry = { utils: { expandObject: x => x } };

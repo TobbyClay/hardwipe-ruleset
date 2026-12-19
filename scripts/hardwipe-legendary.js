@@ -1,7 +1,7 @@
 import { MODULE_ID, escapeHTML } from "./hardwipe-state.js";
 import { hashSeed } from "./hardwipe-eye.js";
 import { rerenderCards } from "./hardwipe-attack-cards.js";
-import { itemMaker } from "./hardwipe-manufacturers.js";
+import { cardField, frameLabel, itemLine, itemMaker, LINE_FLAG, makerFrame } from "./hardwipe-manufacturers.js";
 import { openCardStudio, placesStatus, registerCardStudio, studioBodyHTML, studioCards } from "./hardwipe-card-studio.js";
 
 /**
@@ -93,9 +93,11 @@ export function cardSpec(flag, studio = {}) {
 export function cardDesign(item, { table, chosen, isGM, studio = {} }) {
   if (item?.type !== "weapon") return null;
   const spec = cardSpec(item.flags?.[MODULE_ID]?.[FLAG], studio);
-  if (!spec || !reachesFloor(rarityKey(item), table, chosen)) return null;
+  if (!spec) return null;
   if (item.system?.identified === false && !isGM) return null;
-  return spec;
+  // Studio copies of a corpo or gang frame have the same availability as that frame.
+  if (spec.kind === "studio" && makerFrame(studio[spec.id]?.frame)) return spec;
+  return reachesFloor(rarityKey(item), table, chosen) ? spec : null;
 }
 
 /** The other weapons wearing a signature or studio card (one weapon at a time: applying it elsewhere takes it off them). */
@@ -379,7 +381,7 @@ export const SIGNATURE_IDS = Object.keys(SIGNATURES);
 /** The design's classes on the message (they reach the roll card below the head): "" for the plain card. */
 export function rootClasses(spec) {
   if (spec?.kind === "signature") return `${ROOT} hwl-sig hwl-sig-${spec.id}`;
-  if (spec?.kind === "studio") return `${ROOT} hwc hwc-${spec.id}`;
+  if (spec?.kind === "studio") return `${makerFrame(spec.card?.frame) ? "" : ROOT + " "}hwc hwc-${spec.id}`;
   if (spec?.kind === "own") return `${ROOT} hwl-${spec.own.base}`;
   return "";
 }
@@ -438,9 +440,10 @@ export function setWeaponPreview(preview) {
   weaponPreview = preview;
 }
 
-/** The GM's crown on the card's bar: it opens the weapon's card. Nothing for players or for a weapon not rare enough. */
-export function legendControlHTML(item) {
-  if (!game.user.isGM || !canWearLegend(item)) return "";
+/** The GM can change the frame on any weapon, including ordinary weapons. */
+export function legendControlHTML(item, { preview = false } = {}) {
+  if (!game.user.isGM || item?.type !== "weapon" || item.compendium?.locked) return "";
+  if (preview) return '<span class="hwl-pick" inert aria-hidden="true"><i class="fas fa-crown"></i></span>';
   const label = tx("Pick");
   return `<button type="button" class="hwl-pick" data-tooltip="${label}" aria-label="${label}"><i class="fas fa-crown" inert></i></button>`;
 }
@@ -462,11 +465,12 @@ export function bindLegendControl(element, item) {
 }
 
 /** What a weapon wears now, in a few words, for its sheet. */
-function describeCard(spec, studio) {
+function describeCard(spec, studio, item) {
   if (spec?.kind === "own") return `${t("Mode.own")} · ${t(`Design.${spec.own.base}`)}`;
   if (spec?.kind === "signature") return `${t("Mode.signature")} · ${t(`Sig.${spec.id}`)}`;
   if (spec?.kind === "studio") return `${t("Mode.studio")} · ${studio[spec.id].name}`;
-  return t("Mode.default");
+  const frame = makerFrame(itemLine(item));
+  return frame ? frameLabel(frame) : t("Mode.default");
 }
 
 /** The GM's section on a weapon's sheet (Details): what it wears, and the button that opens its card. */
@@ -485,7 +489,7 @@ function sheetSection(app, html) {
   section.className = "hwl-sheet";
   section.innerHTML = `<legend>${tx("Pick")}</legend>
     <div class="form-group"><label>${tx("Sheet.Now")}</label>
-      <div class="form-fields"><span class="hwl-sheet-now">${escapeHTML(describeCard(cardSpec(item.getFlag(MODULE_ID, FLAG), studio), studio))}</span>
+      <div class="form-fields"><span class="hwl-sheet-now">${escapeHTML(describeCard(cardSpec(item.getFlag(MODULE_ID, FLAG), studio), studio, item))}</span>
         <button type="button" class="hwl-sheet-edit"><i class="fas fa-crown" inert></i> ${tx("Sheet.Edit")}</button></div>
       <p class="hint">${escapeHTML(note)}</p></div>`;
   section.querySelector(".hwl-sheet-edit").addEventListener("click", event => {
@@ -524,6 +528,23 @@ function findSheet(path) {
  * its outcome's switches) and its rules from styles/legendary.css, made relative to the card. In the browser only.
  */
 function builtinTemplate(kind, id) {
+  if (kind === "maker") {
+    const frame = makerFrame("maker:" + id);
+    if (!frame) return null;
+    // Keep the native art and outcome-dependent lettering live. Only the editable face and overrides
+    // are stored in the world, so a copy doesn't freeze a weapon, its attack type or SVG identifiers.
+    return {
+      frame: frame.id, name: game.i18n.format("HARDWIPE.Studio.CopyOf", { name: frameLabel(frame) }),
+      hint: frameLabel(frame), unique: false,
+      html: `{{title}}
+{{#img}}<figure class="hardwipe-attack-kind-row hw-item-image"><img src="{{img}}" alt="" draggable="false"></figure>{{/img}}
+{{#logo}}<img class="custom-logo" src="{{logo}}" alt="">{{/logo}}
+{{#line}}<div class="custom-line">{{line}}</div>{{/line}}`,
+      css: `.custom-line { position: relative; margin: 4px 10px; color: var(--m-note); }
+.custom-logo { position: absolute; right: 10px; top: 25px; width: 32px; height: 32px; object-fit: contain; }
+/* .hwm-mark is the brand, .hardwipe-item-title the name and .hwm-plate the footer. */`
+    };
+  }
   const render = kind === "signature" ? SIGNATURES[id] : BASES[id];
   const tokens = { templating: true, tone: "attack", name: "{{name}}", type: "{{type}}", rarity: "{{rarity}}", maker: "{{maker}}", img: "{{img}}",
     serial: "{{serial}}", status: "", control: "", kind: "", props: "", verdict: "", targets: "", brief: "", meta: "",
@@ -559,6 +580,7 @@ function flagFromForm(data, studio) {
 }
 
 async function editCard(item) {
+  if (!game.user.isGM || item?.type !== "weapon" || item.compendium?.locked) return;
   const flag = item.getFlag(MODULE_ID, FLAG) ?? {};
   const studio = studioCards();
   const studioIds = Object.keys(studio).sort((a, b) => studio[a].name.localeCompare(studio[b].name));
@@ -569,10 +591,6 @@ async function editCard(item) {
   const signature = spec?.kind === "signature" ? spec.id : "";
   const chosenStudio = spec?.kind === "studio" ? spec.id : "";
   const logos = signatureLogos();
-  const preview = next => {
-    if (next?.kind === "studio") next.card = studio[next.id];
-    return weaponPreview?.(item, next, "attack") ?? "";
-  };
   const weapons = worldWeapons();
   const checked = on => on ? " checked" : "";
   const field = (key, input, hint = "") => `<div class="form-group"><label>${tx(`Field.${key}`)}</label>
@@ -598,8 +616,8 @@ async function editCard(item) {
   const content = `<div class="hwl-editor">
     <div class="hwl-ed-form">
       <p class="hint">${tx("PickHint")}</p>
-      <div class="hwl-modes">${["default", "own", "signature", "studio"].map(key => `<label><input type="radio" name="mode" value="${key}"${checked(mode === key)}><span>${tx(`Mode.${key}`)}</span></label>`).join("")}</div>
-      <p class="hwl-ed-only is-default hint">${tx("StandardHint")}</p>
+      <div class="hwl-modes">${["default", "own", "signature", "studio"].map(key => `<label><input type="radio" name="mode" value="${key}"${checked(mode === key)}><span>${tx(key === "default" ? "FrameMode" : `Mode.${key}`)}</span></label>`).join("")}</div>
+      <div class="hwl-ed-only is-default">${cardField(item, true, "makerLine")}</div>
       <div class="hwl-ed-only is-own"><p class="hint">${tx("OwnHint")}</p>
         ${field("base", `<select name="base">${BASE_IDS.map(id => `<option value="${id}"${own.base === id ? " selected" : ""}>${tx(`Design.${id}`)}</option>`).join("")}</select>`)}
         ${field("art", `<file-picker name="art" type="image" value="${escapeHTML(own.art)}"></file-picker>`)}
@@ -637,8 +655,8 @@ async function editCard(item) {
         const data = new FormData(form).object;
         const next = cardSpec(flagFromForm(data, studio), studio);
         if (next && next.kind !== "own") next.logo = data[`logo-${next.id}`];
-        stage.className = `hwl-ed-stage ${rootClasses(next)}`.trim();
-        stage.innerHTML = preview(next);
+        if (next?.kind === "studio") next.card = studio[next.id];
+        weaponPreview?.(stage, item, next, "attack", data.makerLine);
         fit();
       };
       form.addEventListener("input", draw);
@@ -649,12 +667,13 @@ async function editCard(item) {
       { action: "apply", label: "HARDWIPE.Legend.Apply", icon: "fas fa-check", default: true, callback: (event, button) => {
         const data = new FormData(button.form).object;
         const kept = Object.fromEntries(Object.entries(logos).filter(([id]) => !SIGNATURE_IDS.includes(id) && !studioIds.includes(id)));
-        return { flag: flagFromForm(data, studio), logos: { ...kept, ...Object.fromEntries([...SIGNATURE_IDS, ...studioIds].map(id => [id, cleanLogo(data[`logo-${id}`])]).filter(([, path]) => path)) } };
+        return { flag: flagFromForm(data, studio), line: data.makerLine,
+          logos: { ...kept, ...Object.fromEntries([...SIGNATURE_IDS, ...studioIds].map(id => [id, cleanLogo(data[`logo-${id}`])]).filter(([, path]) => path)) } };
       } },
       { action: "cancel", label: "Cancel", icon: "fas fa-xmark" }
     ]
   });
-  if (!picked?.flag) return;
+  if (!picked?.flag || !game.user.isGM || item.compendium?.locked) return;
   const { flag: next, logos: chosen } = picked;
   if ((next.mode === "signature" && !next.signature) || (next.mode === "studio" && !next.studio)) next.mode = "default";
   // The logos belong to the cards, wherever they are: one setting for the world.
@@ -664,7 +683,11 @@ async function editCard(item) {
   if (unique) {
     for (const other of heldElsewhere(worldWeapons(), unique, item.uuid, studio)) await other.setFlag(MODULE_ID, FLAG, { schema: 1, mode: "default" });
   }
-  await item.setFlag(MODULE_ID, FLAG, next);
+  const changes = { [`flags.${MODULE_ID}.${FLAG}`]: next };
+  if (next.mode === "default" && (picked.line === "" || makerFrame(picked.line))) {
+    changes[`flags.${MODULE_ID}.${LINE_FLAG}`] = picked.line;
+  }
+  await item.update(changes);
 }
 
 /** The floor's choices, read when the settings open: Custom D&D can change the rarity list without a reload. */
@@ -685,7 +708,7 @@ export function registerLegendary() {
   });
   game.settings.register(MODULE_ID, LOGOS, { scope: "world", config: false, type: Object, default: {}, onChange: () => rerenderCards() });
   registerCardStudio({
-    preview: (item, spec, tone) => weaponPreview?.(item, spec, tone) ?? "", weapons: worldWeapons, builtin: builtinTemplate,
+    preview: (...args) => weaponPreview?.(...args), weapons: worldWeapons, builtin: builtinTemplate,
     starts: { signatures: SIGNATURE_IDS, bases: BASE_IDS, label: (kind, id) => t(kind === "signature" ? `Sig.${id}` : `Design.${id}`) },
     logos: signatureLogos, setLogos: logos => game.settings.set(MODULE_ID, LOGOS, logos), onChange: () => rerenderCards()
   });

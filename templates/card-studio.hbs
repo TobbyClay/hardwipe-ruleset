@@ -9,6 +9,7 @@
     <label class="hwc-bar-field"><span>{{localize "HARDWIPE.Studio.Start"}}</span>
       <select name="start">
         <option value="blank">{{localize "HARDWIPE.Studio.Blank"}}</option>
+        {{{frames}}}
         <optgroup label="{{localize "HARDWIPE.Studio.Signatures"}}">{{#each signatures}}<option value="{{value}}">{{label}}</option>{{/each}}</optgroup>
         <optgroup label="{{localize "HARDWIPE.Studio.Bases"}}">{{#each bases}}<option value="{{value}}">{{label}}</option>{{/each}}</optgroup>
       </select>

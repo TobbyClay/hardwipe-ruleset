@@ -1,7 +1,7 @@
 import { MODULE_ID, escapeHTML, plainActivityLabel } from "./hardwipe-state.js";
 import { CYBERWARE_SLOTS } from "./hardwipe-cyberware.js";
 import { dollHTML, relicCue, relicItemHeader } from "./hardwipe-implant-cards.js";
-import { gearBrand } from "./hardwipe-manufacturers.js";
+import { frameOptions, gearBrand, makerFrame } from "./hardwipe-manufacturers.js";
 import { renderWeaponPlate } from "./hardwipe-attacks.js";
 import { itemDistance } from "./card-readout.js";
 import { safeURL } from "./hardwipe-card-studio.js";
@@ -18,7 +18,7 @@ const ROWS = [0, 1, 2];
 function layouts(item) {
   const options = [];
   if (kagemushaPart(item)) options.push("refit");
-  if (item.type === "weapon" && item.system.activities?.some?.(a => !a.isRider && ["attack", "save"].includes(a.type))) options.push("weapon");
+  if (item.type === "weapon") options.push("weapon");
   if (item.type !== "feat") options.push("gear");
   return [...options, "perk", "medic", "maelstrom", "poster"];
 }
@@ -36,6 +36,7 @@ export function readCover(item, data = item.flags?.[MODULE_ID]?.[FLAG]) {
   return {
     schema: 1, layout: data.layout, title: str(data.title, 96), tag: str(data.tag, 42), badge: str(data.badge, 46),
     art: imagePath(art) ? art : "",
+    frame: data.layout === "weapon" && makerFrame(data.frame) ? data.frame : "",
     color: typeof data.color === "string" && /^#[a-f0-9]{6}$/i.test(data.color) ? data.color : PALETTES[data.layout] ?? "#aaf8cd",
     showDescription: data.showDescription !== false,
     active: ROWS.includes(data.active) ? data.active : -1,
@@ -108,7 +109,7 @@ function inkColor(hex) {
   return 0.2126 * light[0] + 0.7152 * light[1] + 0.0722 * light[2] > 0.179 ? "#080c0f" : "#fff";
 }
 
-function buildPlate(item, spec, doc, uid) {
+function buildPlate(item, spec, doc, uid, stage) {
   const plate = doc.createElement("div");
   plate.className = "hw-page hw-table";
   const part = kagemushaPart(item);
@@ -122,7 +123,7 @@ function buildPlate(item, spec, doc, uid) {
   } else if (spec.layout === "weapon") {
     // Manufacturer and Card Studio styles are scoped to this class. No message ID, listeners or chat actions.
     plate.classList.add("chat-message", "hardwipe-attack-message", "hardwipe-weapon-message");
-    renderWeaponPlate(plate, item, uid);
+    renderWeaponPlate(plate, item, uid, spec.frame ? { card: null, line: spec.frame, stage } : { stage });
   } else {
     const maker = gearBrand(plate, item);
     const slot = spec.layout === "gear" && item.type === "equipment" && CYBERWARE_SLOTS.find(s => s.type === item.system.type?.value);
@@ -210,6 +211,8 @@ async function editCover(app, item) {
     <div class="hw-design-fields">
       <label>${t("Layout")}<select name="layout">${options.map(id =>
         `<option value="${id}"${initial.layout === id ? " selected" : ""}>${t("Style." + id)}</option>`).join("")}</select></label>
+      ${options.includes("weapon") ? `<label class="hw-design-frame">${t("Frame")}
+        <select name="frame"><option value="">${t("UseChat")}</option>${frameOptions(initial.frame)}</select></label>` : ""}
       <div class="hw-design-custom">
         <div class="hw-design-pair">${field("title", "Title", 96, item.name)}
           <label>${t("Accent")}<input type="color" name="color" value="${initial.color}"></label></div>
@@ -239,7 +242,7 @@ async function editCover(app, item) {
   };
   const result = await foundry.applications.api.DialogV2.wait({
     window: { title: game.i18n.localize("HARDWIPE.Page.Editor") + " · " + item.name, icon: "fas fa-pen-ruler" },
-    classes: ["hardwipe-dialog", "hw-design-dialog"], position: { width: 868 }, rejectClose: false, content,
+    classes: ["hardwipe-dialog", "hw-design-dialog"], position: { width: initial.layout === "weapon" ? 710 : 868 }, rejectClose: false, content,
     render: (_, dialog) => {
       const form = dialog.element.querySelector("form");
       const preview = form.querySelector(".hw-design-preview");
@@ -247,9 +250,10 @@ async function editCover(app, item) {
         const layout = form.elements.layout.value;
         if (event?.target === form.elements.layout && PALETTES[layout]) form.elements.color.value = PALETTES[layout];
         form.querySelector(".hw-design-custom").hidden = ["refit", "weapon"].includes(layout);
+        if (form.elements.frame) form.elements.frame.closest("label").hidden = layout !== "weapon";
         form.querySelector(".hw-design-rows").hidden = layout === "refit";
         const spec = read(form);
-        if (spec) preview.replaceChildren(buildPlate(item, spec, form.ownerDocument, dialog.id));
+        if (spec) preview.replaceChildren(buildPlate(item, spec, form.ownerDocument, dialog.id, preview));
         const invalid = !form.querySelector(".hw-design-custom").hidden && !imagePath(String(form.querySelector("file-picker").value ?? "").trim());
         form.querySelector('button[data-action="apply"]').disabled = invalid;
         form.querySelector(".hw-design-custom small").textContent = game.i18n.localize("HARDWIPE.Page." + (invalid ? "ArtError" : "ImageHint"));

@@ -7,8 +7,9 @@ import {
   recordWorkflowDamage, rollCriticalDice, saveBlock, saveState, shownRarity, weaponSaveStripHTML
 } from "./hardwipe-attack-cards.js";
 import { applyCoupDeGrace, coupDeGraceFor, coupTargets } from "./hardwipe-coup.js";
-import { brandCard, itemLine, itemMaker } from "./hardwipe-manufacturers.js";
-import { bindLegendControl, dressLegendary, legendControlHTML, legendaryDesign, legendaryHeadHTML, setWeaponPreview } from "./hardwipe-legendary.js";
+import { brandCard, itemLine, itemMaker, makerFrame } from "./hardwipe-manufacturers.js";
+import { bindLegendControl, dressLegendary, legendControlHTML, legendaryDesign, legendaryHeadHTML, setWeaponPreview, serialOf } from "./hardwipe-legendary.js";
+import { studioBodyHTML } from "./hardwipe-card-studio.js";
 import { isSpellCard, renderSpellCard } from "./hardwipe-spell-cards.js";
 import { isImplantCard, renderImplantCard } from "./hardwipe-implant-cards.js";
 import { isCheckCard, renderCheckCard } from "./hardwipe-check-cards.js";
@@ -980,18 +981,29 @@ function coverSnapshot(workflow, token) {
 }
 
 /** Draw the same head on an Item without creating a ChatMessage or roll controls. */
-export function renderWeaponPlate(element, item, uid) {
-  const card = legendaryDesign(item);
-  element.innerHTML = weaponPreview(item, card);
-  styleWeaponHead(element, item, card, uid);
+export function renderWeaponPlate(element, item, uid, { card = legendaryDesign(item), tone = "attack", line = itemLine(item), stage } = {}) {
+  // Measure on entering the weapon layout, not on each keystroke.
+  if (stage && !stage.firstElementChild?.classList.contains("hardwipe-weapon-message")) {
+    const width = stage.ownerDocument.querySelector("#chat .chat-log .chat-message.hw-table > .message-content")?.clientWidth;
+    if (width) stage.closest(".application")?.style.setProperty("--hw-chat-width", `${width}px`);
+  }
+  const activities = item?.system?.activities;
+  const activity = activities?.find?.(entry => entry.type === "attack") ?? activities?.find?.(entry => entry.type === "save");
+  const view = activity?.type === "save" ? weaponSaveView(item, activity) : { tone, status: "", pending: false, verdict: "", targets: [], weapon: item?.name ?? "",
+    kind: attackKind(activity), activity: plainActivityLabel(activity?.name) };
+  element.innerHTML = weaponHeadHTML(view, item, activity, card, { surface: stage ? "editor" : "cover" });
+  styleWeaponHead(element, item, card, uid, line);
 }
 
-function styleWeaponHead(element, item, card, uid) {
-  // The weapon's legendary card, else the maker's style, else the base card (hardwipe-legendary.js, hardwipe-manufacturers.js).
+function styleWeaponHead(element, item, card, uid, line = itemLine(item)) {
+  const identified = item?.system?.identified !== false || game.user.isGM;
+  const frame = makerFrame(card ? card.card?.frame : line);
+  const maker = identified ? frame?.maker ?? (card ? "" : itemMaker(item)) : "";
   dressLegendary(element, card);
-  brandCard(element, card || (item?.system?.identified === false && !game.user.isGM) ? "" : itemMaker(item), uid, itemLine(item), item?.system?.damage?.base?.types?.has?.("bludgeoning"));
+  brandCard(element, maker, uid, frame?.line ?? line, item?.system?.damage?.base?.types?.has?.("bludgeoning"));
   // These are cosmetic indicators only. Never infer a link from the weapon model.
-  if (card && (item?.system?.identified !== false || game.user.isGM)) element.dataset.hwBrand = itemMaker(item);
+  if (card && !frame && identified) element.dataset.hwBrand = itemMaker(item);
+  element.classList.remove("hw-chrome", "hw-sightlink");
   const chrome = item?.actor?.items;
   if (element.classList.contains("hw-line-kt-hud") || element.classList.contains("hw-line-mn-lift")) {
     const enabled = chrome?.filter(implant => (implant.system?.identified !== false || game.user.isGM) && CyberwareManager.isOperational(implant)) ?? [];
@@ -1000,23 +1012,21 @@ function styleWeaponHead(element, item, card, uid) {
   }
 }
 
-/** A weapon's head with no attack behind it, for the card editors: its first attack's kind, its chips, the outcome's tone. */
-function weaponPreview(item, card, tone = "attack") {
-  const activities = item?.system?.activities;
-  const activity = activities?.find?.(entry => entry.type === "attack") ?? activities?.find?.(entry => entry.type === "save");
-  const view = activity?.type === "save" ? weaponSaveView(item, activity) : { tone, status: "", pending: false, verdict: "", targets: [], weapon: item?.name ?? "",
-    kind: attackKind(activity), activity: plainActivityLabel(activity?.name) };
-  return weaponHeadHTML(view, item, activity, card, { preview: true });
-}
-setWeaponPreview(weaponPreview);
+// Use the same scoped CSS and DOM decorations as an item sheet without touching a ChatMessage.
+setWeaponPreview((stage, item, card, tone, line) => {
+  const plate = stage.ownerDocument.createElement("div");
+  plate.className = "chat-message hardwipe-attack-message hardwipe-weapon-message";
+  renderWeaponPlate(plate, item, stage.closest(".application")?.id ?? "preview", { card, tone, line, stage });
+  stage.replaceChildren(plate);
+});
 
 /**
  * Weapon banner: type and rarity (not an unidentified weapon's rarity, for players), the name as the title,
  * attack type, property chips, verdict, targets, description.
- * With a legendary card the same parts go into that card's head. A preview (the GM's card editor) leaves out the
- * result, the description and the crown.
+ * A preview omits the result and description. Editors reserve the GM crown's space with an inert icon.
  */
-function weaponHeadHTML(view, item, activity, card = null, { preview = false, message = null, saves = null } = {}) {
+function weaponHeadHTML(view, item, activity, card = null, { surface = "chat", message = null, saves = null } = {}) {
+  const preview = surface !== "chat";
   const typeLabel = item?.system?.type?.label || (item ? game.i18n.localize(CONFIG.Item.typeLabels?.[item.type] ?? item.type) : "");
   const rarity = shownRarity(item, { isGM: game.user.isGM });
   const rarityLabel = rarity ? game.i18n.localize(CONFIG.DND5E.itemRarity?.[rarity] ?? rarity) : "";
@@ -1030,15 +1040,19 @@ function weaponHeadHTML(view, item, activity, card = null, { preview = false, me
     targets: preview ? "" : view.isSave ? '<div class="hardwipe-gear-saves"></div>' : targetsHTML(view),
     brief: preview ? "" : briefHTML(item, activity),
     meta: !preview && view.application === "gm" ? `<div class="hardwipe-chat-meta">${escapeHTML(game.i18n.localize("HARDWIPE.Attack.AppliedByGM"))}</div>` : "",
-    control: preview ? "" : legendControlHTML(item)
+    control: surface === "cover" ? "" : legendControlHTML(item, { preview })
   };
-  if (card) return legendaryHeadHTML(card, parts, item);
+  const frame = makerFrame(card?.card?.frame);
+  if (card && !frame) return legendaryHeadHTML(card, parts, item);
   const rarityClass = rarityClasses(item);
+  const title = `<div class="hardwipe-title-row">${rarityClass ? `<span class="hardwipe-gem ${rarityClass}"></span>` : ""}<div class="hardwipe-chat-title hardwipe-item-title ${rarityClass}" data-text="${parts.name}">${parts.name}</div></div>`;
+  const face = frame ? studioBodyHTML(card.card, {
+    ...parts, title, maker: escapeHTML(frame.maker), img: escapeHTML(item?.img), logo: escapeHTML(card.logo), serial: serialOf(item?.uuid)
+  }) : title + (item?.img ? `<figure class="hardwipe-attack-kind-row hw-item-image"><img src="${escapeHTML(item.img)}" alt="" draggable="false"></figure>` : "");
   return `<div class="hardwipe-attack-head hardwipe-weapon-head is-${view.tone}">
     <div class="hardwipe-attack-namebar"><span class="hardwipe-attack-type">${[parts.type, parts.rarity].filter(Boolean).join(" · ")}</span>
       <span class="hardwipe-attack-status">${parts.status}</span>${parts.control}</div>
-    <div class="hardwipe-title-row">${rarityClass ? `<span class="hardwipe-gem ${rarityClass}"></span>` : ""}<div class="hardwipe-chat-title hardwipe-item-title ${rarityClass}" data-text="${parts.name}">${parts.name}</div></div>
-    ${item?.img ? `<figure class="hardwipe-attack-kind-row hw-item-image"><img src="${escapeHTML(item.img)}" alt="" draggable="false"></figure>` : ""}
+    ${face}
     ${parts.kind}
     ${parts.props}
     ${parts.verdict}
