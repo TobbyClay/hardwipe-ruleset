@@ -1,0 +1,56 @@
+{
+  "_id": "LUs6doh2QpO5p0kn",
+  "name": "Sponsored",
+  "type": "feat",
+  "img": "icons/svg/mystery-man.svg",
+  "folder": "8MZVT9wgcE0KT859",
+  "sort": 400000,
+  "system": {
+    "description": {
+      "value": "<p>Pick a manufacturer. At the start of each mission they send you one of their weapons or Chips to field-test, the GM's pick, and it goes back afterwards. They replace anything of theirs you break. Your kills are their advertising, so they notice when you use someone else's gun.</p>",
+      "chat": ""
+    },
+    "identifier": "sponsored",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Notoriety KNOWN",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Street"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!LUs6doh2QpO5p0kn"
+}

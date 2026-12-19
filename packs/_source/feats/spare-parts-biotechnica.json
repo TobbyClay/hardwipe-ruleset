@@ -1,0 +1,56 @@
+{
+  "_id": "BGYWmVH4Z9aCngQB",
+  "name": "Spare Parts (Biotechnica)",
+  "type": "feat",
+  "img": "icons/svg/cowled.svg",
+  "folder": "MhYdSt0Ga03zF0j1",
+  "sort": 1300000,
+  "system": {
+    "description": {
+      "value": "<p>One of your limbs is grown, not built. Once per Long Rest, when a hit would put you Down, it takes the limb instead and you stay up at 1 HP. Biotechnica grows you a new one in a week and adds it to your payment plan.</p>",
+      "chat": ""
+    },
+    "identifier": "spare-parts-biotechnica",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "a Biotechnica patient",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Gangs and corps"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!BGYWmVH4Z9aCngQB"
+}

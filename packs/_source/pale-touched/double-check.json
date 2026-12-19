@@ -1,0 +1,56 @@
+{
+  "_id": "sZDC3Aj7wAxh3jqP",
+  "name": "Double Check",
+  "type": "feat",
+  "img": "icons/svg/sword.svg",
+  "folder": "bHVS7p1RNHO5wvlj",
+  "sort": 600000,
+  "system": {
+    "description": {
+      "value": "<p>When you spend Edge on a Reroll, roll two new dice instead of one and take any of the three results.</p><section class=\"secret\" id=\"secret-iN6bG0yKfpSQlk3N\"><p><strong>Tell.</strong> Your chrome ticks and stutters for a second while it runs the numbers.</p></section>",
+      "chat": ""
+    },
+    "identifier": "double-check",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Combat"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!sZDC3Aj7wAxh3jqP"
+}

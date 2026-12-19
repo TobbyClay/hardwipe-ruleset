@@ -1,0 +1,56 @@
+{
+  "_id": "y5xurLczWAZH2vpt",
+  "name": "Parting Shot",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "folder": "NGsPl3W3Q9YhHhcF",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>When you go Down, make one weapon attack before you drop. If it drops the enemy that put you down, you stay on your feet at 1 HP. You take the Strike either way.</p>",
+      "chat": ""
+    },
+    "identifier": "parting-shot",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Downed, Strikes and shields"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!y5xurLczWAZH2vpt"
+}

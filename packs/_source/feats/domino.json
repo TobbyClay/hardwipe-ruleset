@@ -1,0 +1,57 @@
+{
+  "_id": "w6vQkDzAArkuKN6m",
+  "name": "Domino",
+  "type": "feat",
+  "img": "icons/svg/fire.svg",
+  "folder": "bDqrtiMwBAHbHaGc",
+  "sort": 200000,
+  "system": {
+    "description": {
+      "value": "<p>When your Coup de Grace kills a mook, make one attack against another mook within 5 feet of it. If that one is surprised, it's another Coup de Grace, and you keep going until an attack misses or you run out of mooks.</p><p>Nobody you drop this way gets a sound out, and the mooks left standing can't raise an alarm until the end of your next turn.</p>",
+      "chat": ""
+    },
+    "identifier": "domino",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Heat and the job",
+        "balancePass": "Rebalanced 19 Dec"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!w6vQkDzAArkuKN6m"
+}

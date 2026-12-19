@@ -1,0 +1,56 @@
+{
+  "_id": "bLOQhgMJXxU5xcMe",
+  "name": "Blind Fire",
+  "type": "feat",
+  "img": "icons/svg/sword.svg",
+  "folder": "bHVS7p1RNHO5wvlj",
+  "sort": 800000,
+  "system": {
+    "description": {
+      "value": "<p>Your chrome hears other chrome. You don't have disadvantage on attacks against creatures you can't see, as long as they have installed cyberware and are within 30 feet.</p><section class=\"secret\" id=\"secret-0ra2LizUukUSMO2a\"><p><strong>Tell.</strong> You aim at walls and track things nobody else can see.</p></section>",
+      "chat": ""
+    },
+    "identifier": "blind-fire",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Combat"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!bLOQhgMJXxU5xcMe"
+}

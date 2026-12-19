@@ -1,0 +1,56 @@
+{
+  "_id": "hGFreqTEdqM1aMCB",
+  "name": "Nobody Touches Them (The Mox)",
+  "type": "feat",
+  "img": "icons/svg/cowled.svg",
+  "folder": "MhYdSt0Ga03zF0j1",
+  "sort": 600000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ REACTION ]</code> When a creature within 5 feet of you attacks someone other than you, make one melee attack against it. On a hit it is knocked prone and drops what it's holding.</p>",
+      "chat": ""
+    },
+    "identifier": "nobody-touches-them-the-mox",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Mox standing",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Gangs and corps"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!hGFreqTEdqM1aMCB"
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "SMhFKFfuEYwLQ2kb",
+  "name": "Juice (Animals)",
+  "type": "feat",
+  "img": "icons/svg/cowled.svg",
+  "folder": "MhYdSt0Ga03zF0j1",
+  "sort": 500000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ BONUS ]</code> Once per Short Rest, juice up. For 1 minute you add your PB to melee damage, have advantage on Strength checks and saves, and gain temporary HP equal to your level.</p>",
+      "chat": ""
+    },
+    "identifier": "juice-animals",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Animals standing, no installed cyberware",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Gangs and corps"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!SMhFKFfuEYwLQ2kb"
+}

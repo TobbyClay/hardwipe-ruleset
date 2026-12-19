@@ -1,0 +1,56 @@
+{
+  "_id": "PbPoawoqrGlvtnCh",
+  "name": "Cold Boot",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "folder": "P0ajjKQ7RNIx5CZP",
+  "sort": 600000,
+  "system": {
+    "description": {
+      "value": "<p>When you stop being Downed, you stand up for free and gain temporary HP equal to your level + PB.</p><section class=\"secret\" id=\"secret-HsZZfWrTyr17A32R\"><p><strong>Tell.</strong> Your chrome stands up first and drags the rest of you with it.</p></section>",
+      "chat": ""
+    },
+    "identifier": "cold-boot",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Survival"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!PbPoawoqrGlvtnCh"
+}

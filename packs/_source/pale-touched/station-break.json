@@ -1,0 +1,56 @@
+{
+  "_id": "zG8GdXR6XZDUGZ8e",
+  "name": "Station Break",
+  "type": "feat",
+  "img": "icons/svg/eye.svg",
+  "folder": "lrmzo9EPVR7n4rPh",
+  "sort": 300000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ ACTION ]</code> Once per Long Rest, talk for up to 30 seconds. Every radio and phone speaker within a city block plays your voice. What you say is up to you: a warning, a lie, a countdown.</p><section class=\"secret\" id=\"secret-mpf3ZTUdoEwLZn2v\"><p><strong>Tell.</strong> A second voice under yours says the same words half a second late.</p></section>",
+      "chat": ""
+    },
+    "identifier": "station-break",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "The city answers"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!zG8GdXR6XZDUGZ8e"
+}

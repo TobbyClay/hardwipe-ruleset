@@ -1,0 +1,56 @@
+{
+  "_id": "GPGiwFFXM6eeTJqD",
+  "name": "Dead Driver",
+  "type": "feat",
+  "img": "icons/svg/eye.svg",
+  "folder": "lrmzo9EPVR7n4rPh",
+  "sort": 500000,
+  "system": {
+    "description": {
+      "value": "<p>Touch a vehicle and it starts, key or no key.</p><p><code>[ BONUS ]</code> While you are inside it or holding on, tell it where to go. It drives itself this turn, so your hands stay free.</p><section class=\"secret\" id=\"secret-dvuPr0s9mKg7Jvcd\"><p><strong>Tell.</strong> Its radio finds a station that went off the air in 2020.</p></section>",
+      "chat": ""
+    },
+    "identifier": "dead-driver",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "The city answers"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!GPGiwFFXM6eeTJqD"
+}

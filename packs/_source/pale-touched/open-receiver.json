@@ -1,0 +1,56 @@
+{
+  "_id": "gLvEvj11HnpcLAU5",
+  "name": "Open Receiver",
+  "type": "feat",
+  "img": "icons/svg/invisible.svg",
+  "folder": "u7CDHE3qCQnSOpfj",
+  "sort": 400000,
+  "system": {
+    "description": {
+      "value": "<p>Your chrome picks up radio without a handset. You pick up unencrypted radio and phone traffic within 60 feet, and you know roughly which direction each signal comes from. This is exactly what the deaf chrome law was written to stop. Past the Pale fence there is no traffic, so anything you hear in there isn't radio.</p><section class=\"secret\" id=\"secret-lKblMLxlLp2ig1Uq\"><p><strong>Tell.</strong> You sometimes answer people who weren't talking to you.</p></section>",
+      "chat": ""
+    },
+    "identifier": "open-receiver",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Infiltration and Heat"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!gLvEvj11HnpcLAU5"
+}

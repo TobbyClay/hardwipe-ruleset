@@ -1,0 +1,56 @@
+{
+  "_id": "DH9SDENIrF8L2QDq",
+  "name": "Family Road (Aldecaldos)",
+  "type": "feat",
+  "img": "icons/svg/cowled.svg",
+  "folder": "MhYdSt0Ga03zF0j1",
+  "sort": 900000,
+  "system": {
+    "description": {
+      "value": "<p>Once per session, you and your crew get in or out of Night City unseen, past every checkpoint. You can also keep any pre-Hardwipe vehicle running with a toolbox and an afternoon.</p>",
+      "chat": ""
+    },
+    "identifier": "family-road-aldecaldos",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Aldecaldos standing",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Gangs and corps"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!DH9SDENIrF8L2QDq"
+}

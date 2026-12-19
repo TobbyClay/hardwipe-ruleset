@@ -1,0 +1,56 @@
+{
+  "_id": "T2H3nGv8wxTdn5Gl",
+  "name": "Translator",
+  "type": "feat",
+  "img": "icons/svg/mystery-man.svg",
+  "folder": "r1sGVWoPgsRRcqcq",
+  "sort": 200000,
+  "system": {
+    "description": {
+      "value": "<p>The passenger translates through your chrome, so you understand any human language, spoken or written. To speak one you don't know, you repeat what it feeds you, and native speakers hear that something is off.</p><section class=\"secret\" id=\"secret-WAndvjY1VQ6UZDVM\"><p><strong>Tell.</strong> You speak it with a dead accent, the way it sounded in 2020.</p></section>",
+      "chat": ""
+    },
+    "identifier": "translator",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Roleplay and social"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!T2H3nGv8wxTdn5Gl"
+}

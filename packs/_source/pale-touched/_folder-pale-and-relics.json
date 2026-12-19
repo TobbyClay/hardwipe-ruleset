@@ -1,0 +1,17 @@
+{
+  "_id": "3qdaVYtmM9Lbe6xF",
+  "name": "Pale and relics",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 500000,
+  "color": null,
+  "description": "The passenger speaks the same language as everything else in the Pale. These feats matter most past the fence and around relics.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!3qdaVYtmM9Lbe6xF"
+}

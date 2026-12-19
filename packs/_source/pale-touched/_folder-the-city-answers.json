@@ -1,0 +1,17 @@
+{
+  "_id": "lrmzo9EPVR7n4rPh",
+  "name": "The city answers",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 600000,
+  "color": null,
+  "description": "The Pale follows wires, towers and signals, and so does your passenger. These feats are Night City's own systems doing you favors they shouldn't.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!lrmzo9EPVR7n4rPh"
+}

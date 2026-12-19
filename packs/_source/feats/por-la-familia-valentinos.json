@@ -1,0 +1,56 @@
+{
+  "_id": "eKX98CEYqaQDBBA1",
+  "name": "Por la Familia (Valentinos)",
+  "type": "feat",
+  "img": "icons/svg/cowled.svg",
+  "folder": "MhYdSt0Ga03zF0j1",
+  "sort": 300000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ REACTION ]</code> When an ally you can see goes Down, move up to your speed toward whoever dropped them and make one attack against that creature.</p>",
+      "chat": ""
+    },
+    "identifier": "por-la-familia-valentinos",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Valentinos standing",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Gangs and corps"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!eKX98CEYqaQDBBA1"
+}

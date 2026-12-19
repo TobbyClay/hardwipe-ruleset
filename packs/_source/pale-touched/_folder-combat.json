@@ -1,0 +1,17 @@
+{
+  "_id": "bHVS7p1RNHO5wvlj",
+  "name": "Combat",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 100000,
+  "color": null,
+  "description": "The passenger runs your chrome faster than you can, with the safety limits deleted. These feats are what happens when it helps in a fight.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!bHVS7p1RNHO5wvlj"
+}

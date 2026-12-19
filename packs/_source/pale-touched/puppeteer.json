@@ -1,0 +1,56 @@
+{
+  "_id": "nO30ZXHPjo4GQBFs",
+  "name": "Puppeteer",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "folder": "zoVLGr1pH6RBkHI6",
+  "sort": 300000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ ACTION ]</code> Once per Long Rest, take over one chrome zombie mook within 30 feet for 1 minute. It acts on your turn and does what you tell it. When the minute ends, it adds you to its loop.</p><section class=\"secret\" id=\"secret-o8BvvgjAenSfefxq\"><p><strong>Tell.</strong> It moves like you, with your walk and your tics in its body.</p></section>",
+      "chat": ""
+    },
+    "identifier": "puppeteer",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "IFF Handshake or Overwrite, and three other Pale Touched feats",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Deep"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!nO30ZXHPjo4GQBFs"
+}

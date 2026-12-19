@@ -1,0 +1,57 @@
+{
+  "_id": "iACYpU4dIWRidpBT",
+  "name": "Share the Wealth",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "folder": "vbVHC1gsNCztB6uH",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>[ FREE ] Hand your Edge to an ally you can see, at any time, even outside your turn.</p>",
+      "chat": ""
+    },
+    "identifier": "share-the-wealth",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Edge",
+        "balancePass": "Rebalanced 19 Dec"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!iACYpU4dIWRidpBT"
+}

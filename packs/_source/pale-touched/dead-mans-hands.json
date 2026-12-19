@@ -1,0 +1,56 @@
+{
+  "_id": "5xsuf23f3VahSLce",
+  "name": "Dead Man's Hands",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "folder": "P0ajjKQ7RNIx5CZP",
+  "sort": 500000,
+  "system": {
+    "description": {
+      "value": "<p>While Downed, your chrome keeps working without you. On your turn, a leg slot lets you move half your speed, or an arm slot lets you make one weapon attack. You choose, but you're barely there for it.</p><section class=\"secret\" id=\"secret-HyqL4EhUBZmXcz6Y\"><p><strong>Tell.</strong> Your body is limp and the chrome isn't.</p></section>",
+      "chat": ""
+    },
+    "identifier": "dead-mans-hands",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "a cyberware arm or leg slot",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Survival"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!5xsuf23f3VahSLce"
+}

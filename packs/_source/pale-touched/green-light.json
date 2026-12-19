@@ -1,0 +1,56 @@
+{
+  "_id": "abrVTagCQgc0P9dd",
+  "name": "Green Light",
+  "type": "feat",
+  "img": "icons/svg/eye.svg",
+  "folder": "lrmzo9EPVR7n4rPh",
+  "sort": 400000,
+  "system": {
+    "description": {
+      "value": "<p>Once per scene, the city clears one thing out of your way: a light changes, a gate lifts, an elevator is already waiting, a turnstile lets you through. You automatically pass one check to get past something automatic and public. Locks built to keep people out still need opening.</p><section class=\"secret\" id=\"secret-yVaQ0itpKrbk8aMZ\"><p><strong>Tell.</strong> Every signal on the block flips to the same wrong green at once.</p></section>",
+      "chat": ""
+    },
+    "identifier": "green-light",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "The city answers"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!abrVTagCQgc0P9dd"
+}

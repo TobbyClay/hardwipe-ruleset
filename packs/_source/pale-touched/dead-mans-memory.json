@@ -1,0 +1,56 @@
+{
+  "_id": "r1ntp2YfgE1bwFLU",
+  "name": "Dead Man's Memory",
+  "type": "feat",
+  "img": "icons/svg/mystery-man.svg",
+  "folder": "r1sGVWoPgsRRcqcq",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>The fragment was in someone else's chrome when the Hardwipe hit, and it kept what they knew. Gain one skill or tool proficiency you never trained. Once per session, ask the GM one question about pre-Hardwipe Night City: a place, a person, a corporate procedure. You remember it as if you had been there.</p><section class=\"secret\" id=\"secret-4JarCM5izVli0XT9\"><p><strong>Tell.</strong> Your chrome has someone else's habits, like a signature that isn't yours or a grip you never learned.</p></section>",
+      "chat": ""
+    },
+    "identifier": "dead-mans-memory",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Roleplay and social"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!r1ntp2YfgE1bwFLU"
+}

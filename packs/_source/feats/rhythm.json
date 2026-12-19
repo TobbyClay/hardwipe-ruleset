@@ -1,0 +1,57 @@
+{
+  "_id": "2oAfEswywG2EG1S7",
+  "name": "Rhythm",
+  "type": "feat",
+  "img": "icons/svg/sword.svg",
+  "folder": "c8TJy53R1fDKtdmY",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>When you hit the same target with two melee attacks in one turn, your next melee attack against it before the end of your next turn is a critical hit if it beats its AC by 5 or more.</p>",
+      "chat": ""
+    },
+    "identifier": "rhythm",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Melee and ranged",
+        "balancePass": "Rebalanced 19 Dec"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!2oAfEswywG2EG1S7"
+}

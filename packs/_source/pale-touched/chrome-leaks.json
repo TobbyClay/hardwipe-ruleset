@@ -1,0 +1,56 @@
+{
+  "_id": "xFVvnf4WUmRuRyWi",
+  "name": "Chrome Leaks",
+  "type": "feat",
+  "img": "icons/svg/mystery-man.svg",
+  "folder": "r1sGVWoPgsRRcqcq",
+  "sort": 500000,
+  "system": {
+    "description": {
+      "value": "<p>You have advantage on Vibes checks against anyone with installed cyberware. Their chrome gives them away before their face does. Against someone with no chrome at all, you get nothing.</p><section class=\"secret\" id=\"secret-UUrQyfSUHfJqEQUv\"><p><strong>Tell.</strong> You watch people's hands and joints when they talk, never their faces.</p></section>",
+      "chat": ""
+    },
+    "identifier": "chrome-leaks",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Roleplay and social"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!xFVvnf4WUmRuRyWi"
+}

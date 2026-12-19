@@ -1,0 +1,56 @@
+{
+  "_id": "BaIhvNAw0QGDIVRM",
+  "name": "Stray",
+  "type": "feat",
+  "img": "icons/svg/eye.svg",
+  "folder": "lrmzo9EPVR7n4rPh",
+  "sort": 600000,
+  "system": {
+    "description": {
+      "value": "<p>Once per mission, when a drone or security bot within 30 feet spots you, it adopts you instead of reporting. No Heat is burned for that sighting. It follows you and obeys simple orders until the scene ends, then goes back to its route with no record of you.</p><section class=\"secret\" id=\"secret-mEusoIJCEvCw90gw\"><p><strong>Tell.</strong> Its status light turns Pale green and it follows a little too close.</p></section>",
+      "chat": ""
+    },
+    "identifier": "stray",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "The city answers"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!BaIhvNAw0QGDIVRM"
+}

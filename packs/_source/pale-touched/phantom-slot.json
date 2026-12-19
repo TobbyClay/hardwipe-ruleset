@@ -1,0 +1,56 @@
+{
+  "_id": "7fWSVjJ7bJEXZkpd",
+  "name": "Phantom Slot",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "folder": "dt1J5CWPcFpx5G8W",
+  "sort": 300000,
+  "system": {
+    "description": {
+      "value": "<p>The passenger emulates hardware you never installed. Choose one cyberware slot when you take this feat. You count as having it installed for the prerequisites of any feat, with no hardware and no surgery. Nothing physical is there, so it can't take a Chip and it can't be detached.</p><section class=\"secret\" id=\"secret-0EOsXSBU8WEtBFCT\"><p><strong>Tell.</strong> You flex and scratch a part that isn't there, and a medical scan shows its outline in green.</p></section>",
+      "chat": ""
+    },
+    "identifier": "phantom-slot",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Borrowed chrome"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!7fWSVjJ7bJEXZkpd"
+}

@@ -1,0 +1,17 @@
+{
+  "_id": "3BgEmGnPkdtGyiR0",
+  "name": "Chips and cyberware",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 700000,
+  "color": null,
+  "description": "A Chip is what the gear does. These feats are what you do with the gear, or what a filled slot lets you get away with.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!3BgEmGnPkdtGyiR0"
+}

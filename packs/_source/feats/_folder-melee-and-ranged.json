@@ -1,0 +1,17 @@
+{
+  "_id": "c8TJy53R1fDKtdmY",
+  "name": "Melee and ranged",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 500000,
+  "color": null,
+  "description": "Melee has the Rule of 10 and ranged has Volley. These feats push both.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!c8TJy53R1fDKtdmY"
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "dOhDyDloXX9EWHYO",
+  "name": "IFF Handshake",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "folder": "3qdaVYtmM9Lbe6xF",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>Chrome zombies read you as one of theirs. They ignore you until you harm one of them, and then the feat is off for the scene. Your crew is not covered.</p><section class=\"secret\" id=\"secret-QWbN7KUPo4vS4KdW\"><p><strong>Tell.</strong> They turn to look at you, hold for a second, and go back to their loop.</p></section>",
+      "chat": ""
+    },
+    "identifier": "iff-handshake",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Pale and relics"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!dOhDyDloXX9EWHYO"
+}

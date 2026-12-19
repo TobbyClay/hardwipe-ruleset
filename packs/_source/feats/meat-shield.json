@@ -1,0 +1,56 @@
+{
+  "_id": "yuRkpD048lxgHjQB",
+  "name": "Meat Shield",
+  "type": "feat",
+  "img": "icons/svg/target.svg",
+  "folder": "z4PC0GjBUCbaVs8u",
+  "sort": 300000,
+  "system": {
+    "description": {
+      "value": "<p>While you have a creature grappled, it is your cover. You have three-quarters cover against ranged attacks, and a ranged attack that misses you by 5 or less hits the creature you're holding instead.</p>",
+      "chat": ""
+    },
+    "identifier": "meat-shield",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Walls and cover"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!yuRkpD048lxgHjQB"
+}

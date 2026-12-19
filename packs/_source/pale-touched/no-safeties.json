@@ -1,0 +1,56 @@
+{
+  "_id": "nFKhnpJJ7GXAEmgG",
+  "name": "No Safeties",
+  "type": "feat",
+  "img": "icons/svg/sword.svg",
+  "folder": "bHVS7p1RNHO5wvlj",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ FREE ]</code> Once per Short Rest, use an ability from your installed cyberware or one of its Chips that is spent or on cooldown.</p><section class=\"secret\" id=\"secret-KbDLB27KbC55RDsL\"><p><strong>Tell.</strong> The chrome runs hot enough to smell, and green shows in its seams.</p></section>",
+      "chat": ""
+    },
+    "identifier": "no-safeties",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "any installed cyberware",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Combat"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!nFKhnpJJ7GXAEmgG"
+}

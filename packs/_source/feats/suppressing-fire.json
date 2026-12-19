@@ -1,0 +1,56 @@
+{
+  "_id": "3B8GFSB5iWShGZJ5",
+  "name": "Suppressing Fire",
+  "type": "feat",
+  "img": "icons/svg/sword.svg",
+  "folder": "c8TJy53R1fDKtdmY",
+  "sort": 300000,
+  "system": {
+    "description": {
+      "value": "<p>Your Volley can be a 30-foot line or a 15-foot cone instead of a 10-foot radius, and you choose which creatures in it you shoot at.</p><p>Any creature your Volley misses is pinned. Its speed is 0 and it can't take reactions until the start of your next turn. Every wall section in the area takes the Volley's damage once, the way an area blast set to Normal does.</p>",
+      "chat": ""
+    },
+    "identifier": "suppressing-fire",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Melee and ranged"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!3B8GFSB5iWShGZJ5"
+}

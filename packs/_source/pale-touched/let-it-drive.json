@@ -1,0 +1,56 @@
+{
+  "_id": "VFr7ShWPGRFJC2n0",
+  "name": "Let It Drive",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "folder": "zoVLGr1pH6RBkHI6",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ FREE ]</code> Once per Long Rest, on your turn, hand your chrome over. Take one extra action, and you can't be Frightened or Puppeted until your next turn. Afterwards the GM tells you one thing it looked at that you didn't.</p><section class=\"secret\" id=\"secret-CoxaGlGidYxkjAKt\"><p><strong>Tell.</strong> For that one action your chrome moves on its own and you are along for the ride, and your crew can see it.</p></section>",
+      "chat": ""
+    },
+    "identifier": "let-it-drive",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "two other Pale Touched feats",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Deep"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!VFr7ShWPGRFJC2n0"
+}

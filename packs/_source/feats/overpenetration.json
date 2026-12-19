@@ -1,0 +1,56 @@
+{
+  "_id": "z4FhIkOyuj9y1BMX",
+  "name": "Overpenetration",
+  "type": "feat",
+  "img": "icons/svg/target.svg",
+  "folder": "z4PC0GjBUCbaVs8u",
+  "sort": 200000,
+  "system": {
+    "description": {
+      "value": "<p>Excess damage normally stops at the wall. Yours doesn't. When your attack breaches a wall section, the damage left over hits one creature within 5 feet behind it. You can take that shot blind, aiming at the wall where you think they're standing.</p>",
+      "chat": ""
+    },
+    "identifier": "overpenetration",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Level 4",
+    "prerequisites": {
+      "level": 4,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Walls and cover"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!z4FhIkOyuj9y1BMX"
+}

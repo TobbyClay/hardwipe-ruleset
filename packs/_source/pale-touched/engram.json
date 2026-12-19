@@ -1,0 +1,56 @@
+{
+  "_id": "BFIbBNSaK9DZSkAn",
+  "name": "Engram",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "folder": "zoVLGr1pH6RBkHI6",
+  "sort": 500000,
+  "system": {
+    "description": {
+      "value": "<p>If you die, the passenger keeps a copy in your chrome. As long as your crew holds on to one piece of it, once per session they can reach you, or you can reach them: a phone rings, a radio speaks, a screen starts typing. You remember everything up to your death and you can talk, but you can't touch the world.</p><section class=\"secret\" id=\"secret-7w1CJUBpACt55EIp\"><p><strong>Tell.</strong> The caller ID is your name and the date you died.</p></section>",
+      "chat": ""
+    },
+    "identifier": "engram",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "three other Pale Touched feats",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Deep"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!BFIbBNSaK9DZSkAn"
+}

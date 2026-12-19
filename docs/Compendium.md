@@ -2,7 +2,53 @@
 
 [← Overview](../README.md) · [Cyberware](Cyberware.md) · [GM guide](GM.md)
 
-The **Hardwipe** folder holds five packs. Players can browse **Hardwipe Cyberware**, **Hardwipe · Tier 0 Chrome** and **Hardwipe Weapons**. **Hardwipe NPCs** and **Hardwipe · Kagemusha** are for the GM.
+The **Hardwipe** folder holds seven packs. Players can browse **Hardwipe · Feats**, **Hardwipe Cyberware**, **Hardwipe · Tier 0 Chrome** and **Hardwipe Weapons**. **Hardwipe · Pale Touched**, **Hardwipe NPCs** and **Hardwipe · Kagemusha** are for the GM.
+
+## Feats
+
+**Hardwipe · Feats** holds the 50 General feats, one folder per subject. Each feat is rules text only: the gate is in the Requirements field, and a Level gate also sets the level prerequisite. Nothing is automated yet. Feats marked ✎ carry the wording from the 19 December balance pass.
+
+**Heat and the job** (5): The Plan, Domino ✎, Go Loud, Now It's a Party, Nobody Leaves ✎
+
+**Edge** (4): Share the Wealth ✎, Bodycount, Not Today, Bad Luck Charm
+
+**Initiative** (2): Shot First, Home Turf ✎
+
+**Downed, Strikes and shields** (4): Parting Shot, Borrowed Time, Break It on Them, Meatball Surgery ✎
+
+**Melee and ranged** (3): Rhythm ✎, Take the Arm ✎, Suppressing Fire
+
+**Walls and cover** (3): Breacher, Overpenetration, Meat Shield
+
+**Chips and cyberware** (6): Gunsmith, Iconic ✎, Forearm Block, Death From Above ✎, Heavy Metal, All Natural ✎
+
+**Quickhacks** (3): Daisy Chain, Hardline ✎, Kill Switch
+
+**Street** (5): Wrong Address, On the Air, Fan Club, Sponsored, They've Heard of You
+
+**Gangs and corps** (15): Salvage Rite (Maelstrom), First Cut (Tyger Claws) ✎, Por la Familia (Valentinos), Fire and Maneuver (6th Street), Juice (Animals), Nobody Touches Them (The Mox), Calling Card (Bozos), Road Kill (Wraiths), Family Road (Aldecaldos), Hold the Line (Militech), Card Carrier (Trauma Team), Test Subject (Zetatech), Spare Parts (Biotechnica), City Works (Night Corp), Accelerant (Petrochem)
+
+## Pale Touched
+
+**Hardwipe · Pale Touched** holds the 60 Pale Touched feats and is hidden from players, so the GM hands them out. Each feat's **Tell** is a secret block in its description. Open the pack's ownership to players if you want them to browse it.
+
+**Combat** (8): No Safeties, First Frame, Target Lock, Second Trigger, Kill Routine, Double Check, Overwrite, Blind Fire
+
+**Survival** (7): Already Occupied, Flat Affect ✎, Reroute, Night Shift ✎, Dead Man's Hands, Cold Boot, It Wants You Alive
+
+**Infiltration and Heat** (7): Ghost in the Feed, Null Reading, Old Credentials, Open Receiver, Borrowed Eyes, Freeze Frame, Runs Hot
+
+**Roleplay and social** (8): Dead Man's Memory, Translator, Co-Pilot, Sleep Talker, Chrome Leaks, Flat Signal, Let It Show, Congregation
+
+**Pale and relics** (6): IFF Handshake, Loop Reader, Chrome Sense, Stock Check, Wake Up, Homing
+
+**The city answers** (9): Party Line, Pocket Pale, Station Break, Green Light, Dead Driver, Stray, Cached, Legally Dead, Platinum Ghost
+
+**Borrowed chrome** (5): Loose Hand, Loaner, Phantom Slot, House Ripper, Stuck Record
+
+**The dead** (3): Last Ten Seconds, Stash Memory, Other Half
+
+**Deep** (7): Let It Drive, Chorus, Puppeteer, Exit Wound, Engram, Listener, Not Finished With You
 
 ## Cyberware
 

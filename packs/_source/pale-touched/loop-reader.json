@@ -1,0 +1,56 @@
+{
+  "_id": "PLgm6S75GDZ8ULt0",
+  "name": "Loop Reader",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "folder": "3qdaVYtmM9Lbe6xF",
+  "sort": 200000,
+  "system": {
+    "description": {
+      "value": "<ul><li><code>[ ACTION ]</code> Touch a relic or a chrome zombie and see its loop: the last routine its owner was running.</li><li><code>[ BONUS ]</code> Pick a chrome zombie you can see. Until your next turn it has disadvantage on attacks against you, and one ally you call it out to has advantage on their next attack against it.</li></ul><section class=\"secret\" id=\"secret-xsIbAqHedIG1k95n\"><p><strong>Tell.</strong> Your chrome copies a piece of the loop while you read it.</p></section>",
+      "chat": ""
+    },
+    "identifier": "loop-reader",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Pale and relics"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!PLgm6S75GDZ8ULt0"
+}

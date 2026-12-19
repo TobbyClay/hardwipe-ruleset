@@ -1,0 +1,56 @@
+{
+  "_id": "tXp3dADFYceTBbZ1",
+  "name": "Calling Card (Bozos)",
+  "type": "feat",
+  "img": "icons/svg/cowled.svg",
+  "folder": "MhYdSt0Ga03zF0j1",
+  "sort": 700000,
+  "system": {
+    "description": {
+      "value": "<p>Once per mission, when the crew marks Heat for something loud or messy, leave a Bozo calling card. The point isn't marked, and security spends the night looking for clowns.</p>",
+      "chat": ""
+    },
+    "identifier": "calling-card-bozos",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Bozos standing",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Gangs and corps"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!tXp3dADFYceTBbZ1"
+}

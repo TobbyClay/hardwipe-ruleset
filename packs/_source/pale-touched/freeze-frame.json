@@ -1,0 +1,56 @@
+{
+  "_id": "fCUtOWEAY78qAKHa",
+  "name": "Freeze Frame",
+  "type": "feat",
+  "img": "icons/svg/invisible.svg",
+  "folder": "u7CDHE3qCQnSOpfj",
+  "sort": 600000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ REACTION ]</code> Once per mission, when a creature with installed cyberware within 30 feet would spot you or raise the alarm, the passenger locks it up. It is surprised until the end of its next turn. If it's a mook, that is your Coup de Grace window, and Coup de Grace keeps its own rules.</p><section class=\"secret\" id=\"secret-8uwb1TF72SMU2hpu\"><p><strong>Tell.</strong> The target stops mid-step with green in its seams, then finishes the step.</p></section>",
+      "chat": ""
+    },
+    "identifier": "freeze-frame",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Infiltration and Heat"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!fCUtOWEAY78qAKHa"
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "7zGFxxY8VSmPRklt",
+  "name": "Stock Check",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "folder": "3qdaVYtmM9Lbe6xF",
+  "sort": 400000,
+  "system": {
+    "description": {
+      "value": "<p>Touch a piece of chrome and you know what it is: new, dead stock or a relic. You know whether it's powered and whether dead stock still has its uplink. For a relic you know the one impossible thing it does.</p><section class=\"secret\" id=\"secret-OpiN9df6PHAGdKVK\"><p><strong>Tell.</strong> Green runs from your chrome across the piece, like it's being read.</p></section>",
+      "chat": ""
+    },
+    "identifier": "stock-check",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Pale and relics"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!7zGFxxY8VSmPRklt"
+}

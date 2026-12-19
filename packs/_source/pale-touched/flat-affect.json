@@ -1,0 +1,57 @@
+{
+  "_id": "10R9gJIbKz4Eqdbk",
+  "name": "Flat Affect",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "folder": "P0ajjKQ7RNIx5CZP",
+  "sort": 200000,
+  "system": {
+    "description": {
+      "value": "<p>You have advantage on saves against being Frightened. While you are Frightened, your chrome ignores it: you have no disadvantage on attack rolls, and you can move toward the source of your fear.</p><section class=\"secret\" id=\"secret-PExNRtyuVWhwzLeN\"><p><strong>Tell.</strong> Your chrome stays dead steady while the rest of you shakes.</p></section>",
+      "chat": ""
+    },
+    "identifier": "flat-affect",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Survival",
+        "balancePass": "Rebalanced 19 Dec"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!10R9gJIbKz4Eqdbk"
+}

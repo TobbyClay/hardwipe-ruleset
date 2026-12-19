@@ -1,0 +1,56 @@
+{
+  "_id": "xKdZvA7EjqtMVIEa",
+  "name": "Other Half",
+  "type": "feat",
+  "img": "icons/svg/skull.svg",
+  "folder": "bFFBl7LgbqRU1tKX",
+  "sort": 300000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ ACTION ]</code> Once per Long Rest, while touching a chrome zombie or something that belonged to a person taken in the Hardwipe, ask that person three questions. The half of them the Soulkiller kept answers through your chrome, where only you can hear it. It tells the truth, and it knows nothing after that night in 2020.</p><section class=\"secret\" id=\"secret-bBJwCiDNAIqvl5AU\"><p><strong>Tell.</strong> You hold a conversation with nobody, and your chrome mirrors their gestures.</p></section>",
+      "chat": ""
+    },
+    "identifier": "other-half",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "The dead"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!xKdZvA7EjqtMVIEa"
+}

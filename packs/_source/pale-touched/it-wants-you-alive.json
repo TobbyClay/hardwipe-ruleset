@@ -1,0 +1,56 @@
+{
+  "_id": "IJ8x0Z3FPA5cU5Xk",
+  "name": "It Wants You Alive",
+  "type": "feat",
+  "img": "icons/svg/shield.svg",
+  "folder": "P0ajjKQ7RNIx5CZP",
+  "sort": 700000,
+  "system": {
+    "description": {
+      "value": "<p>Once between Long Rests, when you go Down, you don't take the Strike.</p><section class=\"secret\" id=\"secret-6EvVqaVNfAUmYgk2\"><p><strong>Tell.</strong> You hit the floor and your chrome clamps down on the wound and holds you together.</p></section>",
+      "chat": ""
+    },
+    "identifier": "it-wants-you-alive",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "one other Pale Touched feat",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Survival"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!IJ8x0Z3FPA5cU5Xk"
+}

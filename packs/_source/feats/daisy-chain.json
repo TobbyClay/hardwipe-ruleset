@@ -1,0 +1,56 @@
+{
+  "_id": "q33cxvEkWvlD0oX1",
+  "name": "Daisy Chain",
+  "type": "feat",
+  "img": "icons/svg/lightning.svg",
+  "folder": "jixS0FNU0W5ae0O5",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>When a target fails your Quickhack's save by 10 or more (a Save Crit), the Quickhack jumps to a second target within 30 feet of the first. That target saves normally, and if it Save Crits too, the Quickhack jumps again.</p><p>Once per Long Rest, call a zero-day before a target rolls its save. If it fails by 5 or more, it's a Save Crit.</p>",
+      "chat": ""
+    },
+    "identifier": "daisy-chain",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Quickhacks"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!q33cxvEkWvlD0oX1"
+}

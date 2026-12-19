@@ -1,0 +1,57 @@
+{
+  "_id": "9e9X9BM5VTPTthEF",
+  "name": "Death From Above",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "folder": "3BgEmGnPkdtGyiR0",
+  "sort": 400000,
+  "system": {
+    "description": {
+      "value": "<p>You take no damage from falls of 30 feet or less. When you drop at least 10 feet onto a target, your first melee attack against it gets +5 to hit, and on a hit it is knocked prone.</p>",
+      "chat": ""
+    },
+    "identifier": "death-from-above",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Legs slot",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Chips and cyberware",
+        "balancePass": "Rebalanced 19 Dec"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!9e9X9BM5VTPTthEF"
+}

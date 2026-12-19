@@ -1,0 +1,56 @@
+{
+  "_id": "z41UumXATlJEecea",
+  "name": "House Ripper",
+  "type": "feat",
+  "img": "icons/svg/upgrade.svg",
+  "folder": "dt1J5CWPcFpx5G8W",
+  "sort": 400000,
+  "system": {
+    "description": {
+      "value": "<p>The passenger does the surgery with your own chrome. During a Short Rest you can install or remove cyberware on yourself with no ripperdoc and nothing but a blade. Dead stock is safe in you, because the passenger eats the uplink.</p><section class=\"secret\" id=\"secret-zXEqJe2ZeCCzueGX\"><p><strong>Tell.</strong> Your install scars are perfectly neat and you don't remember the cutting.</p></section>",
+      "chat": ""
+    },
+    "identifier": "house-ripper",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Borrowed chrome"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!z41UumXATlJEecea"
+}

@@ -1,0 +1,17 @@
+{
+  "_id": "bDqrtiMwBAHbHaGc",
+  "name": "Heat and the job",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 100000,
+  "color": null,
+  "description": "Heat is the crew's fuckup budget. These feats bend it, spend it on purpose, or pay out when it's gone.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!bDqrtiMwBAHbHaGc"
+}

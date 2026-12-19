@@ -1,0 +1,56 @@
+{
+  "_id": "Cx20mn7tChmRXxBd",
+  "name": "Wake Up",
+  "type": "feat",
+  "img": "icons/svg/aura.svg",
+  "folder": "3qdaVYtmM9Lbe6xF",
+  "sort": 500000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ ACTION ]</code> Once per Short Rest, touch an unpowered relic or a piece of dead stock and run it off your own chrome. It is powered for 1 minute.</p><section class=\"secret\" id=\"secret-eQgoLbRthR0IgDV5\"><p><strong>Tell.</strong> The lights nearest you dim while it draws, and your hands are cold afterwards.</p></section>",
+      "chat": ""
+    },
+    "identifier": "wake-up",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Pale and relics"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!Cx20mn7tChmRXxBd"
+}

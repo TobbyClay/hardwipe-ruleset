@@ -1,0 +1,57 @@
+{
+  "_id": "DELyoIsfMPdOoUm3",
+  "name": "Card Carrier (Trauma Team)",
+  "type": "feat",
+  "img": "icons/svg/cowled.svg",
+  "folder": "MhYdSt0Ga03zF0j1",
+  "sort": 1100000,
+  "system": {
+    "description": {
+      "value": "<p>Once per Long Rest, when you go Down in a covered district, snap your card. A crew lands in 1d4 rounds, treats anyone armed near you as a threat, and gets you up at 1 HP. You still take the Strike. There are no pickups past the Pale fence.</p>",
+      "chat": ""
+    },
+    "identifier": "card-carrier-trauma-team",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "an active Trauma Team subscription",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Gangs and corps",
+        "balancePass": "Flagged 19 Dec"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!DELyoIsfMPdOoUm3"
+}

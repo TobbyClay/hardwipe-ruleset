@@ -1,0 +1,56 @@
+{
+  "_id": "sMrdF3hmTs7W7yMr",
+  "name": "Platinum Ghost",
+  "type": "feat",
+  "img": "icons/svg/eye.svg",
+  "folder": "lrmzo9EPVR7n4rPh",
+  "sort": 900000,
+  "system": {
+    "description": {
+      "value": "<p>Once per session, when you go Down, Trauma Team gets a Platinum call from a client who died in 2020. A crew lands in 1d4 rounds, treats anyone armed near you as a threat, and gets you up at 1 HP. You still take the Strike. Then they run a medical scan, and what happens next is a scene.</p><section class=\"secret\" id=\"secret-AbOXm5UmmTp3zx8E\"><p><strong>Tell.</strong> Your chrome broadcasts a card number that was cancelled sixteen years ago.</p></section>",
+      "chat": ""
+    },
+    "identifier": "platinum-ghost",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "The city answers"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!sMrdF3hmTs7W7yMr"
+}

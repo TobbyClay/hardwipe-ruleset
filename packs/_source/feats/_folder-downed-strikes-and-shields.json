@@ -1,0 +1,17 @@
+{
+  "_id": "NGsPl3W3Q9YhHhcF",
+  "name": "Downed, Strikes and shields",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 400000,
+  "color": null,
+  "description": "Three Strikes between Long Rests and you're dead. These feats are for the trip down, the trip back up, and the shield in between.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!NGsPl3W3Q9YhHhcF"
+}

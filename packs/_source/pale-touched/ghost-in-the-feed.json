@@ -1,0 +1,56 @@
+{
+  "_id": "nzQaYWlMUijsnoMs",
+  "name": "Ghost in the Feed",
+  "type": "feat",
+  "img": "icons/svg/invisible.svg",
+  "folder": "u7CDHE3qCQnSOpfj",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>Once per mission, when the crew would burn a point of Heat because a camera, sensor, drone or alarm caught you, it doesn't. The footage exists, but it's wrong.</p><section class=\"secret\" id=\"secret-PFpL0hGb9CYSMZUu\"><p><strong>Tell.</strong> On the recording the place and the time are right, and you are slightly out of step with both.</p></section>",
+      "chat": ""
+    },
+    "identifier": "ghost-in-the-feed",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Infiltration and Heat"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!nzQaYWlMUijsnoMs"
+}

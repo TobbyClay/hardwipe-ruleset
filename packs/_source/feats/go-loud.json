@@ -1,0 +1,56 @@
+{
+  "_id": "rLlBNbLVABtVQqLd",
+  "name": "Go Loud",
+  "type": "feat",
+  "img": "icons/svg/fire.svg",
+  "folder": "bDqrtiMwBAHbHaGc",
+  "sort": 300000,
+  "system": {
+    "description": {
+      "value": "<p>Once per mission, mark 1 Heat yourself and make an entrance: kick the door, or go straight through a wall section next to you that has 40 HP or less, which breaches. Every enemy in the room is surprised until the end of your next turn.</p>",
+      "chat": ""
+    },
+    "identifier": "go-loud",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "Level 4",
+    "prerequisites": {
+      "level": 4,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Heat and the job"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!rLlBNbLVABtVQqLd"
+}

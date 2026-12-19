@@ -1,0 +1,56 @@
+{
+  "_id": "TZvY1qSQTmdXw1Qf",
+  "name": "Test Subject (Zetatech)",
+  "type": "feat",
+  "img": "icons/svg/cowled.svg",
+  "folder": "MhYdSt0Ga03zF0j1",
+  "sort": 1200000,
+  "system": {
+    "description": {
+      "value": "<p>You carry chrome that shouldn't work together. Pick one cyberware region: it holds two installed packages instead of one, and you have advantage on saves against anything that targets your cyberware. Once per session, a Zetatech storefront pays you 60 eddies and a hot meal to answer questions about how you feel.</p>",
+      "chat": ""
+    },
+    "identifier": "test-subject-zetatech",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · General feats"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "you survived a Zetatech trial",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "feats",
+        "group": "Gangs and corps"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!TZvY1qSQTmdXw1Qf"
+}

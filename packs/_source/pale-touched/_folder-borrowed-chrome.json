@@ -1,0 +1,17 @@
+{
+  "_id": "dt1J5CWPcFpx5G8W",
+  "name": "Borrowed chrome",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 700000,
+  "color": null,
+  "description": "Chrome zombies are driven through their chrome. Your passenger can do the same trick with hardware that isn't yours, isn't attached, or isn't there at all.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!dt1J5CWPcFpx5G8W"
+}

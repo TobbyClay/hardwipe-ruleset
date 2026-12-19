@@ -1,0 +1,56 @@
+{
+  "_id": "hB4JkQpq6MqYzBwB",
+  "name": "Stash Memory",
+  "type": "feat",
+  "img": "icons/svg/skull.svg",
+  "folder": "bFFBl7LgbqRU1tKX",
+  "sort": 200000,
+  "system": {
+    "description": {
+      "value": "<p>Once per session, tell the GM the fragment remembers something hidden nearby from before the Hardwipe: a locker, a safe room, a parked car, a maintenance door. It is there. The GM decides what sixteen years did to it.</p><section class=\"secret\" id=\"secret-r4kuBcxY4cfSHh9b\"><p><strong>Tell.</strong> Your chrome leads the way, reaching for a door you haven't seen yet.</p></section>",
+      "chat": ""
+    },
+    "identifier": "stash-memory",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "The dead"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!hB4JkQpq6MqYzBwB"
+}

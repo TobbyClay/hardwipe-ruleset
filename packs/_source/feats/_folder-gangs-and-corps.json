@@ -1,0 +1,17 @@
+{
+  "_id": "MhYdSt0Ga03zF0j1",
+  "name": "Gangs and corps",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 1000000,
+  "color": null,
+  "description": "Each of these needs standing with the group. One feat per group, built on what that group is known for on the street.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!MhYdSt0Ga03zF0j1"
+}

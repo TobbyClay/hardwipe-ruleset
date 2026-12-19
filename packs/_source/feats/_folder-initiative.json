@@ -1,0 +1,17 @@
+{
+  "_id": "Gd7w75AZWlczsDGl",
+  "name": "Initiative",
+  "type": "Item",
+  "folder": null,
+  "sorting": "m",
+  "sort": 300000,
+  "color": null,
+  "description": "Initiative is whatever you were doing when it kicked off. These feats reward being in your element.",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!Gd7w75AZWlczsDGl"
+}

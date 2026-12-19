@@ -1,0 +1,56 @@
+{
+  "_id": "GE3R1bVe2bi2pvVv",
+  "name": "Borrowed Eyes",
+  "type": "feat",
+  "img": "icons/svg/invisible.svg",
+  "folder": "u7CDHE3qCQnSOpfj",
+  "sort": 500000,
+  "system": {
+    "description": {
+      "value": "<p><code>[ ACTION ]</code> Touch a camera, a terminal or a cable on a wired system. For up to 1 minute you see through any one camera on that system.</p><section class=\"secret\" id=\"secret-M76D2EXl1EjxIXj3\"><p><strong>Tell.</strong> Green runs along your chrome to the point of contact, and you stop reacting to the room.</p></section>",
+      "chat": ""
+    },
+    "identifier": "borrowed-eyes",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Infiltration and Heat"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!GE3R1bVe2bi2pvVv"
+}

@@ -1,0 +1,56 @@
+{
+  "_id": "I7tb0aSWoHsDhQAe",
+  "name": "Sleep Talker",
+  "type": "feat",
+  "img": "icons/svg/mystery-man.svg",
+  "folder": "r1sGVWoPgsRRcqcq",
+  "sort": 400000,
+  "system": {
+    "description": {
+      "value": "<p>Once per Long Rest, while you sleep, one ally can ask the passenger a single question. The GM answers honestly, in a few words, through your chrome: a cyberhand writes it, an optic projects it, a speaker says it. You don't remember it.</p><section class=\"secret\" id=\"secret-EArNEBeBzFoOIiK7\"><p><strong>Tell.</strong> The answer comes with no pause to think, and the handwriting isn't yours.</p></section>",
+      "chat": ""
+    },
+    "identifier": "sleep-talker",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "Roleplay and social"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!I7tb0aSWoHsDhQAe"
+}

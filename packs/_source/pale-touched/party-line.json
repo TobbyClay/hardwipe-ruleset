@@ -1,0 +1,56 @@
+{
+  "_id": "Xjb7lESt2RJqTSn9",
+  "name": "Party Line",
+  "type": "feat",
+  "img": "icons/svg/eye.svg",
+  "folder": "lrmzo9EPVR7n4rPh",
+  "sort": 100000,
+  "system": {
+    "description": {
+      "value": "<p>You are the tower. Phones and radios carried by your crew keep working with each other while they are within 300 feet of you, including inside the Pale and in dead zones. Calls stay inside the crew.</p><section class=\"secret\" id=\"secret-GJhiaBJ2A0vZXyFP\"><p><strong>Tell.</strong> Every call you carry has someone else breathing on the line.</p></section>",
+      "chat": ""
+    },
+    "identifier": "party-line",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Pale Touched"
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "properties": [],
+    "advancement": []
+  },
+  "effects": [],
+  "flags": {
+    "hardwipe-ruleset": {
+      "feat": {
+        "category": "pale-touched",
+        "group": "The city answers"
+      }
+    }
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!Xjb7lESt2RJqTSn9"
+}
