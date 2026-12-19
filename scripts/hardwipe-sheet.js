@@ -31,6 +31,31 @@ export let HardwipeCharacterSheet;
 export let HardwipeNPCSheet;
 
 /**
+ * Custom D&D 5e sets its sheet banner by sheet class name, so it skips Hardwipe's character sheet.
+ * The same rules, built here from its setting.
+ */
+export function customBannerCss(image) {
+  const path = String(image ?? "").trim();
+  if (!path) return "";
+  const url = `url("${(/^(?:[a-z]+:)?\/\//i.test(path) || path.startsWith("/") ? path : `/${path}`).replace(/["\\\n]/g, encodeURIComponent)}")`;
+  return `body.theme-light .dnd5e2.sheet.actor.character { --dnd5e-character-header-image: ${url}; }
+body.theme-dark .dnd5e2.sheet.actor.character { --dnd5e-character-background-content: ""; --dnd5e-character-background-image: ${url}; }`;
+}
+
+function applyCustomBanner() {
+  const id = "custom-dnd5e-banner-image";
+  let image = "";
+  try {
+    if (game.modules.get("custom-dnd5e")?.active) image = game.settings.get("custom-dnd5e", "banner-image");
+  } catch { return; }
+  const css = customBannerCss(image);
+  let style = document.getElementById(id);
+  if (!css) return void style?.remove();
+  if (!style) document.head.append(style = Object.assign(document.createElement("style"), { id }));
+  if (style.textContent !== css) style.textContent = css;
+}
+
+/**
  * The Cyberware tab, its paper doll and the inventory row hook, shared by the character and NPC sheets.
  * Installation is committed by a qualifying rest or the GM's instant override, never the inventory equip toggle.
  */
@@ -44,6 +69,7 @@ function CyberwareSheetMixin(Base) {
     async _onRender(context, options) {
       await super._onRender(context, options);
       HardwipeSheet._observeCallouts(this);
+      if (this.document?.type === "character") applyCustomBanner();
     }
 
     _onClose(options) {
