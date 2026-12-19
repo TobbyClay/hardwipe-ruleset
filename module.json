@@ -117,6 +117,18 @@
       "flags": {}
     },
     {
+      "name": "tier0",
+      "label": "Hardwipe · Tier 0 Chrome",
+      "path": "packs/tier0",
+      "type": "Item",
+      "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
       "name": "weapons",
       "label": "Hardwipe Weapons",
       "path": "packs/weapons",
@@ -160,6 +172,7 @@
       "color": "#1b1f2a",
       "packs": [
         "cyberware",
+        "tier0",
         "weapons",
         "npcs",
         "kagemusha"

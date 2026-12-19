@@ -1,0 +1,85 @@
+{
+  "folder": "JxQatHzZaAxrS7tN",
+  "name": "\"Soft Shoes\" Silent Soles (Tier 0)",
+  "type": "equipment",
+  "img": "icons/svg/invisible.svg",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Your footsteps make no sound on any surface. You have advantage on Stealth checks to move without being heard.</p><p>You can walk up behind someone in a quiet hallway.</p>",
+      "chat": ""
+    },
+    "identifier": "soft-shoes-silent-soles-tier-0",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Tier 0"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-legs",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "tier": 0,
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "Y70dFaQplhSFAgD6",
+  "sort": 0,
+  "_key": "!items!Y70dFaQplhSFAgD6"
+}

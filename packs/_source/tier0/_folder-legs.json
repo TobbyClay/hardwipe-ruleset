@@ -1,0 +1,17 @@
+{
+  "_id": "JxQatHzZaAxrS7tN",
+  "name": "Legs",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 600000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!JxQatHzZaAxrS7tN"
+}

@@ -68,6 +68,28 @@ test("cyberware sits in real body regions and starts carried", () => {
   }
 });
 
+test("Tier 0 chrome is common, carried, and covers all ten regions", () => {
+  const regions = new Set(CYBERWARE_SLOTS.map(slot => slot.type));
+  const folders = new Map(packs.tier0.filter(({ doc }) => isFolder(doc)).map(({ doc }) => [doc._id, doc.name]));
+  const labels = new Map(CYBERWARE_SLOTS.map(slot => [slot.type, slot.label]));
+  const used = new Set();
+  for (const { file, doc } of packs.tier0) {
+    if (isFolder(doc)) continue;
+    const region = doc.system.type.value;
+    assert.equal(doc.type, "equipment", file);
+    assert.ok(regions.has(region), `${file}: ${region} is not a cyberware region`);
+    assert.equal(folders.get(doc.folder), labels.get(region), `${file}: folder`);
+    assert.equal(doc.system.rarity, "common", file);
+    assert.equal(doc.flags[MODULE].tier, 0, file);
+    assert.equal(doc.flags[MODULE].cyberware.installed, false, file);
+    assert.equal(doc.system.equipped, false, file);
+    assert.ok(doc.name.endsWith(" (Tier 0)"), file);
+    assert.ok(doc.system.description.value.length > 40, `${file}: description`);
+    used.add(region);
+  }
+  assert.equal(used.size, regions.size);
+});
+
 test("a weapon with a maker sits in that maker's folder", () => {
   const folders = new Map(packs.weapons.filter(({ doc }) => isFolder(doc)).map(({ doc }) => [doc._id, doc.name]));
   for (const { file, doc } of packs.weapons) {

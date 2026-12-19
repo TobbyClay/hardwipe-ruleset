@@ -1,0 +1,17 @@
+{
+  "_id": "H71H9sbQO4V76tTW",
+  "name": "Hands",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 500000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!H71H9sbQO4V76tTW"
+}

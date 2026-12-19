@@ -1,0 +1,85 @@
+{
+  "folder": "E5nswCRGtB2ZnIWe",
+  "name": "\"Eavesdrop\" Directional Ears (Tier 0)",
+  "type": "equipment",
+  "img": "icons/svg/sound.svg",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Pick a spot you can see within 60 ft. You hear what's said there as if you were standing in it, through glass and through a crowd.</p><p>You can listen to another table in a bar or a conversation behind a window.</p><p><em>Tier 1 refit adds: 120 ft, and advantage on hearing checks.</em></p>",
+      "chat": ""
+    },
+    "identifier": "eavesdrop-directional-ears-tier-0",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Tier 0"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-audio",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "tier": 0,
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "5BcjDMcKaTLPFqLI",
+  "sort": 0,
+  "_key": "!items!5BcjDMcKaTLPFqLI"
+}
