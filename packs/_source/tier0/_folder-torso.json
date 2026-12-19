@@ -1,0 +1,17 @@
+{
+  "_id": "ovx6U21nQQ5NdLHf",
+  "name": "Torso",
+  "type": "Item",
+  "folder": null,
+  "sorting": "a",
+  "sort": 300000,
+  "color": null,
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!ovx6U21nQQ5NdLHf"
+}

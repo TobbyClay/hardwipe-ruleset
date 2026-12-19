@@ -1,0 +1,85 @@
+{
+  "folder": "JxQatHzZaAxrS7tN",
+  "name": "\"Hopper\" Jump Tendons (Tier 0)",
+  "type": "equipment",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>Your jumps go twice as far and twice as high, and you don't need a run-up. Landing a jump never knocks you prone.</p><p>You can clear a fence, cross between roofs or reach a second-floor window without climbing.</p>",
+      "chat": ""
+    },
+    "identifier": "hopper-jump-tendons-tier-0",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Tier 0"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-legs",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "tier": 0,
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "vgcJKsAeUS5wG1t0",
+  "sort": 0,
+  "_key": "!items!vgcJKsAeUS5wG1t0"
+}

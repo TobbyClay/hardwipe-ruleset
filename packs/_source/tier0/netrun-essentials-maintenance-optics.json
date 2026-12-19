@@ -1,0 +1,85 @@
+{
+  "folder": "hAvycm8owcoWFwJ0",
+  "name": "\"Netrun Essentials\" Maintenance Optics (Tier 0)",
+  "type": "equipment",
+  "img": "https://static0.fextralifeimages.com/file/cyberpunk2077/thumb/c/c0/Kiroshi_sentry_optics_cyberware_cyberpunk_2077_wiki_guide_150px.png/94px-Kiroshi_sentry_optics_cyberware_cyberpunk_2077_wiki_guide_150px.png",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>You see every camera, sensor and turret in your line of sight, and which way each one is pointing, with no check.</p><p>You can tell by looking whether a phone, a door or a terminal has power.</p><p><em>Tier 1 refit adds: signal Trace, and advantage on identifying disguised hardware.</em></p>",
+      "chat": ""
+    },
+    "identifier": "netrun-essentials-maintenance-optics-tier-0",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Tier 0"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-eyes",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "tier": 0,
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "w0x8YEc683iN4uuA",
+  "sort": 0,
+  "_key": "!items!w0x8YEc683iN4uuA"
+}

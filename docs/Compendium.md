@@ -2,13 +2,13 @@
 
 [← Overview](../README.md) · [Cyberware](Cyberware.md) · [GM guide](GM.md)
 
-The **Hardwipe** folder holds four packs. Players can browse **Hardwipe Cyberware** and **Hardwipe Weapons**. **Hardwipe NPCs** and **Hardwipe · Kagemusha** are for the GM.
+The **Hardwipe** folder holds five packs. Players can browse **Hardwipe Cyberware**, **Hardwipe · Tier 0 Chrome** and **Hardwipe Weapons**. **Hardwipe NPCs** and **Hardwipe · Kagemusha** are for the GM.
 
 ## Cyberware
 
 One folder per region. Each item has its **Cyberware: …** category set and starts carried: queue the install and rest, or use the GM's bolt. Items keep their descriptions, rarity and any effects or activities from the world; most are written as rules text, so their benefits still need effects or activities before Hardwipe can apply them.
 
-The world's **Operating System** items are in the Brain region. Audio and Dermal have no items yet.
+The world's **Operating System** items are in the Brain region. Audio and Dermal have no items in this pack yet; the Tier 0 pack covers both.
 
 Gorilla Arm Mk0, Mantis Blade Lite, Monowire Trainer Coil and THE Silverhand were weapons in the world. They are Arms equipment here, because Hardwipe's slots only hold Equipment: their strike is the attack activity (Strength for the Gorilla Arm and Silverhand, Dexterity for the blade and the monowire, plus the modifier), and the world copies had no damage type, so bludgeoning and slashing are guesses. Their weapon properties, such as Finesse and Light, don't carry over.
 
@@ -27,6 +27,34 @@ Gorilla Arm Mk0, Mantis Blade Lite, Monowire Trainer Coil and THE Silverhand wer
 **Eyes** (10): "Blackwall Sight" Beyond-Network Optics ⚡ (Rare), "Breach Sight" Demolition Optics (Rare), "Demolisher Vision" Reality-Breach Optics (Rare), "God's Eye" Omniscient Targeting Array (Rare), "Netrun Essentials" Maintenance Optics (Common), "Network Eyes" Daemon Optics ⚡ (Rare), "Predator Optics" Advanced Targeting Suite (Rare), Kiroshi “Thermal Bloom” Optics (Uncommon), “Ranger Glass” Ballistic Readout (Uncommon), “Smartlane” Targeting Optics (Common)
 
 **Nervous System** (8): "Lightning Reflex" Combat Accelerator (Rare), "Phantom Protocol" Beyond-Human Nerves ⚡ (Legendary), "Sandevistan Mk.0.5" Time Dilation System (Very rare), Crowd Sync Node “Social Autopilot” (Uncommon), Ghost Nerves" Stealth Neural Suite ⚡ (Uncommon), Pain Editor (Rare), Reflex Governor (Common), Signal Scrambler Nerves (Uncommon)
+
+## Tier 0 chrome
+
+**Hardwipe · Tier 0 Chrome** holds the creation picks: 29 implants across all ten regions, one folder per region. Each Choom starts with two of them in different regions. Every item is Common, starts carried, and is named with **(Tier 0)** so it can sit beside its Tier 1 version in an inventory.
+
+A Tier 0 item is the stock fit of a starter implant. Its description gives the rule, a use outside combat, and what a Tier 1 refit adds. Fifteen are stock fits of items in **Hardwipe Cyberware**; the other fourteen are new and use Foundry's built-in icons until they get art.
+
+What Hardwipe applies for you: the three Arms implants have their attack activities (the Monowire also has a **Tripwire** save), the Nightlight has a darkvision effect, and Cold Read, Fresh Ink, Subdermal Cache, Sandbox, Crowd Sync, Playback Overlay and Third Rail have an activity that posts their card. Everything else is rules text.
+
+**Arms** (3): Gorilla Arm Mk0, Mantis Blade Lite, Monowire Trainer Coil
+
+**Audio** (3): "Eavesdrop" Directional Ears, "Mockingbird" Voice Synth, "Roll Call" Voice-Lock Ears
+
+**Brain** (3): "Cold Read" Threat Profiler, Playback Overlay, “Sandbox” OS
+
+**Dermal** (2): "Ashcoat" Heat Lining, "Fresh Ink" Chameleon Skin
+
+**Eyes** (4): "Long Lens" Zoom Optics, "Netrun Essentials" Maintenance Optics, Kiroshi "Nightlight" Low-Light Optics, Kiroshi “Thermal Bloom” Optics
+
+**Hands** (2): "Glad-Hand" Skimmer Pads, Micro-Tool Hands “Field Tech Suite”
+
+**Legs** (3): "Hopper" Jump Tendons, "Soft Shoes" Silent Soles, Parkour Myomers
+
+**Nervous System** (3): Crowd Sync Node “Social Autopilot”, Pain Editor, Reflex Governor
+
+**Spine** (4): "Cat Spine" Flex Vertebrae, "Third Rail" Battery Spine, Hardline Spine Tap, Load-Bearing Vertebrae “Mule Frame”
+
+**Torso** (2): "Iron Lung" Rebreather, Subdermal Cache “Dead Drop Cavity”
 
 ## Weapons by maker
 

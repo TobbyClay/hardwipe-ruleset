@@ -1,0 +1,85 @@
+{
+  "folder": "ovx6U21nQQ5NdLHf",
+  "name": "\"Iron Lung\" Rebreather (Tier 0)",
+  "type": "equipment",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>You can hold your breath for 10 minutes. You're immune to inhaled poisons, and you can't be Choked.</p><p>You can stay in a room full of smoke or gas and keep talking.</p>",
+      "chat": ""
+    },
+    "identifier": "iron-lung-rebreather-tier-0",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Tier 0"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-torso",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "tier": 0,
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "Ti0MFkwCuCUa3Zf9",
+  "sort": 0,
+  "_key": "!items!Ti0MFkwCuCUa3Zf9"
+}

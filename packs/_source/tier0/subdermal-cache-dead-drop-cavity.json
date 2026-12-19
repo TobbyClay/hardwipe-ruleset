@@ -1,0 +1,147 @@
+{
+  "folder": "ovx6U21nQQ5NdLHf",
+  "name": "Subdermal Cache “Dead Drop Cavity” (Tier 0)",
+  "type": "equipment",
+  "img": "https://static0.fextralifeimages.com/file/cyberpunk2077/thumb/7/7e/Optical_camo_cyberware_cyberpunk_2077_wiki_guide_150px.png/100px-Optical_camo_cyberware_cyberpunk_2077_wiki_guide_150px.png",
+  "system": {
+    "activities": {
+      "yjCni8tptECyBux6": {
+        "_id": "yjCni8tptECyBux6",
+        "name": "Open Cache",
+        "type": "utility",
+        "sort": 0,
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "override": false
+        },
+        "description": {
+          "chatFlavor": "Take the hidden object out, or put it back."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "range": {
+          "units": "self",
+          "value": "",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "template": {
+            "units": "ft",
+            "contiguous": false
+          },
+          "override": false,
+          "prompt": false
+        },
+        "consumption": {
+          "targets": [],
+          "spellSlot": false,
+          "scaling": {
+            "allowed": false
+          }
+        },
+        "effects": [],
+        "flags": {},
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "description": {
+      "value": "<p>You have a hidden compartment in your torso that holds one Tiny object. Scanners and pat-downs don't find it. Only a medical scan does. Getting the object out or putting it back is a [ BONUS ].</p><p>You can carry one small thing past a search: a shard, a key, a holdout or a dose.</p>",
+      "chat": ""
+    },
+    "identifier": "subdermal-cache-dead-drop-cavity-tier-0",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "custom": "Hardwipe · Tier 0"
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0,
+      "units": "lb"
+    },
+    "price": {
+      "value": 0,
+      "denomination": "ep"
+    },
+    "rarity": "common",
+    "attunement": "",
+    "attuned": false,
+    "equipped": false,
+    "crew": {
+      "value": []
+    },
+    "armor": {
+      "value": null,
+      "dex": null
+    },
+    "proficient": null,
+    "properties": [],
+    "strength": null,
+    "type": {
+      "value": "hardwipe-torso",
+      "baseItem": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "hardwipe-ruleset": {
+      "tier": 0,
+      "cyberware": {
+        "version": 1,
+        "installed": false,
+        "disabled": false,
+        "damaged": false,
+        "pending": null
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.367",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "ownership": {
+    "default": 0
+  },
+  "_id": "RmPHJyMT5DcfDmCg",
+  "sort": 0,
+  "_key": "!items!RmPHJyMT5DcfDmCg"
+}
