@@ -8,18 +8,25 @@ let session;
 
 // Only record the package hosting slow code. Never include full URLs, user
 // script names, stacks, arguments or the contents of the chat message.
+function packageName(script) {
+  const source = script?.sourceURL ?? "";
+  const pkg = source.match(/\/(modules|systems)\/([\w-]+)\//);
+  return pkg ? pkg[2] : source.includes("/scripts/foundry.mjs") ? "core" : "other";
+}
+
 export function frameCost(frame) {
   const scripts = [...(frame.scripts ?? [])].sort((a, b) => b.duration - a.duration);
   const largest = scripts[0];
-  const source = largest?.sourceURL ?? "";
-  const pkg = source.match(/\/(modules|systems)\/([\w-]+)\//);
-  const owner = pkg ? pkg[2] : source.includes("/scripts/foundry.mjs") ? "core" : "other";
+  // The script that flushes layout may differ from the one that invalidated it.
+  const flush = scripts.reduce((max, s) =>
+    s.forcedStyleAndLayoutDuration > (max?.forcedStyleAndLayoutDuration ?? 0) ? s : max, null);
   return {
     at: clock(frame.startTime), duration: round(frame.duration),
     layout: frame.styleAndLayoutStart ? round(frame.startTime + frame.duration - frame.styleAndLayoutStart) : 0,
     scripts: round(scripts.reduce((sum, s) => sum + s.duration, 0)),
     forced: round(scripts.reduce((sum, s) => sum + (s.forcedStyleAndLayoutDuration || 0), 0)),
-    owner, longest: round(largest?.duration ?? 0)
+    owner: packageName(largest), longest: round(largest?.duration ?? 0),
+    flushOwner: flush ? packageName(flush) : null, longestFlush: round(flush?.forcedStyleAndLayoutDuration ?? 0)
   };
 }
 
@@ -37,7 +44,7 @@ function report() {
   if (!game.user.isGM) return ui.notifications.info("Your local timings are in the browser console under HardwipeTiming.");
   const rows = session?.rows ?? [];
   let body = "";
-  for (const kind of ["dice", "skill", "received", "weapon to damage", "received to damage", "card to attack", "attack to damage", "damage to decision"]) {
+  for (const kind of ["dice", "skill", "received", "weapon to damage", "received to damage", "weapon to completion", "card to attack", "attack to damage", "damage to decision"]) {
     const group = rows.filter(r => r.kind === kind && !r.status);
     for (const key of ["total", "inputQueue", "prepare", "create", "render", "insert", "firstFrame", "frames"]) {
       const stats = summarize(group.map(r => r[key]).filter(Number.isFinite));
@@ -48,7 +55,7 @@ function report() {
   void foundry.applications.api.DialogV2.wait({
     window: { title: "Hardwipe · Roll timing" }, position: { width: 565 },
     content: `<p>Local timings in ms. The total ends at the second animation frame after insertion.
-      Received rolls start at local receipt. Combat gaps measure updates to one card.
+      Received rolls start at local receipt. Weapon to completion measures Midi finishing the workflow, including any decision.
       Damage to decision includes GM response and delivery.</p>
       <table><thead><tr><th>Roll</th><th>Stage</th><th>N</th><th>Median</th><th>95th</th><th>Max</th></tr></thead>
       <tbody>${body}</tbody></table>
@@ -189,6 +196,15 @@ function start() {
     }
     sample.timer = setTimeout(() => finish(sample, "timeout"), TIMEOUT);
   });
+  on("midi-qol.RollComplete", workflow => {
+    const id = workflow.itemCardId;
+    const state = usage.get(id);
+    if (state?.kind !== "weapon to damage" || state.start == null || state.complete) return;
+    state.complete = true;
+    const end = now();
+    record({ id, kind: "weapon to completion", at: clock(state.start), end: clock(end),
+      total: round(end - state.start), status: state.hidden ? "background" : workflow.aborted ? "aborted" : undefined });
+  });
   on("renderChatMessageHTML", message => {
     const sample = pending.get(message.id);
     if (sample && sample.inserted == null) sample.rendered ??= now();
@@ -219,9 +235,9 @@ function start() {
         }
       }
     }
-    if (state.damage && message.flags?.["hardwipe-ruleset"]?.attackReview?.status === "resolved") {
+    if (state.damage && !state.resolved && message.flags?.["hardwipe-ruleset"]?.attackReview?.status === "resolved") {
       gap("damage to decision", state.damage);
-      usage.delete(id);
+      state.resolved = true;
     }
   }
   const observer = new MutationObserver(records => {
