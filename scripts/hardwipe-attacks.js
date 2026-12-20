@@ -76,7 +76,7 @@ export class AttackReviewManager {
     // Registered after the cover manager, so cover-adjusted hit results are captured.
     Hooks.on("midi-qol.targetHitResolved", context => this._onTargetHitResolved(context));
     Hooks.on("ready-set-midi.stageWeapon", request => {
-      request.enabled = this._canBatch(request.workflow);
+      request.enabled = this._canStageWeapon(request.workflow);
     });
     Hooks.on("midi-qol.preCheckHits", workflow => {
       if (this._canBatch(workflow)) workflow.beginAttackCardBatch?.();
@@ -192,6 +192,14 @@ export class AttackReviewManager {
   static _canBatch(workflow) {
     return !!(game.user.isGM || (game.users.activeGM && this._socket)) && this.isReviewedWorkflow(workflow)
       && !workflow.hardwipeAttack && !workflow.aborted;
+  }
+
+  static _canStageWeapon(workflow) {
+    // Midi also rolls on-hit damage against an empty target set. There is no
+    // creature ruling to wait for. Direct wall shots have their own workflow.
+    if (!workflow?.activity?.attack || workflow.hardwipeDirectWall || workflow.workflowOptions?.hardwipeDirectWall
+      || workflow.aborted || workflow.hardwipeAttack || workflow.rollOptions?.rollToggle) return false;
+    return workflow.targets?.size === 0 || this._canBatch(workflow);
   }
 
   static _isReviewedTarget(token) {

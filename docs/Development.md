@@ -4,11 +4,11 @@
 
 ## What Foundry installs today
 
-The [public release](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest) includes **Hardwipe Ruleset 0.7.61** and **Ready Set Midi 14.0.10.5**. Hardwipe's manifest installs the companion as a dependency.
+The [public release](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest) includes **Hardwipe Ruleset 0.7.62** and **Ready Set Midi 14.0.10.5**. Hardwipe's manifest installs the companion as a dependency.
 
-**Release notes** · [0.7.61](RELEASE-0.7.61.md) · [0.7.60](RELEASE-0.7.60.md) · [0.7.59](RELEASE-0.7.59.md) · [0.7.58](RELEASE-0.7.58.md) · [0.7.57](RELEASE-0.7.57.md) · [0.7.56](RELEASE-0.7.56.md) · [0.7.55](RELEASE-0.7.55.md) · [0.7.54](RELEASE-0.7.54.md) · [0.7.53](RELEASE-0.7.53.md) · [0.7.52](RELEASE-0.7.52.md) · [0.7.51](RELEASE-0.7.51.md) · [0.7.50](RELEASE-0.7.50.md) · [0.7.49](RELEASE-0.7.49.md) · [0.7.48](RELEASE-0.7.48.md)
+**Release notes** · [0.7.62](RELEASE-0.7.62.md) · [0.7.61](RELEASE-0.7.61.md) · [0.7.60](RELEASE-0.7.60.md) · [0.7.59](RELEASE-0.7.59.md) · [0.7.58](RELEASE-0.7.58.md) · [0.7.57](RELEASE-0.7.57.md) · [0.7.56](RELEASE-0.7.56.md) · [0.7.55](RELEASE-0.7.55.md) · [0.7.54](RELEASE-0.7.54.md) · [0.7.53](RELEASE-0.7.53.md) · [0.7.52](RELEASE-0.7.52.md) · [0.7.51](RELEASE-0.7.51.md) · [0.7.50](RELEASE-0.7.50.md) · [0.7.49](RELEASE-0.7.49.md) · [0.7.48](RELEASE-0.7.48.md)
 
-Ready Set Midi 14.0.10.5 stages the usage card for automatic reviewed weapons. It sends the rolls and pending state in one create. A reaction or a 350 ms timeout publishes the available state early. The existing 100 ms batch still covers eligible attacks on previously created cards. The companion JavaScript SHA256 is `3DDCBCDE4EB769F7FB9776C488943E245BE617217F57FEC0A762F344D1EEE7D9`.
+Ready Set Midi 14.0.10.5 stages the usage card for eligible automatic weapons with or without targets. It sends the rolls and pending state in one create. A reaction or a 350 ms timeout publishes the available state early. The existing 100 ms batch still covers eligible attacks on previously created cards. The companion JavaScript SHA256 is `3DDCBCDE4EB769F7FB9776C488943E245BE617217F57FEC0A762F344D1EEE7D9`.
 
 0.7.47 was built and documented but never published on GitHub; everything in it shipped in 0.7.48, so the previous public installer was 0.7.40. The 0.7.41 audited preview below is historical; everything in it shipped too.
 

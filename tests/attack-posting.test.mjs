@@ -49,6 +49,19 @@ test("staging requires a reachable GM and a fresh targeted workflow", t => {
   assert.equal(Reviews._canBatch(flow), false);
 });
 
+test("untargeted automatic attacks can share one card without opening a review", t => {
+  const { flow } = fixture(t);
+  game.users.activeGM = null;
+  assert.equal(Reviews._canStageWeapon(flow), false);
+  flow.targets.clear();
+  assert.equal(Reviews._canStageWeapon(flow), true);
+  assert.equal(Reviews.isReviewedWorkflow(flow), false);
+  for (const opt of [{ hardwipeDirectWall: {} }, { workflowOptions: { hardwipeDirectWall: true } },
+    { hardwipeAttack: {} }, { aborted: true }, { rollOptions: { rollToggle: true } }, { activity: {} }]) {
+    assert.equal(Reviews._canStageWeapon({ ...flow, ...opt }), false);
+  }
+});
+
 test("an unpublished weapon posts only after its actual combined card is saved", async t => {
   const { flow, card, post, links } = fixture(t);
   game.messages.clear();
