@@ -110,6 +110,15 @@ export function registerCardTools() {
   // After the card renderers (registered at setup before this), so the cards are built.
   Hooks.once("setup", () => Hooks.on("dnd5e.renderChatMessage", (message, html) => foldControl(message, html)));
   Hooks.once("ready", () => {
+    // These otherwise load over the socket in sequence on the first die and skill check.
+    // Use the active system's templates and Foundry's shared cache without delaying ready.
+    const paths = [CONFIG.ChatMessage.template, Roll.CHAT_TEMPLATE, Roll.TOOLTIP_TEMPLATE];
+    for (const type of ["check", "usage", "attack", "damage"]) {
+      const model = CONFIG.ChatMessage.dataModels?.[type];
+      paths.push(model?.metadata?.template, model?.metadata?.summaryTemplate, model?.ROLL_TEMPLATE);
+    }
+    void foundry.applications.handlebars.loadTemplates(paths.filter(Boolean))
+      .catch(error => console.warn("Hardwipe | Roll template preload failed", error));
     applyTextSize();
     setInterval(foldSweep, FOLD_SWEEP_MS);
     document.addEventListener("visibilitychange", () => {
@@ -157,9 +166,8 @@ function settled(element, message) {
   return !waitingOnCard(element, message?.flags?.[MODULE_ID]);
 }
 
-function shouldFold(message, element) {
-  const delay = foldDelayMs();
-  return delay > QUICK_FOLD_MS && Date.now() - (message.timestamp ?? 0) > delay && settled(element, message);
+function oldEnough(message, delay) {
+  return delay > QUICK_FOLD_MS && Date.now() - (message.timestamp ?? 0) > delay;
 }
 
 function foldControl(message, html) {
@@ -191,13 +199,15 @@ function foldControl(message, html) {
     setFold(element, message, false, true);
   }, { capture: true });
   // A new review on a previously folded attack must get a full reading window.
-  if (!settled(element, message) && folds.get(message.id) === true) folds.delete(message.id);
-  setFold(element, message, folds.get(message.id) ?? shouldFold(message, element), false);
-  if (foldDelayMs() === QUICK_FOLD_MS && settled(element, message)) quickFold(element, message);
+  const ready = settled(element, message);
+  const delay = foldDelayMs();
+  if (!ready && folds.get(message.id) === true) folds.delete(message.id);
+  setFold(element, message, folds.get(message.id) ?? oldEnough(message, delay), false, ready);
+  if (delay === QUICK_FOLD_MS && ready) quickFold(element, message);
 }
 
-function setFold(element, message, folded, chosen) {
-  if (folded && !settled(element, message)) folded = false;
+function setFold(element, message, folded, chosen, ready = settled(element, message)) {
+  if (!ready) folded = false;
   if (chosen) folds.set(message.id, folded);
   element.classList.toggle("is-folded", folded);
   const toggle = element.querySelector(".hardwipe-fold-toggle");
@@ -205,7 +215,7 @@ function setFold(element, message, folded, chosen) {
   compactReadout(element, folded, label);
   if (!toggle) return;
   toggle.setAttribute("aria-expanded", String(!folded));
-  toggle.hidden = !settled(element, message);
+  toggle.hidden = !ready;
   toggle.dataset.tooltip = label;
   toggle.setAttribute("aria-label", label);
   toggle.querySelector("i").className = `fas ${folded ? "fa-expand" : "fa-compress"}`;
@@ -214,7 +224,8 @@ function setFold(element, message, folded, chosen) {
 /** Fold cards that have aged past the setting, unless the viewer is reading further up the log. */
 function foldSweep() {
   pruneMotion();
-  if (foldDelayMs() <= QUICK_FOLD_MS) return;
+  const delay = foldDelayMs();
+  if (delay <= QUICK_FOLD_MS) return;
   for (const log of document.querySelectorAll("#chat .chat-log, .chat-popout .chat-log")) {
     const scroller = log.closest(".chat-scroll") ?? log;
     const fromBottom = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight;
@@ -222,8 +233,8 @@ function foldSweep() {
     let changed = false;
     for (const element of log.querySelectorAll(".chat-message.hardwipe-foldable:not(.is-folded)")) {
       const message = game.messages.get(element.dataset.messageId);
-      if (!message || folds.has(message.id) || !shouldFold(message, element)) continue;
-      setFold(element, message, true, false);
+      if (!message || folds.has(message.id) || !oldEnough(message, delay) || !settled(element, message)) continue;
+      setFold(element, message, true, false, true);
       changed = true;
     }
     // Keep the view anchored to the bottom of the log.

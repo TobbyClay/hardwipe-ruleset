@@ -75,9 +75,15 @@ export class AttackReviewManager {
     Hooks.on("socketlib.ready", () => this._registerSocket());
     // Registered after the cover manager, so cover-adjusted hit results are captured.
     Hooks.on("midi-qol.targetHitResolved", context => this._onTargetHitResolved(context));
+    Hooks.on("midi-qol.preCheckHits", workflow => {
+      if ((game.user.isGM || (game.users.activeGM && this._socket)) && this.isReviewedWorkflow(workflow)
+        && !workflow.hardwipeAttack) workflow.beginAttackCardBatch?.();
+    });
     // A confirmed roll finishes applying before another roll can replace its damage.
     Hooks.on("midi-qol.preAttackRoll", async workflow => {
-      await this._pending.get(workflow.chatCard?.id)?.application;
+      const pending = this._pending.get(workflow.itemCardId ?? workflow.chatCard?.id);
+      if (pending?.settled) await pending.posting;
+      await pending?.application;
     });
     Hooks.on("midi-qol.hitsChecked", workflow => this._guard(workflow, () => this._onHitsChecked(workflow)));
     Hooks.on("midi-qol.AttackRollComplete", workflow => this._guard(workflow, () => this._holdWithoutDamage(workflow)));
@@ -131,17 +137,21 @@ export class AttackReviewManager {
       });
     }
     if (!game.user.isGM) return;
-    if (!foundry.utils.hasProperty(changes, `flags.${MIDI}.damageTotal`) && !("rolls" in changes)) return;
+    if (!foundry.utils.hasProperty(changes, `flags.${MIDI}.damageTotal`) && !("rolls" in changes)
+      && !foundry.utils.hasProperty(changes, `flags.${MODULE_ID}.${CARD_FLAG}.reviewMessageId`)) return;
     const review = game.messages.get(message.getFlag(MODULE_ID, CARD_FLAG)?.reviewMessageId);
     if (review) ui.chat?.updateMessage?.(review);
   }
 
   static _abandon(cardId) {
     const pending = this._pending.get(cardId);
-    if (!pending || pending.settled) return;
+    if (!pending) return;
     pending.settled = true;
     pending.workflow.aborted = true;
+    pending.workflow.hitTargets?.clear();
+    pending.workflow.hitTargetsEC?.clear();
     pending.resolve(null);
+    this._pending.delete(cardId);
   }
 
   static _registerSocket() {
@@ -196,7 +206,9 @@ export class AttackReviewManager {
     // A completed mixed roll may be rerolled on the same usage card.
     if (workflow.hardwipeAttack?.key !== key) delete workflow.hardwipeCriticalDamage;
     if (!this.isReviewedWorkflow(workflow) || workflow.hardwipeAttack?.key === key || workflow.aborted) return;
-    const card = workflow.chatCard;
+    // Ready Set Midi may return a clone with unsent changes. Persist and verify
+    // the review on the actual chat document, including with chat caching on.
+    const card = game.messages.get(workflow.itemCardId ?? workflow.chatCard?.id);
     if (!card) throw new Error("The attack has no chat card for GM approval.");
     const melee = !!workflow.attackRoll && HardwipeRules._isMeleeAttack(workflow.attackRoll, workflow.activity);
     const entries = [];
@@ -222,38 +234,65 @@ export class AttackReviewManager {
     };
     workflow.hardwipeAttack = { entries, pending: true, key };
     // Establish the wait before the review can render on the GM's client.
-    if (!this._pending.get(card.id) || this._pending.get(card.id).settled) {
-      let resolve;
-      const promise = new Promise(done => { resolve = done; });
-      this._pending.set(card.id, { workflow, promise, resolve, settled: false });
+    const previous = this._pending.get(card.id);
+    if (previous) {
+      if (previous.workflow !== workflow) previous.workflow.aborted = true;
+      previous.resolve(null);
     }
-    await card.setFlag(MODULE_ID, CARD_FLAG, state);
-    {
-      let reviewId = null;
-      try {
-        const payload = {
-            cardId: card.id, attackKey: key, melee, natural: state.natural, kind: state.kind,
-            targets: entries.map(({ uuid, name, img, total, ac, suggested, locked, reason }) => ({
-              uuid, name, img, total, ac: Number.isFinite(ac) ? ac : null, suggested, locked, reason
-            }))
-          };
-        if (game.user.isGM) reviewId = await this._createReview(payload, game.user.id);
-        else if (game.users.activeGM && this._socket) reviewId = await this._socket.executeAsGM("postAttackReview", payload);
-      } catch (error) {
-        console.warn(`${MODULE_ID} | Attack review could not reach a GM`, error);
-      }
-      if (reviewId) {
-        // Damage is still rolled for pending targets; the GM's decision removes misses before it is applied.
-        for (const entry of entries) {
-          workflow.hitTargets.add(entry.token);
-          const display = workflow.hitDisplayData?.[entry.uuid];
-          if (display) { display.hitClass = "hardwipe-pending"; display.hitSymbol = "fa-hourglass-half"; }
-        }
-        await card.setFlag(MODULE_ID, `${CARD_FLAG}.reviewMessageId`, reviewId);
-      } else {
-        await this._stop(workflow);
-      }
+    let resolve;
+    const promise = new Promise(done => { resolve = done; });
+    const pending = { workflow, promise, resolve, settled: false, key };
+    this._pending.set(card.id, pending);
+    const ownsReview = () => this._pending.get(card.id) === pending
+      && workflow.hardwipeAttack?.key === key && attackKey(workflow) === key;
+    const current = () => !workflow.aborted && ownsReview();
+    // A retroactive reroll can arrive while the old link is being saved. Never let it
+    // write through the replacement state, or let an old failure cancel the new roll.
+    const prior = previous?.link ?? previous?.saved;
+    const prepare = async () => {
+      if (prior) await prior.catch(() => {}); // Each generation handles its own failed writes.
+      if (!current()) return;
+      const write = !previous && workflow.queueAttackCardFlags?.(MODULE_ID, { [CARD_FLAG]: state });
+      pending.batched = !!write;
+      await (write || card.setFlag(MODULE_ID, CARD_FLAG, state));
+      if (current() && (!this._matchesAttack(card, key, workflow) || card.getFlag(MODULE_ID, CARD_FLAG)?.status !== "pending"))
+        throw new Error("Pending attack was not saved.");
+    };
+    // Midi can prepare damage in parallel. Only display it on a durable pending
+    // card, and keep application blocked until both the link and ruling arrive.
+    for (const entry of entries) {
+      workflow.hitTargets.add(entry.token);
+      const display = workflow.hitDisplayData?.[entry.uuid];
+      if (display) { display.hitClass = "hardwipe-pending"; display.hitSymbol = "fa-hourglass-half"; }
     }
+    pending.saved = prepare();
+    const post = async () => {
+      await pending.saved;
+      if (!current()) return;
+      if (!game.user.isGM && (!game.users.activeGM || !this._socket)) return this._stop(workflow);
+      const payload = {
+        cardId: card.id, attackKey: key, melee, natural: state.natural, kind: state.kind,
+        targets: entries.map(({ uuid, name, img, total, ac, suggested, locked, reason }) => ({
+          uuid, name, img, total, ac: Number.isFinite(ac) ? ac : null, suggested, locked, reason
+        }))
+      };
+      const reviewId = game.user.isGM ? await this._createReview(payload, game.user.id)
+        : await this._socket.executeAsGM("postAttackReview", payload);
+      if (!current()) return;
+      if (!reviewId) return this._stop(workflow);
+      pending.reviewId = reviewId;
+      pending.link = card.setFlag(MODULE_ID, `${CARD_FLAG}.reviewMessageId`, reviewId);
+      await pending.link;
+      if (current() && (!this._matchesAttack(card, key, workflow)
+        || card.getFlag(MODULE_ID, CARD_FLAG)?.reviewMessageId !== reviewId)) throw new Error("Review link was not saved.");
+    };
+    pending.posting = post().catch(async error => {
+      if (!ownsReview()) return;
+      console.warn(`${MODULE_ID} | Attack review could not reach a GM`, error);
+      await this._stop(workflow);
+    });
+    if ((!workflow.activity?.hasDamage && !workflow.otherActivity?.hasDamage)
+      || (!game.user.isGM && (!game.users.activeGM || !this._socket))) await pending.posting;
   }
 
   /** Midi catches hook exceptions, so explicitly abort before it can continue. */
@@ -270,8 +309,12 @@ export class AttackReviewManager {
     workflow.hitTargets?.clear();
     workflow.hitTargetsEC?.clear();
     const card = workflow.chatCard;
-    this._pending.get(card?.id)?.resolve(null);
+    const pending = this._pending.get(card?.id);
+    if (pending && pending.workflow !== workflow) return;
+    pending?.resolve(null);
     this._pending.delete(card?.id);
+    try { await workflow.flushAttackCard?.(); }
+    catch (error) { console.warn(`${MODULE_ID} | Could not flush the failed attack`, error); }
     try { if (card) await card.setFlag(MODULE_ID, `${CARD_FLAG}.unavailable`, true); }
     catch (error) { console.warn(`${MODULE_ID} | Could not record unavailable approval`, error); }
     ui.notifications.error(game.i18n.localize("HARDWIPE.Attack.ReviewUnavailable"));
@@ -297,12 +340,24 @@ export class AttackReviewManager {
   }
 
   static async _holdForDamage(workflow) {
-    const card = workflow?.chatCard;
-    const pending = card && this._pending.get(card.id);
-    if (!pending || pending.workflow !== workflow) return;
-    // The player sees the damage roll while the GM decides; it is applied only after the decision.
-    await workflow.displayDamageRolls();
-    await this._hold(workflow, card, pending);
+    const card = game.messages.get(workflow?.itemCardId ?? workflow?.chatCard?.id);
+    while (card && !workflow.aborted) {
+      const pending = this._pending.get(card.id);
+      if (!pending || pending.workflow !== workflow) return;
+      // Midi can commit pending state and damage in the very same chat update.
+      const together = pending.batched && workflow.batchingAttackCard && pending.key === attackKey(workflow);
+      try {
+        if (!together) await pending.saved;
+        if (workflow.aborted) return;
+        if (this._pending.get(card.id) !== pending) continue;
+        if (together || this._matchesAttack(card, pending.key, workflow)) await workflow.displayDamageRolls();
+      } catch (error) {
+        if (this._pending.get(card.id) !== pending) continue;
+        if (workflow.aborted) return;
+        throw error;
+      }
+      return this._hold(workflow, card, pending);
+    }
   }
 
   static async _holdWithoutDamage(workflow) {
@@ -320,14 +375,20 @@ export class AttackReviewManager {
 
   static async _hold(workflow, card, pending) {
     const decision = await pending.promise;
+    if (decision) await pending.posting;
+    if (workflow.aborted) return;
     const current = this._pending.get(card.id);
-    if (current && current !== pending) return this._hold(workflow, card, current);
+    if (current && current !== pending && current.workflow === workflow) return this._hold(workflow, card, current);
     if (decision === null) return; // Card deleted: Ready Set Midi aborts the workflow.
     // A reroll may have another state transition waiting on the same decision.
-    pending.application ??= Promise.resolve().then(() => this._applyDecision(workflow, card, decision));
+    pending.application ??= Promise.resolve().then(() => this._applyDecision(workflow, game.messages.get(card.id) ?? card, decision));
     await pending.application;
     const replacement = this._pending.get(card.id);
+    if (workflow.aborted) return;
     if (replacement && replacement !== pending) return this._hold(workflow, card, replacement);
+    const state = game.messages.get(card.id)?.getFlag(MODULE_ID, CARD_FLAG);
+    if (!this._matchesAttack(card, decision.key, workflow) || state?.status !== "resolved"
+      || !pending.reviewId || state.reviewMessageId !== pending.reviewId) return this._stop(workflow);
     if (this._pending.get(card.id) === pending) this._pending.delete(card.id);
   }
 
@@ -451,6 +512,7 @@ export class AttackReviewManager {
     const sender = game.users.get(senderId);
     const card = game.messages.get(payload?.cardId);
     if (!sender || !card || card.author?.id !== sender.id) return null;
+    if (!this._matchesAttack(card, payload.attackKey) || card.getFlag(MODULE_ID, CARD_FLAG)?.status !== "pending") return null;
     const attacker = ChatMessage.implementation.getSpeakerActor(card.speaker);
     if (!attacker?.testUserPermission(sender, "OWNER")) return null;
     // Totals, AC and suggestions are the attacker's Ready Set Midi results (cover, flanking and AC effects included).

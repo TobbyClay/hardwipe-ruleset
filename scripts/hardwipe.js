@@ -11,6 +11,7 @@ import { registerCoupDeGrace } from "./hardwipe-coup.js";
 import { registerCardSettings, registerFallenStamps } from "./hardwipe-attack-cards.js";
 import { registerSpellSheetColor } from "./hardwipe-spell-cards.js";
 import { registerCardTools } from "./hardwipe-card-tools.js";
+import { registerRollTiming } from "./hardwipe-roll-timing.js";
 import { registerCardColors } from "./hardwipe-card-colors.js";
 import { ShortRestManager } from "./hardwipe-rests.js";
 import { registerRestReceipts } from "./hardwipe-rest-receipt.js";
@@ -96,6 +97,7 @@ Hooks.once("init", async () => {
   TurnTracker.register();
   registerRequests();
   registerCardTools();
+  registerRollTiming();
   registerComms();
   CrewManager.register();
   registerEdgePlays();
