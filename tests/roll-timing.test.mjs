@@ -1,6 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { registerRollTiming, summarize } from "../scripts/hardwipe-roll-timing.js";
+import { frameCost, registerRollTiming, summarize } from "../scripts/hardwipe-roll-timing.js";
+
+test("frame costs expose timing and package only, without URLs or macro details", () => {
+  const stats = frameCost({ startTime: 10, duration: 175, styleAndLayoutStart: 145, scripts: [
+    { duration: 8 }, { duration: 81, forcedStyleAndLayoutDuration: 31,
+      sourceURL: "https://example.org/modules/slow-addon/secret.js?value=private", sourceFunctionName: "private" }
+  ] });
+  assert.deepEqual([stats.owner, stats.longest, stats.scripts, stats.forced, stats.layout], ["slow-addon", 81, 89, 31, 40]);
+  assert.doesNotMatch(JSON.stringify(stats), /private|secret|example/);
+});
 
 test("timing uses nearest-rank p95, includes stalls and preserves sample order", () => {
   assert.equal(summarize([]), null);
