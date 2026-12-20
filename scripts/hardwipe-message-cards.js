@@ -400,12 +400,14 @@ function rollCard(message, element, content) {
   const [kind, icon] = ROLL_KINDS[message.type] ?? ["roll", "fa-dice"];
   const roll = message.rolls?.[0];
   const flavor = String(message.flavor ?? "").trim();
-  const item = associatedItem(message);
-  const die = roll?.dice?.[0]?.faces;
+  const item = kind === "roll" || kind === "hitDie" ? null : associatedItem(message);
   // The bar names the roll; the title says what it was for (the label already says "Hit Die").
   const title = { hitDie: "", hitPoints: item?.name ?? "", formula: item?.name ?? flavor.split(" - ")[0], recharge: item?.name ?? "" }[kind] ?? flavor;
   let tag = roll?.formula ?? "";
-  if (kind === "hitDie" || kind === "hitPoints") tag = die ? `d${die}` : tag;
+  if (kind === "hitDie" || kind === "hitPoints") {
+    const die = roll?.dice?.[0]?.faces;
+    if (die) tag = `d${die}`;
+  }
   if (kind === "formula" && flavor.includes(" - ")) tag = flavor.split(" - ").slice(1).join(" - ");
   if (kind === "recharge" && roll) tag = t(roll.isSuccess ? "Roll.Recharged" : "Roll.NotRecharged");
   const card = frame(content, { kind, icon, label: t(`Roll.${kind}`), tag, title });
