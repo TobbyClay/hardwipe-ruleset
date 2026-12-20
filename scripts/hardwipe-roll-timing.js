@@ -6,6 +6,23 @@ const clock = value => Math.round(performance.timeOrigin + value);
 const round = value => Math.round(value);
 let session;
 
+// Only record the package hosting slow code. Never include full URLs, user
+// script names, stacks, arguments or the contents of the chat message.
+export function frameCost(frame) {
+  const scripts = [...(frame.scripts ?? [])].sort((a, b) => b.duration - a.duration);
+  const largest = scripts[0];
+  const source = largest?.sourceURL ?? "";
+  const pkg = source.match(/\/(modules|systems)\/([\w-]+)\//);
+  const owner = pkg ? pkg[2] : source.includes("/scripts/foundry.mjs") ? "core" : "other";
+  return {
+    at: clock(frame.startTime), duration: round(frame.duration),
+    layout: frame.styleAndLayoutStart ? round(frame.startTime + frame.duration - frame.styleAndLayoutStart) : 0,
+    scripts: round(scripts.reduce((sum, s) => sum + s.duration, 0)),
+    forced: round(scripts.reduce((sum, s) => sum + (s.forcedStyleAndLayoutDuration || 0), 0)),
+    owner, longest: round(largest?.duration ?? 0)
+  };
+}
+
 export function summarize(values) {
   if (!values.length) return null;
   const sorted = [...values].sort((a, b) => a - b);
@@ -20,9 +37,9 @@ function report() {
   if (!game.user.isGM) return ui.notifications.info("Your local timings are in the browser console under HardwipeTiming.");
   const rows = session?.rows ?? [];
   let body = "";
-  for (const kind of ["dice", "skill", "received", "card to attack", "attack to damage", "damage to decision"]) {
+  for (const kind of ["dice", "skill", "received", "weapon to damage", "received to damage", "card to attack", "attack to damage", "damage to decision"]) {
     const group = rows.filter(r => r.kind === kind && !r.status);
-    for (const key of ["total", "inputQueue", "prepare", "create", "render", "insert", "frames"]) {
+    for (const key of ["total", "inputQueue", "prepare", "create", "render", "insert", "firstFrame", "frames"]) {
       const stats = summarize(group.map(r => r[key]).filter(Number.isFinite));
       if (!stats) continue;
       body += `<tr><td>${kind}</td><td>${key}</td><td>${stats.n}</td><td>${stats.median}</td><td>${stats.p95}</td><td>${stats.max}</td></tr>`;
@@ -52,7 +69,18 @@ function start() {
   function on(name, fn) { listeners.push([name, Hooks.on(name, fn)]); }
   const pending = new Map();
   const usage = new Map();
-  let input, preparing;
+  let framesObserver;
+  if (globalThis.PerformanceObserver?.supportedEntryTypes?.includes("long-animation-frame")) {
+    framesObserver = new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) {
+        const end = entry.startTime + entry.duration;
+        if (!pending.size && !preparing && !rows.slice(-5).some(r => r.end >= clock(entry.startTime) && r.at <= clock(end))) continue;
+        console.info("HardwipeFrame " + JSON.stringify(frameCost(entry)));
+      }
+    });
+    framesObserver.observe({ type: "long-animation-frame" });
+  }
+  let input, preparing, weapon;
   function record(row) {
     if (rows.length >= LIMIT) rows.shift();
     rows.push(row);
@@ -77,8 +105,13 @@ function start() {
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) return;
     for (const state of usage.values()) state.hidden = true;
-    for (const sample of [input, preparing, ...pending.values()]) if (sample) sample.hidden = true;
+    for (const sample of [input, preparing, weapon, ...pending.values()]) if (sample) sample.hidden = true;
   }, { signal });
+  on("dnd5e.preUseActivity", (activity, config) => {
+    const event = config?.event;
+    weapon = activity?.attack && activity.uuid && event?.isTrusted && event.timeStamp > 0
+      ? { uuid: activity.uuid, start: event.timeStamp, hidden: document.hidden } : null;
+  });
   on("chatMessage", (_log, text) => {
     if (input?.kind === "dice") input.confirmed = /^\/(?:r|roll|gmroll|gmr|publicroll|pr|selfroll|sr)\s/i.test(text.replace(/^<p>/i, ""));
   });
@@ -119,6 +152,7 @@ function start() {
     if (inserted != null) row.insert = round(inserted - (rendered ?? received));
     if (end != null) {
       row.frames = round(end - inserted);
+      row.firstFrame = round(sample.firstFrame - inserted);
       row.total = round(end - start);
       row.end = clock(end);
     }
@@ -127,7 +161,13 @@ function start() {
   on("createChatMessage", (message, _options, userId) => {
     if (message.type === "usage" && message.visible && message.isContentVisible) {
       if (usage.size >= LIMIT) usage.delete(usage.keys().next().value);
-      usage.set(message.id, { hidden: document.hidden });
+      const local = userId === game.user.id;
+      const received = now();
+      const click = local && weapon && received - weapon.start < TIMEOUT && received >= weapon.start
+        && message.getAssociatedActivity?.()?.uuid === weapon.uuid ? weapon : null;
+      if (local) weapon = null;
+      usage.set(message.id, { hidden: document.hidden || !!click?.hidden, received,
+        start: local ? click?.start : received, kind: local ? "weapon to damage" : "received to damage" });
       if (!log.isConnected) observeLog();
     }
     if (!message.rolls?.length) return;
@@ -150,7 +190,7 @@ function start() {
   });
   on("renderChatMessageHTML", message => {
     const sample = pending.get(message.id);
-    if (sample) sample.rendered ??= now();
+    if (sample && sample.inserted == null) sample.rendered ??= now();
   });
   // Midi replaces one usage card repeatedly. Ignore updates that do not advance the roll.
   function observeUsage(node, state) {
@@ -170,6 +210,13 @@ function start() {
     if (state.attack && !state.damage && message.rolls.some(r => r instanceof CONFIG.Dice.DamageRoll)) {
       state.damage = time;
       gap("attack to damage", state.attack);
+      if (state.start != null && !state.hidden) {
+        const sample = { id, kind: state.kind, start: state.start, received: state.received };
+        if (!pending.has(id) && pending.size < LIMIT) {
+          pending.set(id, sample);
+          sample.timer = setTimeout(() => finish(sample, "timeout"), TIMEOUT);
+        }
+      }
     }
     if (state.damage && message.flags?.["hardwipe-ruleset"]?.attackReview?.status === "resolved") {
       gap("damage to decision", state.damage);
@@ -184,15 +231,19 @@ function start() {
       if (!sample || sample.inserted != null) continue;
       sample.inserted = now();
       if (sample.hidden || document.hidden) { finish(sample, "background"); continue; }
-      requestAnimationFrame(() => requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
         if (signal.aborted || !pending.has(sample.id)) return;
-        sample.end = now();
-        const card = node.getBoundingClientRect();
-        const view = log.parentElement?.getBoundingClientRect();
-        const visible = node.isConnected && view && card.bottom > view.top && card.top < view.bottom
-          && node.checkVisibility({ opacityProperty: true, visibilityProperty: true });
-        finish(sample, visible ? null : "hidden");
-      }));
+        sample.firstFrame = now();
+        requestAnimationFrame(() => {
+          if (signal.aborted || !pending.has(sample.id)) return;
+          sample.end = now();
+          const card = node.getBoundingClientRect();
+          const view = log.parentElement?.getBoundingClientRect();
+          const visible = node.isConnected && view && card.bottom > view.top && card.top < view.bottom
+            && node.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+          finish(sample, visible ? null : "hidden");
+        });
+      });
     }
   });
   function observeLog() {
@@ -204,13 +255,14 @@ function start() {
   function stop() {
     if (signal.aborted) return;
     controller.abort();
+    framesObserver?.disconnect();
     observer.disconnect();
     for (const [name, id] of listeners) Hooks.off(name, id);
     usage.clear();
     for (const sample of pending.values()) finish(sample, "stopped");
     discard(preparing, "stopped");
     if (input?.confirmed) discard(input, "stopped");
-    input = preparing = null;
+    input = preparing = weapon = null;
     clearTimeout(timer);
     ui.notifications.info("Hardwipe roll timing stopped.");
   }
