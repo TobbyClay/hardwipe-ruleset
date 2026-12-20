@@ -4,13 +4,26 @@
 
 ## What Foundry installs today
 
-The [public release](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest) includes **Hardwipe Ruleset 0.7.57** and **Ready Set Midi 14.0.10.3**. Hardwipe's manifest installs the companion as a dependency.
+The [public release](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest) includes **Hardwipe Ruleset 0.7.58** and **Ready Set Midi 14.0.10.3**. Hardwipe's manifest installs the companion as a dependency.
 
-**Release notes** · [0.7.57](RELEASE-0.7.57.md) · [0.7.56](RELEASE-0.7.56.md) · [0.7.55](RELEASE-0.7.55.md) · [0.7.54](RELEASE-0.7.54.md) · [0.7.53](RELEASE-0.7.53.md) · [0.7.52](RELEASE-0.7.52.md) · [0.7.51](RELEASE-0.7.51.md) · [0.7.50](RELEASE-0.7.50.md) · [0.7.49](RELEASE-0.7.49.md) · [0.7.48](RELEASE-0.7.48.md)
+**Release notes** · [0.7.58](RELEASE-0.7.58.md) · [0.7.57](RELEASE-0.7.57.md) · [0.7.56](RELEASE-0.7.56.md) · [0.7.55](RELEASE-0.7.55.md) · [0.7.54](RELEASE-0.7.54.md) · [0.7.53](RELEASE-0.7.53.md) · [0.7.52](RELEASE-0.7.52.md) · [0.7.51](RELEASE-0.7.51.md) · [0.7.50](RELEASE-0.7.50.md) · [0.7.49](RELEASE-0.7.49.md) · [0.7.48](RELEASE-0.7.48.md)
 
 Ready Set Midi 14.0.10.3 is built from the TypeScript source of the [ready-set-midi](https://github.com/TobbyClay/ready-set-midi) workspace: the 14.0.10.2 companion's changes, now in source, plus the built-in cover calculation adapted from Simple Cover 5e (MIT). Its JavaScript SHA256 is `84693456C81911ABB73BE9286770A11F59FF2C57B408E5D8A5A8407A1DCCD382`.
 
 0.7.47 was built and documented but never published on GitHub; everything in it shipped in 0.7.48, so the previous public installer was 0.7.40. The 0.7.41 audited preview below is historical; everything in it shipped too.
+
+## Roll performance in 0.7.58
+
+Ordinary rolls skip Turn updates on sheets with no waiting rows.
+Pending rows still expire as chat advances. Hidden Turn tabs refresh when opened, and requests,
+saves, answers, edits and deletions still update the waiting list. The GM queue only schedules
+redraws while open. Roll Tracker shares one archive snapshot per write batch.
+
+For a runtime check, open the same test character on separate GM and player clients. With Turn
+hidden, alternate plain dice and Investigation checks. Watch `renderHardwipeCharacterSheet` on
+both clients for unwanted redraws. Send a request, open Turn, then close, reopen and delete the
+request from the GM client. Verify the player can act only on current rows. Measure input to
+visible chat on both clients separately from sheet redraw counts.
 
 ## Audited preview
 

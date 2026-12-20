@@ -157,11 +157,14 @@ let writes = Promise.resolve();
 function mutate(task) {
   const run = writes.then(async () => {
     if (!game.user.isGM) throw new Error("Only a GM can change the Roll Tracker.");
-    let archive = null;
-    const before = JSON.stringify(readCurrent());
+    let archive = null, snapshot;
+    const current = readCurrent();
+    const before = JSON.stringify(current);
     const state = {
-      current: foundry.utils.deepClone(readCurrent()),
-      get archive() { return archive ??= foundry.utils.deepClone(readArchive()); },
+      current: foundry.utils.deepClone(current),
+      // Reuse one read for the whole batch. Only copy and write archived sessions when edited.
+      get archivedSessions() { return archive ?? (snapshot ??= readArchive()); },
+      get archive() { return archive ??= foundry.utils.deepClone(this.archivedSessions); },
       set archive(value) { archive = value; }
     };
     const result = await task(state);
@@ -186,7 +189,7 @@ function sessionAt(sessions, t) {
 function holderOf(state, key) {
   if (state.current.session?.records?.[key]) return state.current.session;
   if (state.current.unfiled.records[key]) return state.current.unfiled;
-  if (!readArchive().some(session => session.records?.[key])) return null;
+  if (!state.archivedSessions.some(session => session.records?.[key])) return null;
   return state.archive.find(session => session.records?.[key]) ?? null;
 }
 
@@ -206,7 +209,7 @@ function place(state, records, names) {
     let target = null;
     if (current && record.t >= current.start) target = current;
     else {
-      const hit = sessionAt(readArchive(), record.t);
+      const hit = sessionAt(state.archivedSessions, record.t);
       if (hit) target = state.archive.find(session => session.id === hit.id);
     }
     file(target ?? state.current.unfiled, record, names);
