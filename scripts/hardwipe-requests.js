@@ -519,6 +519,7 @@ function rollOptions(selected) {
 
 const COMPOSER_ID = "hardwipe-roll-request";
 let Composer = null;
+let queueTimer;
 
 /** The GM's composer. Its class is built on first use: it extends Foundry's ApplicationV2, which unit tests don't load. */
 export const RollRequestComposer = {
@@ -540,7 +541,12 @@ export const RollRequestComposer = {
   /** Redraw the open window's queue tab after the log or the combat changed. */
   refreshQueue() {
     const open = foundry.applications.instances.get(COMPOSER_ID);
-    if (open?.rendered && open.tab === "queue") open.render();
+    if (!open?.rendered || open.tab !== "queue") return;
+    clearTimeout(queueTimer);
+    queueTimer = setTimeout(() => {
+      const current = foundry.applications.instances.get(COMPOSER_ID);
+      if (current?.rendered && current.tab === "queue") current.render();
+    }, 150);
   }
 };
 

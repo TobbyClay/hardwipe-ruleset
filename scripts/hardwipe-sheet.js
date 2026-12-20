@@ -68,6 +68,7 @@ function CyberwareSheetMixin(Base) {
 
     async _onRender(context, options) {
       await super._onRender(context, options);
+      if (options.parts?.length === 1 && options.parts[0] === "turn") return;
       HardwipeSheet._observeCallouts(this);
       if (this.document?.type === "character") applyCustomBanner();
     }
@@ -201,14 +202,30 @@ export class HardwipeSheet {
       /** Combat, movement and Midi markers change outside this actor's updates: redraw only the Turn tab. */
       _hardwipeRefreshTurn() {
         clearTimeout(this._hardwipeTurnTimer);
+        this._hardwipeTurnDirty = true;
+        if (this.tabGroups.primary !== "turn") return;
         this._hardwipeTurnTimer = setTimeout(() => {
-          if (this.rendered) this.render({ parts: ["turn"] });
+          if (this.rendered && this.tabGroups.primary === "turn") this.render({ parts: ["turn"] });
         }, 60);
+      }
+
+      changeTab(tab, group, options) {
+        super.changeTab(tab, group, options);
+        if (this.rendered && group === "primary" && tab === "turn" && this._hardwipeTurnDirty) {
+          clearTimeout(this._hardwipeTurnTimer);
+          // Don't let a click act on stale controls while the replacement part is being built.
+          const stale = this.element.querySelector(".hardwipe-turn-tab");
+          if (stale) stale.inert = true;
+          void this.render({ parts: ["turn"] }).catch(reportError).finally(() => {
+            if (stale?.isConnected) stale.inert = false;
+          });
+        }
       }
 
       _onClose(options) {
         super._onClose(options);
         clearTimeout(this._hardwipeTurnTimer);
+        this._hardwipeTurnDirty = false;
       }
 
       _toggleDeathTray(open) {
@@ -225,7 +242,10 @@ export class HardwipeSheet {
       async _preparePartContext(partId, context, options) {
         context = await super._preparePartContext(partId, context, options);
         if (partId === "turn") {
+          clearTimeout(this._hardwipeTurnTimer);
+          this._hardwipeTurnDirty = false;
           context.turn = TurnTracker.context(this.actor, { netlinkOpen: this._hardwipeNetlinkOpen, seen: this._hardwipeNetlinkSeen ??= new Set() });
+          this._hardwipeHasWaiting = !!context.turn.waiting?.show;
           // The Roll rules panel sits at the bottom of the Turn tab.
           context.rules = RollRules.sheetContext(this.actor);
         }

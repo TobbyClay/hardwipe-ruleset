@@ -262,8 +262,7 @@ export async function sweep(now = Date.now()) {
 let sweepTimer = null;
 const soonSweep = () => { clearTimeout(sweepTimer); sweepTimer = setTimeout(() => void sweep(), 400); };
 
-let queueTimer = null;
-const refreshQueue = () => { clearTimeout(queueTimer); queueTimer = setTimeout(() => RollRequestComposer.refreshQueue(), 150); };
+const refreshQueue = () => RollRequestComposer.refreshQueue();
 
 /* Wiring --------------------------------------------------------------------------------------------- */
 

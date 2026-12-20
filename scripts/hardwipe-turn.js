@@ -265,10 +265,19 @@ export class TurnTracker {
       Hooks.on(hook, combatant => this._refreshActor(combatant.actor));
     }
     // Requests, save cards and their answers change "Waiting on you".
-    for (const hook of ["createChatMessage", "updateChatMessage", "deleteChatMessage"]) Hooks.on(hook, () => this._refreshAll());
-    Hooks.on("createChatMessage", message => this._onAnswer(message));
+    Hooks.on("createChatMessage", message => {
+      this._onAnswer(message);
+      const flags = message.flags?.[MODULE_ID];
+      // Even unrelated posts can age an existing request out of the last 60 messages.
+      // They cannot add a row to an empty strip. Updates and deletes can reveal older rows.
+      const affectsWaiting = message.type === "request" || message.type === "save"
+        || flags?.saves || flags?.concentrationCheck || message.flags?.dnd5e?.requestResult;
+      this._refreshAll({ waitingOnly: !affectsWaiting });
+    });
+    Hooks.on("deleteChatMessage", () => this._refreshAll());
     Hooks.on("updateChatMessage", (message, changes) => {
       if (foundry.utils.hasProperty(changes, "flags.dnd5e.requestResult")) this._onAnswer(message);
+      this._refreshAll();
     });
     // A crew member priming or firing a maneuver changes every crew member's Crew group.
     for (const hook of ["createActiveEffect", "updateActiveEffect", "deleteActiveEffect"]) {
@@ -509,8 +518,9 @@ export class TurnTracker {
     for (const combatant of combat?.combatants ?? []) this._refreshActor(combatant.actor);
   }
 
-  static _refreshAll() {
+  static _refreshAll({ waitingOnly = false } = {}) {
     for (const app of foundry.applications.instances.values()) {
+      if (waitingOnly && !app._hardwipeHasWaiting) continue;
       if (app.rendered && typeof app._hardwipeRefreshTurn === "function") app._hardwipeRefreshTurn();
     }
   }
@@ -664,7 +674,7 @@ export class TurnTracker {
   /** Roll something this character owes, as the card's own button would. */
   static async rollWaiting(actor, target, event) {
     const message = game.messages.get(target.dataset.messageId);
-    if (!message) return;
+    if (!message || closedOf(message)) return;
     switch (target.dataset.source) {
       case "request": return rollFor(message, actor, Number(target.dataset.option ?? -1), event);
       case "save": {
