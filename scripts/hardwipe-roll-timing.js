@@ -20,7 +20,7 @@ function report() {
   if (!game.user.isGM) return ui.notifications.info("Your local timings are in the browser console under HardwipeTiming.");
   const rows = session?.rows ?? [];
   let body = "";
-  for (const kind of ["dice", "skill", "received"]) {
+  for (const kind of ["dice", "skill", "received", "card to attack", "attack to damage", "damage to decision"]) {
     const group = rows.filter(r => r.kind === kind && !r.status);
     for (const key of ["total", "inputQueue", "prepare", "create", "render", "insert", "frames"]) {
       const stats = summarize(group.map(r => r[key]).filter(Number.isFinite));
@@ -31,7 +31,8 @@ function report() {
   void foundry.applications.api.DialogV2.wait({
     window: { title: "Hardwipe · Roll timing" }, position: { width: 565 },
     content: `<p>Local timings in ms. The total ends at the second animation frame after insertion.
-      Received rolls start at local receipt. Their totals exclude the sender and network.</p>
+      Received rolls start at local receipt. Combat gaps measure updates to one card.
+      Damage to decision includes GM response and delivery.</p>
       <table><thead><tr><th>Roll</th><th>Stage</th><th>N</th><th>Median</th><th>95th</th><th>Max</th></tr></thead>
       <tbody>${body}</tbody></table>
       <p>${rows.filter(r => r.status).length} incomplete or hidden samples excluded.
@@ -50,6 +51,7 @@ function start() {
   const listeners = [];
   function on(name, fn) { listeners.push([name, Hooks.on(name, fn)]); }
   const pending = new Map();
+  const usage = new Map();
   let input, preparing;
   function record(row) {
     if (rows.length >= LIMIT) rows.shift();
@@ -74,6 +76,7 @@ function start() {
   document.addEventListener("keydown", capture, { capture: true, signal });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) return;
+    for (const state of usage.values()) state.hidden = true;
     for (const sample of [input, preparing, ...pending.values()]) if (sample) sample.hidden = true;
   }, { signal });
   on("chatMessage", (_log, text) => {
@@ -122,6 +125,11 @@ function start() {
     record(row);
   }
   on("createChatMessage", (message, _options, userId) => {
+    if (message.type === "usage" && message.visible && message.isContentVisible) {
+      if (usage.size >= LIMIT) usage.delete(usage.keys().next().value);
+      usage.set(message.id, { hidden: document.hidden });
+      if (!log.isConnected) observeLog();
+    }
     if (!message.rolls?.length) return;
     const received = now();
     const local = userId === game.user.id;
@@ -144,8 +152,34 @@ function start() {
     const sample = pending.get(message.id);
     if (sample) sample.rendered ??= now();
   });
+  // Midi replaces one usage card repeatedly. Ignore updates that do not advance the roll.
+  function observeUsage(node, state) {
+    const id = node.dataset.messageId;
+    const message = game.messages.get(id);
+    if (!message?.isContentVisible || !message.visible) return;
+    const time = now();
+    state.card ??= time;
+    const gap = (kind, start) => record({
+      id, kind, at: clock(start), end: clock(time), total: round(time - start),
+      status: state.hidden ? "background" : undefined
+    });
+    if (!state.attack && message.rolls.some(r => r instanceof CONFIG.Dice.D20Roll)) {
+      state.attack = time;
+      gap("card to attack", state.card);
+    }
+    if (state.attack && !state.damage && message.rolls.some(r => r instanceof CONFIG.Dice.DamageRoll)) {
+      state.damage = time;
+      gap("attack to damage", state.attack);
+    }
+    if (state.damage && message.flags?.["hardwipe-ruleset"]?.attackReview?.status === "resolved") {
+      gap("damage to decision", state.damage);
+      usage.delete(id);
+    }
+  }
   const observer = new MutationObserver(records => {
     for (const record of records) for (const node of record.addedNodes) {
+      const state = usage.get(node.dataset?.messageId);
+      if (state) observeUsage(node, state);
       const sample = pending.get(node.dataset?.messageId);
       if (!sample || sample.inserted != null) continue;
       sample.inserted = now();
@@ -172,6 +206,7 @@ function start() {
     controller.abort();
     observer.disconnect();
     for (const [name, id] of listeners) Hooks.off(name, id);
+    usage.clear();
     for (const sample of pending.values()) finish(sample, "stopped");
     discard(preparing, "stopped");
     if (input?.confirmed) discard(input, "stopped");

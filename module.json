@@ -55,7 +55,7 @@
         "type": "module",
         "compatibility": {
           "minimum": "14.0.10.3",
-          "verified": "14.0.10.3"
+          "verified": "14.0.10.4"
         },
         "manifest": "https://github.com/TobbyClay/hardwipe-ruleset/releases/latest/download/ready-set-midi-module.json"
       }

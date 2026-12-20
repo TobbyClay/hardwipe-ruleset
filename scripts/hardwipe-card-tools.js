@@ -112,9 +112,11 @@ export function registerCardTools() {
   Hooks.once("ready", () => {
     // These otherwise load over the socket in sequence on the first die and skill check.
     // Use the active system's templates and Foundry's shared cache without delaying ready.
-    const check = CONFIG.ChatMessage.dataModels?.check;
-    const paths = [CONFIG.ChatMessage.template, Roll.CHAT_TEMPLATE, Roll.TOOLTIP_TEMPLATE,
-      check?.metadata?.template, check?.metadata?.summaryTemplate, check?.ROLL_TEMPLATE];
+    const paths = [CONFIG.ChatMessage.template, Roll.CHAT_TEMPLATE, Roll.TOOLTIP_TEMPLATE];
+    for (const type of ["check", "usage", "attack", "damage"]) {
+      const model = CONFIG.ChatMessage.dataModels?.[type];
+      paths.push(model?.metadata?.template, model?.metadata?.summaryTemplate, model?.ROLL_TEMPLATE);
+    }
     void foundry.applications.handlebars.loadTemplates(paths.filter(Boolean))
       .catch(error => console.warn("Hardwipe | Roll template preload failed", error));
     applyTextSize();

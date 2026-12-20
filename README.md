@@ -8,7 +8,7 @@ Hardwipe is a Foundry VTT module for running a Cyberpunk-flavoured game on the D
 
 [Design a special item or feature](docs/GM.md#design-a-special-card) · [Run Gantry and fit the Kagemusha limbs](docs/Compendium.md#gantry-and-the-kagemusha-frame)
 
-> **Hardwipe 0.7.59** pairs with **Ready Set Midi 14.0.10.3**. The [release](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest) carries both modules. [First rolls and timing diagnostics](docs/RELEASE-0.7.59.md)
+> **Hardwipe 0.7.59** pairs with **Ready Set Midi 14.0.10.4**. The [release](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest) carries both modules. [Faster pending attacks, first rolls and timing diagnostics](docs/RELEASE-0.7.59.md)
 
 ## Your body is your loadout
 
@@ -271,7 +271,7 @@ The GM pairs each player character with an NPC and enters a memory. Players keep
 
 ## Install
 
-Built and tested on **Foundry VTT 14.367 · D&D5e 6.0.6 · Ready Set Midi 14.0.10.3**.
+Built and tested on **Foundry VTT 14.367 · D&D5e 6.1.2 · Ready Set Midi 14.0.10.4**.
 
 1. In Foundry Setup, open **Add-on Modules → Install Module**.
 2. Paste this manifest:
