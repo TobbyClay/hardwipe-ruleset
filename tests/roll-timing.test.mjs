@@ -11,6 +11,16 @@ test("frame costs expose timing and package only, without URLs or macro details"
   assert.doesNotMatch(JSON.stringify(stats), /private|secret|example/);
 });
 
+test("separates the largest layout flush from the longest script without exposing script paths", () => {
+  const stats = frameCost({ startTime: 0, duration: 100, scripts: [
+    { duration: 55, sourceURL: "/scripts/foundry.mjs", forcedStyleAndLayoutDuration: 2 },
+    { duration: 40, sourceURL: "/modules/layout-test/private.js", forcedStyleAndLayoutDuration: 38 }
+  ] });
+  assert.deepEqual([stats.owner, stats.flushOwner, stats.longestFlush, stats.forced], ["core", "layout-test", 38, 40]);
+  assert.doesNotMatch(JSON.stringify(stats), /private/);
+  assert.equal(frameCost({ startTime: 0, duration: 60 }).flushOwner, null);
+});
+
 test("timing uses nearest-rank p95, includes stalls and preserves sample order", () => {
   assert.equal(summarize([]), null);
   assert.deepEqual(summarize([400, 100]), { n: 2, median: 250, p95: 400, max: 400 });
