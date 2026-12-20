@@ -1,4 +1,4 @@
-const ID = "hardwipe-ruleset";
+import { MODULE_ID as ID, saveAttackFlag } from "./hardwipe-state.js";
 const FLAG = "rangedAdvisory";
 const MANUAL_OPTIONS = "hardwipeManualAttackModes";
 const MANUAL_TOP = "hardwipeManualAttackConfig";
@@ -270,8 +270,9 @@ export class RangedAttackManager {
    * the rolling client, as before. The readout is drawn only for the attacker's owner and the GM.
    */
   static async _record(workflow) {
-    if (!workflow.attackRoll || !workflow.chatCard || !workflow.activity?.attack) return;
+    if (!workflow.attackRoll || !workflow.activity?.attack) return;
     const card = workflow.chatCard;
+    if (!card) return;
     const finalMode = workflow.attackRoll.options?.attackMode ?? workflow.attackMode;
     const finalType = workflow.activity?.getActionType?.(finalMode) ?? workflow.activity?.actionType;
     let data;
@@ -294,12 +295,12 @@ export class RangedAttackManager {
       if (this._attackerAdvisories.size > 200) this._attackerAdvisories.delete(this._attackerAdvisories.keys().next().value);
       const current = card.getFlag(ID, FLAG);
       if (!sources.length) {
-        if (current) await card.unsetFlag(ID, FLAG);
+        if (current) await game.messages.get(card.id)?.unsetFlag(ID, FLAG);
         return;
       }
       const publicData = { version: 4, mode: data.manual ? "manual" : "auto" };
       if (workflow.actor?.hasPlayerOwner) publicData.sources = maskTargetSources(sources, game.i18n.localize("HARDWIPE.Advisory.FromTarget"));
-      if (JSON.stringify(current) !== JSON.stringify(publicData)) await card.setFlag(ID, FLAG, publicData);
+      if (JSON.stringify(current) !== JSON.stringify(publicData)) await saveAttackFlag(workflow, card, FLAG, publicData);
     } catch (error) {
       console.warn(`${ID} | Midi attribution could not be attached to the attack card`, error);
     }

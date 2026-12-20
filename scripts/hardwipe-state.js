@@ -1,5 +1,15 @@
 export const MODULE_ID = "hardwipe-ruleset";
 
+/** Join Midi's open weapon write. Never call setFlag on a staged document or a cached clone. */
+export async function saveAttackFlag(workflow, card, key, value) {
+  if (workflow.batchingAttackCard) {
+    return workflow.performThrottledUpdate(card, { flags: { [MODULE_ID]: { [key]: value } } });
+  }
+  if (workflow.unpublishedCard) await workflow.flushAttackCard();
+  const live = game.messages.get(card.id);
+  if (live && !workflow.aborted) await live.setFlag(MODULE_ID, key, value);
+}
+
 export const FLAGS = {
   EDGE: "edge",
   STRIKES: "strikes",

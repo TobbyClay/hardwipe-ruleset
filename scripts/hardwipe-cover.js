@@ -6,8 +6,8 @@ import { WallTargeting } from "./hardwipe-wall-targeting.js";
 import { AreaWallManager } from "./hardwipe-area-walls.js";
 import { planWallWear } from "./hardwipe-wall-wear.js";
 import { bandOfWall, elevationChanged, wallStopsLine } from "./hardwipe-wall-height.js";
+import { MODULE_ID, saveAttackFlag } from "./hardwipe-state.js";
 
-const MODULE_ID = "hardwipe-ruleset";
 const STATE_FLAG = "coverAttack";
 const HISTORY_FLAG = "coverHistory";
 const LEDGER_FLAG = "coverDamageLedger";
@@ -425,10 +425,12 @@ export class CoverManager {
     if (!this._enabled() || !isWeapon(workflow?.activity) || workflow.hardwipeDirectWall) return;
     const records = [...(this._records.get(workflow)?.values() ?? [])];
     workflow.hardwipeCoverImpacts = records;
-    const message = game.messages.get(workflow.itemCardId);
+    const message = game.messages.get(workflow.itemCardId) ?? workflow.unpublishedCard;
     if (!message || (!game.user.isGM && message.author?.id !== game.user.id)) return;
-    const previous = message.getFlag(MODULE_ID, STATE_FLAG) ?? {};
-    await message.setFlag(MODULE_ID, STATE_FLAG, {
+    const previous = message.getFlag(MODULE_ID, STATE_FLAG);
+    // A clear shot needs no cover document write. Rerolls still clear old impacts.
+    if (!records.length && !previous) return;
+    await saveAttackFlag(workflow, message, STATE_FLAG, {
       ...previous, version: 1, workflowId: String(workflow.id), sceneId: sceneOf(workflow.token)?.id,
       attackerId: documentOf(workflow.token)?.id, itemUuid: workflow.item?.uuid,
       activityId: workflow.activity?.id, records, pending: false, reviewPosted: false,
@@ -447,18 +449,28 @@ export class CoverManager {
 
   static async _onDamage(workflow) {
     if (!this._enabled() || !isWeapon(workflow?.activity) || !workflow.hardwipeCoverImpacts?.length) return;
-    const message = game.messages.get(workflow.itemCardId);
     const rolls = workflow.damageRolls ?? [];
     const damage = this._sumDamage(rolls);
     if (!damage) return;
-    if (!message || message.author?.id !== game.user.id) return;
-    const state = message.getFlag(MODULE_ID, STATE_FLAG);
+    const card = workflow.chatCard;
+    if (!card || card.author?.id !== game.user.id) return;
+    const state = card.getFlag(MODULE_ID, STATE_FLAG);
     if (!state || state.reviewPosted || state.confirmedBy || state.dismissedBy) return;
     // Record the proposal only. The active GM applies it after an explicit decision.
+    const proposal = { ...state, damageRolls: rolls.map(roll => roll.toJSON()), damageReady: true, pending: true,
+      wallStates: this._snapshotWallStates(game.scenes.get(state.sceneId), state.records) };
+    const combined = workflow.batchingAttackCard;
+    if (combined) await saveAttackFlag(workflow, card, STATE_FLAG, proposal);
     await workflow.displayDamageRolls();
-    await workflow.performThrottledUpdate(message, {}, true);
-    await message.setFlag(MODULE_ID, STATE_FLAG, { ...state, damageRolls: rolls.map(roll => roll.toJSON()), damageReady: true, pending: true,
-      wallStates: this._snapshotWallStates(game.scenes.get(state.sceneId), state.records) });
+    const message = game.messages.get(card.id);
+    if (!message || workflow.aborted || message.author?.id !== game.user.id) return;
+    if (!combined) {
+      await workflow.performThrottledUpdate(message, {}, true);
+      await message.setFlag(MODULE_ID, STATE_FLAG, proposal);
+    }
+    const saved = message.getFlag(MODULE_ID, STATE_FLAG);
+    if (!saved?.pending || saved.reviewPosted || saved.confirmedBy || saved.dismissedBy
+      || stableJSON(saved.damageRolls) !== stableJSON(proposal.damageRolls)) return;
     const gmIds = game.users.contents.filter(user => user.isGM).map(user => user.id);
     const scene = game.scenes.get(state.sceneId);
     const impacts = [], seen = new Set();

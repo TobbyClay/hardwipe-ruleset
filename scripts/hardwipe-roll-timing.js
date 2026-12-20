@@ -238,10 +238,12 @@ function start() {
         requestAnimationFrame(() => {
           if (signal.aborted || !pending.has(sample.id)) return;
           sample.end = now();
-          const card = node.getBoundingClientRect();
+          // A follow-up Midi update can replace the entire card before paint.
+          const current = node.isConnected ? node : log.querySelector(`[data-message-id="${CSS.escape(sample.id)}"]`);
+          const card = current?.getBoundingClientRect();
           const view = log.parentElement?.getBoundingClientRect();
-          const visible = node.isConnected && view && card.bottom > view.top && card.top < view.bottom
-            && node.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+          const visible = current?.isConnected && view && card.bottom > view.top && card.top < view.bottom
+            && current.checkVisibility({ opacityProperty: true, visibilityProperty: true });
           finish(sample, visible ? null : "hidden");
         });
       });

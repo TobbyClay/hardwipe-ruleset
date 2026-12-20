@@ -58,6 +58,7 @@ function quickFold(element, message) {
 
 const watched = new Set();
 let visibility = null;
+let followObserver;
 
 /** Pause a message's looping animations while it is out of view (with a margin, so it is already moving on arrival). */
 function watchMotion(element) {
@@ -74,6 +75,7 @@ function pruneMotion() {
   for (const element of watched) {
     if (element.isConnected) continue;
     visibility?.unobserve(element);
+    followObserver?.unobserve(element);
     quickObserver?.unobserve(element);
     clearTimeout(quickTimers.get(element)?.timer);
     quickTimers.delete(element);
@@ -85,19 +87,62 @@ function pruneMotion() {
 // portrait can leave several rolls below the viewport. Follow on the first frame
 // as well, without moving a reader browsing history or replaying old messages.
 const newRolls = new WeakSet();
+const notificationLogs = new WeakSet();
+
+// When Chat is in the background, Foundry inserts a hidden copy of the roll,
+// opens a gap for it and only then fades it in. Finish those two entrance
+// animations on fresh rolls. Foundry still owns visibility, expiry and dismissal.
+export function finishRollEntrance(element, gap) {
+  for (const animation of element.getAnimations?.() ?? []) {
+    const frames = animation.effect?.getKeyframes?.();
+    if (frames?.length !== 2 || animation.playState !== "running") continue;
+    const [from, to] = frames;
+    const entering = gap ? from.height === "0px" && !!to.height
+      : Number(from.opacity) === 0 && Number(to.opacity) === 1 && from.transform?.startsWith("translateY(");
+    if (entering) animation.finish();
+  }
+}
+
+function watchNotifications(_chat, parts) {
+  const log = parts?.["#chat-notifications"]?.querySelector(".chat-log");
+  if (!log || notificationLogs.has(log)) return;
+  notificationLogs.add(log);
+  const gaps = new WeakSet();
+  new MutationObserver(records => {
+    for (const record of records) {
+      const card = record.previousSibling;
+      if (!card?.dataset?.messageId || !newRolls.has(game.messages.get(card.dataset.messageId))) continue;
+      for (const node of record.addedNodes) {
+        if (!card.hidden || !node.classList?.contains("spacer")) continue;
+        gaps.add(node);
+        finishRollEntrance(node, true);
+      }
+      for (const node of record.removedNodes) {
+        if (gaps.has(node) && !card.hidden) finishRollEntrance(card, false);
+      }
+    }
+  }).observe(log, { childList: true });
+}
 
 function followRoll(message, element) {
   if (!element || !newRolls.has(message)) return;
   const chat = ui.chat;
   if (!chat?.isAtBottom && !chat?.popout?.isAtBottom) return;
-  requestAnimationFrame(() => {
-    if (!element.isConnected || element.nextElementSibling || !element.parentElement?.matches(".chat-log")) return;
-    const log = chat.element?.contains(element) ? chat : chat.popout;
-    if (log?.isAtBottom && log.element?.contains(element)) log.scrollBottom();
+  // Scroll after layout, before paint. Writing scrollTop in an animation frame
+  // can force a second layout of the whole chat log while other modules draw.
+  followObserver ??= new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      followObserver.unobserve(target);
+      if (!target.isConnected || target.nextElementSibling || !target.parentElement?.matches(".chat-log")) continue;
+      const log = ui.chat.element?.contains(target) ? ui.chat : ui.chat.popout;
+      if (log?.isAtBottom && log.element?.contains(target)) log.scrollBottom();
+    }
   });
+  followObserver.observe(element);
 }
 
 export function registerCardTools() {
+  Hooks.on("renderChatInput", watchNotifications);
   Hooks.on("createChatMessage", message => {
     if (message.isRoll || message.type === "usage" || message.flags?.[MODULE_ID]?.attackReviewGM) newRolls.add(message);
   });
@@ -113,6 +158,7 @@ export function registerCardTools() {
     // These otherwise load over the socket in sequence on the first die and skill check.
     // Use the active system's templates and Foundry's shared cache without delaying ready.
     const paths = [CONFIG.ChatMessage.template, Roll.CHAT_TEMPLATE, Roll.TOOLTIP_TEMPLATE];
+    if (game.modules.get("ready-set-midi")?.active) paths.push("modules/ready-set-midi/templates/attribution-tooltip.html");
     for (const type of ["check", "usage", "attack", "damage"]) {
       const model = CONFIG.ChatMessage.dataModels?.[type];
       paths.push(model?.metadata?.template, model?.metadata?.summaryTemplate, model?.ROLL_TEMPLATE);

@@ -222,11 +222,15 @@ test("the first visible attack update withholds provisional hits, misses and cri
 });
 
 test("new rolls follow the pinned log without waiting for artwork or pulling a reader out of history", t => {
-  const original = { Hooks: globalThis.Hooks, ui: globalThis.ui, requestAnimationFrame: globalThis.requestAnimationFrame };
+  const original = { Hooks: globalThis.Hooks, ui: globalThis.ui, ResizeObserver: globalThis.ResizeObserver };
   t.after(() => Object.assign(globalThis, original));
   const hooks = {}, frames = [], calls = [];
   globalThis.Hooks = { on: (event, fn) => { hooks[event] = fn; }, once: () => {} };
-  globalThis.requestAnimationFrame = fn => frames.push(fn);
+  globalThis.ResizeObserver = class {
+    constructor(callback) { this.callback = callback; }
+    observe(target) { frames.push(() => this.callback([{ target }])); }
+    unobserve(target) { assert.equal(target, element); }
+  };
   const element = { querySelector: () => null, isConnected: true, parentElement: { matches: s => s === ".chat-log" } };
   const chat = { isAtBottom: true, element: { contains: el => el === element }, scrollBottom: opts => calls.push(opts) };
   globalThis.ui = { chat };
