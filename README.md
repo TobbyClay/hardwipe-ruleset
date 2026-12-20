@@ -8,7 +8,7 @@ Hardwipe is a Foundry VTT module for running a Cyberpunk-flavoured game on the D
 
 [Design a special item or feature](docs/GM.md#design-a-special-card) · [Run Gantry and fit the Kagemusha limbs](docs/Compendium.md#gantry-and-the-kagemusha-frame)
 
-> **Hardwipe 0.7.60** pairs with **Ready Set Midi 14.0.10.4**. The [release](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest) carries both modules. [Faster pending attacks, first rolls and timing diagnostics](docs/RELEASE-0.7.60.md)
+> **Hardwipe 0.7.61** pairs with **Ready Set Midi 14.0.10.5**. The [release](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest) carries both modules. [Single-message weapon attacks and timing](docs/RELEASE-0.7.61.md)
 
 ## Your body is your loadout
 
@@ -244,7 +244,7 @@ The GM pairs each player character with an NPC and enters a memory. Players keep
 
 ### Set it up
 
-1. **Install Hardwipe 0.7.60 with its Ready Set Midi** (see [Install](#install)). Braindance is built in and needs no separate activation.
+1. **Install Hardwipe 0.7.61 with its Ready Set Midi** (see [Install](#install)). Braindance is built in and needs no separate activation.
 2. **Coming from Braindance Suite?** Restore any running memory with it, then disable that module. While it is enabled, Hardwipe's Braindance stays switched off and tells the GM why.
 3. **Prepare the memory bodies.** Create or import the NPCs into the **Actors** directory; compendium NPCs must be imported first. Give them the weapons, spells and implants the players should have. Installed cyberware works like it does on a character.
 4. **Check who plays whom.** Each player character must be assigned to its player (**User Configuration → Character**) or owned by them.
@@ -271,7 +271,7 @@ The GM pairs each player character with an NPC and enters a memory. Players keep
 
 ## Install
 
-Built and tested on **Foundry VTT 14.367 · D&D5e 6.1.2 · Ready Set Midi 14.0.10.4**.
+Built and tested on **Foundry VTT 14.367 · D&D5e 6.1.2 · Ready Set Midi 14.0.10.5**.
 
 1. In Foundry Setup, open **Add-on Modules → Install Module**.
 2. Paste this manifest:

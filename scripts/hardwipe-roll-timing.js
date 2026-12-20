@@ -169,6 +169,7 @@ function start() {
       usage.set(message.id, { hidden: document.hidden || !!click?.hidden, received,
         start: local ? click?.start : received, kind: local ? "weapon to damage" : "received to damage" });
       if (!log.isConnected) observeLog();
+      return; // A weapon may already include both rolls on its first insertion.
     }
     if (!message.rolls?.length) return;
     const received = now();
