@@ -38,6 +38,93 @@ function fixture(t) {
   return { flow, card, post, links };
 }
 
+test("staging requires a reachable GM and a fresh targeted workflow", t => {
+  const { flow } = fixture(t);
+  assert.equal(Reviews._canBatch(flow), true);
+  game.users.activeGM = null;
+  assert.equal(Reviews._canBatch(flow), false);
+  game.user.isGM = true;
+  assert.equal(Reviews._canBatch(flow), true);
+  flow.targets.clear();
+  assert.equal(Reviews._canBatch(flow), false);
+});
+
+test("an unpublished weapon posts only after its actual combined card is saved", async t => {
+  const { flow, card, post, links } = fixture(t);
+  game.messages.clear();
+  const saved = Promise.withResolvers();
+  let flags, posted = false;
+  Reviews._socket.executeAsGM = () => { posted = true; return post.promise; };
+  flow.unpublishedCard = flow.chatCard = { id: card.id };
+  flow.batchingAttackCard = true;
+  flow.queueAttackCardFlags = (_scope, data) => { flags = data; return saved.promise; };
+  flow.displayDamageRolls = async () => {
+    assert.equal(posted, false);
+    card.state = flags.attackReview;
+    game.messages.set(card.id, card);
+    flow.chatCard = card;
+    delete flow.unpublishedCard;
+    saved.resolve();
+  };
+  await Reviews._onHitsChecked(flow);
+  const hold = Reviews._holdForDamage(flow);
+  post.resolve("private");
+  await Reviews._pending.get(card.id).posting;
+  assert.equal(posted, true);
+  assert.deepEqual(links, ["private"]);
+  Reviews._resolveLocal(card.id, {}, flow.hardwipeAttack.key);
+  await hold;
+  assert.equal(card.state.status, "resolved");
+});
+
+test("a reroll waiting for publication writes to the newly stored weapon", async t => {
+  const { flow, card, post } = fixture(t);
+  game.messages.clear();
+  const saved = Promise.withResolvers();
+  flow.unpublishedCard = flow.chatCard = { id: card.id };
+  flow.queueAttackCardFlags = () => saved.promise;
+  await Reviews._onHitsChecked(flow);
+  flow.attackTotal++;
+  await Reviews._onHitsChecked(flow);
+  flow.chatCard = card;
+  delete flow.unpublishedCard;
+  game.messages.set(card.id, card);
+  saved.resolve();
+  post.resolve("rerolled");
+  await Reviews._pending.get(card.id).posting;
+  assert.equal(card.state.reviewMessageId, "rerolled");
+  assert.equal(card.state.attackKey, flow.hardwipeAttack.key);
+});
+
+test("a cancelled or missing creation cannot approve damage or leave a waiter", async t => {
+  const { flow, card } = fixture(t);
+  game.messages.clear();
+  flow.unpublishedCard = card;
+  flow.flushAttackCard = async () => { flow.chatCard = undefined; delete flow.unpublishedCard; };
+  await Reviews._onHitsChecked(flow);
+  await Reviews._pending.get(card.id).posting;
+  assert.equal(Reviews._pending.size, 0);
+  assert.equal(flow.aborted, true);
+  assert.equal(flow.hitTargets.size, 0);
+  assert.equal(card.state, undefined);
+});
+
+test("abandoning an in-flight weapon cannot write to a late card", async t => {
+  const { flow, card } = fixture(t);
+  game.messages.clear();
+  flow.unpublishedCard = card;
+  const saved = Promise.withResolvers();
+  flow.flushAttackCard = () => saved.promise;
+  await Reviews._onHitsChecked(flow);
+  const { posting } = Reviews._pending.get(card.id);
+  Reviews._abandon(card.id);
+  game.messages.set(card.id, card);
+  saved.resolve();
+  await posting;
+  assert.equal(card.state, undefined);
+  assert.equal(flow.aborted, true);
+});
+
 test("a durable pending preview can precede review delivery but failure aborts application", async t => {
   const { flow, post } = fixture(t);
   await Reviews._onHitsChecked(flow);
