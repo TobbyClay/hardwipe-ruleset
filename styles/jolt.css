@@ -15,7 +15,7 @@
   overflow: hidden;
   background: transparent;
   cursor: none;
-  animation: hardwipe-jolt-return var(--jolt-time) linear both;
+  animation: hardwipe-jolt-return var(--jolt-time) step-end both;
 }
 
 .hardwipe-jolt > * {
@@ -23,7 +23,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  animation: var(--jolt-time) linear both;
+  animation: var(--jolt-time) step-end both;
 }
 
 .hardwipe-jolt-glass {
@@ -51,74 +51,58 @@
 
 .hardwipe-jolt-eyes::before {
   background-image: url("../assets/jolt/silhouette.svg");
-  animation: hardwipe-jolt-reflection var(--jolt-time) ease-in-out both;
+  opacity: 0.25;
 }
 
 .hardwipe-jolt-pale {
   background: url("../assets/jolt/pale.svg") center / 100% 100% no-repeat;
-  animation-name: hardwipe-jolt-leak;
+  animation: hardwipe-jolt-leak var(--jolt-time) ease-out both;
 }
 
+/* A single fracture, then a still pane until the cut. */
 @keyframes hardwipe-jolt-impact {
-  0% { clip-path: circle(6% at 44% 41%); transform: scale(1.08) translate(1%, -2%); }
-  1% { transform: scale(1.06) translate(-2%, 1%); }
-  2.5% { clip-path: circle(48% at 44% 41%); transform: scale(1.04) translate(1%, -0.7%); }
-  4% { transform: scale(1.03) translate(-0.6%, 0.4%); }
-  6% { clip-path: circle(90% at 44% 41%); transform: scale(1.02); }
-  16% { opacity: 1; transform: scale(1); }
-  17%, 100% { opacity: 0; }
+  0% { clip-path: circle(12% at 44% 41%); animation-timing-function: ease-out; }
+  2% { clip-path: circle(90% at 44% 41%); opacity: 1; }
+  10%, 100% { opacity: 0; }
 }
 
 @keyframes hardwipe-jolt-blackout {
-  0%, 15% { opacity: 0; }
-  16%, 100% { opacity: 1; }
+  0% { opacity: 0; }
+  10%, 100% { opacity: 1; }
 }
 
-/* A relay kicks in, then the lenses settle and lock. Sound follows 36% to 84%. */
+/* The stare and the drone cut in and out together. */
 @keyframes hardwipe-jolt-focus {
-  0%, 35.9% { opacity: 0; transform: scale(0.91); }
-  36% { opacity: 1; }
-  38% { opacity: 0.44; }
-  41% { opacity: 1; transform: scale(0.94); }
-  62% { transform: scale(0.98); }
-  64% { transform: scale(1.04); }
-  83.9% { opacity: 1; transform: scale(1.08); }
-  84%, 100% { opacity: 0; transform: scale(1.08); }
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  90%, 100% { opacity: 0; }
 }
 
 @keyframes hardwipe-jolt-leak {
-  0%, 46% { opacity: 0; transform: scale(1.22); }
-  70% { opacity: 0.78; transform: scale(1.05); }
-  84% { opacity: 1; transform: scale(1); }
-  94%, 100% { opacity: 0; transform: scale(1.08); }
+  0%, 60% { opacity: 0; }
+  82% { opacity: 0.8; animation-timing-function: step-end; }
+  90%, 100% { opacity: 0; }
 }
 
 @keyframes hardwipe-jolt-return {
-  0%, 91% { opacity: 1; }
-  100% { opacity: 0; }
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hardwipe-jolt { animation: hardwipe-jolt-fade-out var(--jolt-time) linear both; }
   .hardwipe-jolt-glass { display: none; }
-  .hardwipe-jolt-dark { animation-name: hardwipe-jolt-fade; }
-  .hardwipe-jolt-eyes, .hardwipe-jolt-pale { animation-name: hardwipe-jolt-still; }
-  .hardwipe-jolt-eyes::before { animation: none; opacity: 0.25; }
+  .hardwipe-jolt-dark { animation-timing-function: linear; }
+  .hardwipe-jolt-eyes, .hardwipe-jolt-pale { animation: hardwipe-jolt-still var(--jolt-time) linear both; }
 }
 
-@keyframes hardwipe-jolt-reflection {
-  0%, 42% { opacity: 0; }
-  62% { opacity: 0.29; }
-  73% { opacity: 0.21; }
-  83%, 100% { opacity: 0; }
-}
-
-@keyframes hardwipe-jolt-fade {
-  0% { opacity: 0; }
-  16%, 100% { opacity: 1; }
+@keyframes hardwipe-jolt-fade-out {
+  0%, 90% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 @keyframes hardwipe-jolt-still {
-  0%, 30% { opacity: 0; }
-  42%, 76% { opacity: 1; }
-  88%, 100% { opacity: 0; }
+  0%, 25% { opacity: 0; }
+  35%, 80% { opacity: 1; }
+  90%, 100% { opacity: 0; }
 }

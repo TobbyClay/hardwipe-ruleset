@@ -250,7 +250,7 @@ Consumable cards and the Turn tab read any Active Effect, including your own, so
 
 ## Jolt
 
-Type `/jolt` in chat as GM to play a four-second interruption with sound on every connected screen. The windshield cracks over the current view, the screen goes black, then red eyes and a faint silhouette emerge. Pale green creeps in at the corners before the scene returns. Your own screen plays it too. `/jolt me` plays it on your screen alone, so you can see it before the table does. The command never appears in chat, and nothing in the world changes.
+Type `/jolt` in chat as GM to play a five-second interruption with sound on every connected screen. The windshield cracks over the current view, the screen goes black, then red eyes and a faint silhouette hold still for three seconds. Pale green appears in the corners before a brief blackout and a hard cut back to the scene. Your own screen plays it too. `/jolt me` plays it on your screen alone, so you can see it before the table does. The command never appears in chat, and nothing in the world changes.
 
 The sound follows each client's **Interface** volume. Reduced motion skips the impact animation and fades the image in and out. From a macro, `game.hardwipe.jolt.play()` reaches everyone and `game.hardwipe.jolt.play({ users: [ids] })` reaches the listed users and you. Reaching other clients needs socketlib.
 

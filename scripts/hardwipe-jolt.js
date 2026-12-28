@@ -9,10 +9,10 @@ import { drawWindshield } from "./jolt-glass.js";
 import { MODULE_ID } from "./hardwipe-state.js";
 
 /** Length of the whole cut. styles/jolt.css runs every animation over the same time. */
-export const JOLT_MS = 4200;
-// Fractions of the cut, matching the keyframes: the optics come on at 36% and go out at 84%.
-const ON = 0.36;
-const OFF = 0.84;
+export const JOLT_MS = 5200;
+// Fractions of the cut, matching the keyframes: the optics come on at 30% and go out at 90%.
+const ON = 0.30;
+const OFF = 0.90;
 const ID = "hardwipe-jolt";
 
 let socket = null;

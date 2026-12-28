@@ -1,6 +1,6 @@
 # Hardwipe 0.7.65 · Jolt
 
-The GM can interrupt every connected screen for about four seconds. A windshield fractures over the scene, then the screen cuts to black. Red eyes appear in the dark and Pale green creeps in at the corners before the scene returns.
+The GM can interrupt every connected screen for about five seconds. A windshield fractures over the scene, then the screen cuts to black. The red eyes hold still as Pale green appears in the corners. A brief blackout follows, then the scene cuts back in.
 
 ## Use it
 
