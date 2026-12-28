@@ -34,6 +34,8 @@ import { registerBraindance, initializeBraindance } from "./hardwipe-braindance.
 import { TurnTracker } from "./hardwipe-turn.js";
 import { registerRequests } from "./hardwipe-requests.js";
 import { registerComms } from "./hardwipe-comms.js";
+import { registerLooks } from "./hardwipe-looks.js";
+import { registerDancerDodge } from "./hardwipe-dancer-dodge.js";
 import { CrewManager } from "./hardwipe-crew.js";
 import { registerEdgePlays } from "./hardwipe-edge.js";
 import { registerAreaReposition } from "./hardwipe-area-reposition.js";
@@ -100,6 +102,8 @@ Hooks.once("init", async () => {
   registerRollTiming();
   registerComms();
   CrewManager.register();
+  registerDancerDodge();
+  registerLooks();
   registerEdgePlays();
   registerAreaReposition();
   registerMigrations();

@@ -1,4 +1,5 @@
-import { escapeHTML, plainActivityLabel, repeatsLabel } from "./hardwipe-state.js";
+import { renderDodge } from "./hardwipe-dancer-dodge.js";
+import { MODULE_ID, escapeHTML, plainActivityLabel, repeatsLabel } from "./hardwipe-state.js";
 import { gearBrand } from "./hardwipe-manufacturers.js";
 import { CyberwareManager } from "./hardwipe-cyberware.js";
 import { abilityColor, actionStrip, bindBrief, briefHTML, decorateRollCard, messagesAfter, placeActions, rarityClasses, saveBlock, saveState, shownRarity } from "./hardwipe-attack-cards.js";
@@ -59,6 +60,12 @@ export function renderGearCard(message, element) {
   // Consumables fold the roll card and the actions into one card (hardwipe-consumable-cards.js).
   if (item.type === "consumable") renderConsumable(message, element, panel, item, activity);
   else if (feature && ["heal", "utility", "save", "damage"].includes(activity?.type)) renderConsumable(message, element, panel, item, activity, { feature: true });
+  const dodge = message.flags?.[MODULE_ID]?.dancerDodge;
+  if (feature && dodge) {
+    const art = document.createElement("div");
+    panel.querySelector(".hardwipe-gear-body")?.before(art);
+    renderDodge(art, dodge, message);
+  }
   if (item.type === "tool") renderTool(message, element, panel, item, activity);
   return true;
 }

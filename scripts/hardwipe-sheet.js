@@ -1,3 +1,5 @@
+import { canChangeLooks } from "./hardwipe-looks.js";
+import { openLooks } from "./hardwipe-looks-dialog.js";
 import { MODULE_ID, EdgeManager, StrikesManager, DownedManager, canControlActor, isCharacter, plainActivityLabel } from "./hardwipe-state.js";
 import { awardEdge, openEdgePicker, stabilize } from "./hardwipe-edge.js";
 import { ShieldManager } from "./hardwipe-shields.js";
@@ -185,7 +187,8 @@ export class HardwipeSheet {
     HardwipeCharacterSheet = class HardwipeCharacterSheet extends CyberwareSheetMixin(NativeSheet) {
       static DEFAULT_OPTIONS = {
         classes: ["hardwipe-character-sheet"],
-        actions: { hardwipeRule: onRuleAction, hardwipeTurn: onTurnAction }
+        actions: { hardwipeRule: onRuleAction, hardwipeTurn: onTurnAction,
+          hardwipeLooks() { openLooks(this.actor).catch(reportError); } }
       };
       static PARTS = {
         ...NativeSheet.PARTS,
@@ -257,6 +260,14 @@ export class HardwipeSheet {
         const parts = await super._renderHTML(context, options);
         if (!this.actor.limited) {
           if (parts.sidebar) {
+            if (canChangeLooks(this.actor)) {
+              const button = parts.sidebar.ownerDocument.createElement("button");
+              button.type = "button";
+              button.className = "hardwipe-looks-button always-interactive";
+              button.dataset.action = "hardwipeLooks";
+              button.innerHTML = '<i class="fas fa-images" inert></i>' + label("HARDWIPE.Looks.Title");
+              parts.sidebar.querySelector(".card > .portrait")?.append(button);
+            }
             HardwipeSheet._renderEdge(this.actor, parts.sidebar, true);
             HardwipeSheet._renderStrikes(this.actor, parts.sidebar, true);
           }

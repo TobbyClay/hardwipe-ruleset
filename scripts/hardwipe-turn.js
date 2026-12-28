@@ -2,6 +2,8 @@ import { MODULE_ID, EdgeManager, StrikesManager, DownedManager, canControlActor,
 import { itemDistance } from "./card-readout.js";
 import { CyberwareManager } from "./hardwipe-cyberware.js";
 import { CrewManager, crewData } from "./hardwipe-crew.js";
+import { switchLook } from "./hardwipe-looks.js";
+import { isDancerDodge, postDancerDodge } from "./hardwipe-dancer-dodge.js";
 import { isActionSurge } from "./hardwipe-consumable-cards.js";
 import { pendingSaveTargets, rollPendingSaves } from "./hardwipe-attack-cards.js";
 import { pendingConcentration, rollConcentrationRequest } from "./hardwipe-concentration.js";
@@ -186,6 +188,7 @@ export function attacksPerAction(items, operational = () => true) {
 
 /** The general action an activity performs, read from its name or its item's (Cunning Action's Dash, a Dodge item). */
 export function generalMoveOf(activity) {
+  if (isDancerDodge(activity?.item)) return "dodge";
   const names = [activity?.name, activity?.item?.name, activity?.item?.system?.identifier].map(name => String(name ?? ""));
   return NAMED_MOVES.find(move => names.some(name => new RegExp(`(^|[\\s:(\\-–—])${move}($|[\\s:)\\-–—])`, "i").test(name))) ?? null;
 }
@@ -436,10 +439,12 @@ export class TurnTracker {
     this._reactionBefore.delete(activity?.uuid);
     const actor = activity?.actor;
     if (!actor || actor.type !== "character" || !canControlActor(actor)) return;
+    const move = generalMoveOf(activity);
+    if (move === "dodge" && !isDancerDodge(activity.item)) void switchLook(actor, "dodge").catch(reportError);
     const now = this.now(actor);
     if (!now) return;
     const activation = this._pending.get(activity.uuid) ?? activity.activation?.type ?? "";
-    const use = { activation, attack: isAttackAction(activity), move: generalMoveOf(activity) };
+    const use = { activation, attack: isAttackAction(activity), move };
     if (await this._spendInterrupt(actor, activity, use, now, spentBefore)) return;
     const next = recordUse(this.ledger(actor), use, now);
     if (next) await writeLedger(actor, next);
@@ -653,6 +658,7 @@ export class TurnTracker {
     if (move === "dodge" && CONFIG.statusEffects.some(status => status.id === "dodging") && !actor.statuses?.has("dodging")) {
       await actor.toggleStatusEffect("dodging", { active: true });
     }
+    if (move === "dodge") await postDancerDodge(actor);
     if (move === "hide") await actor.rollSkill({ skill: "ste", event });
     if (attackMove) await this.contestOrRoll(actor, move, event);
   }
