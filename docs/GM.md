@@ -248,6 +248,12 @@ Consumable cards and the Turn tab read any Active Effect, including your own, so
 - **Your own wording:** write a bulleted list in the effect's description and those bullets replace the rows, word for word. Use it for effects that work through macros or rulings rather than changes.
 - **How long it lasts** is the effect's duration: rounds, minutes, hours or days. The ring's length follows it, and on the Turn tab it drains with the time left. An effect with no duration shows a dashed ring and *until removed*.
 
+## Jolt
+
+Type `/jolt` in chat as GM to cut every connected screen to black for about four seconds, with sound. Your own screen plays it too. `/jolt me` plays it on your screen alone, so you can see it before the table does. The command never appears in chat, and nothing in the world changes.
+
+The sound follows each client's **Interface** volume. Reduced motion replaces the cut with a fade. From a macro, `game.hardwipe.jolt.play()` reaches everyone and `game.hardwipe.jolt.play({ users: [ids] })` reaches the listed users and you. Reaching other clients needs socketlib.
+
 ## When something looks wrong
 
 | Symptom | Check |
