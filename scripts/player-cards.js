@@ -136,7 +136,8 @@ function sheetIcon(node, card) {
   } else node.style.backgroundImage = `url("${url}")`;
 }
 
-export function dressSheet(actor, parts, reportError) {
+export function dressSheet(sheet, parts, reportError) {
+  const { actor } = sheet;
   const style = styleFor(actor);
   if (!style) return;
   for (const part of Object.values(parts)) {
@@ -156,7 +157,7 @@ export function dressSheet(actor, parts, reportError) {
     }
   }
   const tab = parts.features;
-  if (!actor.isOwner || !tab || tab.querySelector(".hw-pc-deck")) return;
+  if (!tab || !game.user.isGM || !sheet.isEditMode || !actor.isOwner || tab.querySelector(".hw-pc-deck")) return;
   const deck = tab.ownerDocument.createElement("details");
   deck.className = "hw-pc-deck";
   deck.innerHTML = `<summary>Feature cards · ${esc(titles[style])}</summary><p>Post a rules reminder to chat. Use the sheet to roll or spend resources.</p>`;
@@ -193,7 +194,7 @@ export function dressSheet(actor, parts, reportError) {
   }
   group("", [...cards.values()]);
   if (style === "dragon") group("Like a Dragon · reference only", Object.keys(styles).filter(key => !cards.has(key)).map(key => entryFor(style, key)));
-  if (game.user.isGM && !actor.isToken) {
+  if (!actor.isToken) {
     const setup = deck.ownerDocument.createElement("button");
     setup.type = "button";
     setup.className = "always-interactive";

@@ -261,7 +261,7 @@ export class HardwipeSheet {
       async _renderHTML(context, options) {
         const parts = await super._renderHTML(context, options);
         if (!this.actor.limited) {
-          dressSheet(this.actor, parts, reportError);
+          dressSheet(this, parts, reportError);
           if (parts.sidebar) {
             if (canChangeLooks(this.actor)) {
               const button = parts.sidebar.ownerDocument.createElement("button");
@@ -298,7 +298,7 @@ export class HardwipeSheet {
       // Modify detached parts before native DOM/scroll synchronization, with fresh values each render.
       async _renderHTML(context, options) {
         const parts = await super._renderHTML(context, options);
-        if (!this.actor.limited) dressSheet(this.actor, parts, reportError);
+        if (!this.actor.limited) dressSheet(this, parts, reportError);
         if (!this.actor.limited && parts.inventory) {
           HardwipeSheet._renderShields(this.actor, parts.inventory);
           HardwipeSheet._renderCyberwareInventory(this.actor, parts.inventory);

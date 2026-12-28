@@ -1,0 +1,223 @@
+/* The transparent pane sits over the actual scene until the optics fail. */
+.hardwipe-jolt {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: transparent;
+  cursor: none;
+}
+
+.hardwipe-jolt > :is(div, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hardwipe-jolt-glass {
+  background: radial-gradient(ellipse at 44% 41%, #e2fbffad, #b9edff12 15%, #03111a1f 49%, #01070cc9);
+  animation: hardwipe-jolt-impact var(--jolt-time) step-end both;
+}
+
+/* Close over the live picture from both edges. Overlap at the seam to avoid a stray pixel. */
+.hardwipe-jolt-dark::before,
+.hardwipe-jolt-dark::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: calc(50% + 1px);
+  top: 0;
+  left: 0;
+  transform-origin: top;
+  background: black;
+  animation: hardwipe-jolt-shutter var(--jolt-time) ease-in both;
+}
+
+.hardwipe-jolt-dark::after {
+  top: auto;
+  bottom: 0;
+  transform-origin: bottom;
+}
+
+/* Dropped bands split the colour channels on the live view just before power loss. */
+.hardwipe-jolt-signal::before,
+.hardwipe-jolt-signal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.hardwipe-jolt-signal::before {
+  background:
+    linear-gradient(90deg, #00f3ff88 12%, transparent 12% 35%, #04050a 35% 83%, #ff3f26 83% 91%, transparent 91%) center 35% / 100% 2.5% no-repeat,
+    linear-gradient(transparent 20%, #000c 20% 28%, #ff234f 28% 28.4%, transparent 28.4% 44%,
+      #e1ffff88 44% 45%, #000d 45% 51%, transparent 51% 69%, #78ffff 69% 70%, #09091bcc 70% 73%, transparent 73%),
+    repeating-linear-gradient(#020312aa 0 2px, #82dbe045 2px 3px, transparent 3px 5px);
+  animation: hardwipe-jolt-interference var(--jolt-time) step-end both;
+}
+
+.hardwipe-jolt-signal::after {
+  margin: auto;
+  height: max(3px, 0.65vh);
+  background: radial-gradient(ellipse 8% 450% at center, white 5%, #b4ffff 34%, transparent 100%),
+    linear-gradient(90deg, #4987e200, #a4ebff 12%, white 50%, #a4ebff 88%, #4987e200);
+  box-shadow: 0 -0.35vh 0 #00fff5bb, 0 0.35vh 0 #ff3b5ba6, 0 0 1.2vh 0.35vh #49caff, 0 0 5vh 1vh #238cff99;
+  animation: hardwipe-jolt-line var(--jolt-time) ease-out both;
+}
+
+/* Restart through a lens aperture. Only the scene behind the calibration marks goes out of focus. */
+.hardwipe-jolt-boot {
+  animation: hardwipe-jolt-restore var(--jolt-time) step-end both;
+}
+
+.hardwipe-jolt-boot::before,
+.hardwipe-jolt-boot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+.hardwipe-jolt-boot::before {
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 110vmax black, inset 0 0 3vmin 0.5vmin #33caffaa, inset 0 0 0 2px #ceffff;
+  animation: hardwipe-jolt-iris var(--jolt-time) ease-out both;
+}
+
+.hardwipe-jolt-boot::after {
+  background: url("../assets/jolt/focus.svg") center / min(100vw, 153vh) auto no-repeat;
+  filter: drop-shadow(0 0 3px #0ce0ff);
+  animation: hardwipe-jolt-register var(--jolt-time) ease-out both;
+}
+
+.hardwipe-jolt-eyes {
+  --art-size: min(98vw, 126vh) auto;
+  animation: hardwipe-jolt-focus var(--jolt-time) step-end both;
+}
+
+.hardwipe-jolt-eyes::before,
+.hardwipe-jolt-eyes::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/jolt/optics.svg") center / var(--art-size) no-repeat;
+}
+
+.hardwipe-jolt-eyes::before {
+  background-image: url("../assets/jolt/silhouette.svg");
+  opacity: 0.25;
+}
+
+.hardwipe-jolt-pale {
+  animation: hardwipe-jolt-leak var(--jolt-time) ease-in-out both;
+}
+
+.hardwipe-jolt-pale::before,
+.hardwipe-jolt-pale::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(23vw, 40vh);
+  aspect-ratio: 400 / 260;
+  background: url("../assets/jolt/pale.svg") top left / contain no-repeat;
+  filter: drop-shadow(0 0 4px #5bffab55);
+}
+
+.hardwipe-jolt-pale::after {
+  inset: auto 0 0 auto;
+  transform: rotate(180deg);
+  width: min(17vw, 30vh);
+  opacity: 0.74;
+}
+
+/* The entire windshield is already broken on the first frame. */
+@keyframes hardwipe-jolt-impact {
+  0% { opacity: 1; }
+  10%, 100% { opacity: 0; }
+}
+
+@keyframes hardwipe-jolt-shutter {
+  0%, 7% { transform: scaleY(0); }
+  9% { transform: scaleY(0.86); }
+  10%, 89% { transform: scaleY(1); animation-timing-function: step-end; }
+  90%, 100% { transform: scaleY(0); }
+}
+
+@keyframes hardwipe-jolt-interference {
+  0%, 9.5%, 100% { opacity: 0; backdrop-filter: none; }
+  5.5% { opacity: 1; transform: translateY(0); backdrop-filter: url("#hw-jolt-split"); }
+  6.5% { opacity: 0.65; transform: translateY(-12%); backdrop-filter: contrast(1.9) grayscale(1); }
+  7.5% { opacity: 1; transform: translateY(8%); backdrop-filter: url("#hw-jolt-split"); }
+}
+
+@keyframes hardwipe-jolt-line {
+  0%, 8.5% { opacity: 0; transform: scale(1, 4); }
+  10% { opacity: 1; transform: scale(1, 1.8); }
+  11.5% { opacity: 1; transform: scale(0.92, 0.6); animation-timing-function: ease-in; }
+  14% { opacity: 1; transform: scale(0.013, 2.5); }
+  15%, 100% { opacity: 0; transform: scale(0.002, 0.1); }
+}
+
+@keyframes hardwipe-jolt-restore {
+  0%, 100% { visibility: hidden; backdrop-filter: none; }
+  89.5% { visibility: visible; backdrop-filter: blur(12px) brightness(2) saturate(0); }
+  93% { backdrop-filter: blur(5px) brightness(1.45) saturate(0.25); animation-timing-function: ease-out; }
+  96% { backdrop-filter: blur(1px) contrast(1.35) saturate(0.8); animation-timing-function: ease-out; }
+  99% { backdrop-filter: none; }
+}
+
+@keyframes hardwipe-jolt-iris {
+  0%, 89.5% { width: 0; height: 0; }
+  91.5% { width: 25vmin; height: 25vmin; }
+  93% { width: 22vmin; height: 22vmin; animation-timing-function: ease-in; }
+  97%, 100% { width: 150vmax; height: 150vmax; }
+}
+
+@keyframes hardwipe-jolt-register {
+  0%, 89.5% { opacity: 0; transform: scale(1.2); }
+  91.5% { opacity: 1; transform: scale(0.72); }
+  94% { opacity: 1; transform: scale(0.75); }
+  96% { opacity: 0.92; transform: scale(0.52); }
+  98.5%, 100% { opacity: 0; transform: scale(0.52); }
+}
+
+/* Keep the stare still. The drone fades with the eyes from 70% to 86%. */
+@keyframes hardwipe-jolt-focus {
+  0%, 20% { opacity: 0; }
+  25%, 70% { opacity: 1; animation-timing-function: ease-in-out; }
+  86%, 100% { opacity: 0; }
+}
+
+@keyframes hardwipe-jolt-leak {
+  0%, 48% { opacity: 0; }
+  66%, 76% { opacity: 0.30; }
+  86%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hardwipe-jolt-glass, .hardwipe-jolt-signal, .hardwipe-jolt-boot,
+  .hardwipe-jolt-dark::before, .hardwipe-jolt-dark::after { display: none; }
+  .hardwipe-jolt-dark {
+    background: black;
+    animation: hardwipe-jolt-fade var(--jolt-time) linear both;
+  }
+  .hardwipe-jolt-eyes { animation-timing-function: linear; }
+}
+
+@keyframes hardwipe-jolt-fade {
+  0%, 100% { opacity: 0; }
+  12%, 92% { opacity: 1; }
+}
