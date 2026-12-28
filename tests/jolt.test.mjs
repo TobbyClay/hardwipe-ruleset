@@ -81,11 +81,20 @@ test("a player can neither send a jolt nor fake one from the GM", async t => {
   assert.equal(player.played.length, 1);
 });
 
-test("the sound is scheduled inside the cut and ends with the optics", () => {
-  const stops = [];
+function audioFixture() {
+  const starts = [], stops = [];
   const param = () => ({ value: 0, setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {} });
-  const audioNode = extra => ({ connect(next) { return next; }, start() {}, stop(at) { stops.push(at); }, ...extra });
+  const connected = new Set();
+  const audioNode = extra => ({
+    connect(next) { if (next === context.gainNode) connected.add(this); return next; },
+    disconnect() { connected.delete(this); },
+    start(at) { starts.push(at); },
+    stop(at) { stops.push(at); },
+    ...extra
+  });
   const context = {
+    gainNode: {},
+    state: "running",
     currentTime: 10,
     sampleRate: 8000,
     createGain: () => audioNode({ gain: param() }),
@@ -94,7 +103,36 @@ test("the sound is scheduled inside the cut and ends with the optics", () => {
     createBuffer: (_channels, length) => ({ getChannelData: () => new Float32Array(length) }),
     createBufferSource: () => audioNode({})
   };
-  const length = joltSound(context, audioNode({}));
+  return { context, starts, stops, connected };
+}
+
+test("replaying cuts the old reboot audio without letting its timer mute the new one", t => {
+  const timeout = globalThis.setTimeout;
+  t.after(() => { globalThis.setTimeout = timeout; });
+  const { hooks } = world({ gm: true });
+  const { context, connected } = audioFixture();
+  game.audio = { interface: context };
+  const timers = [];
+  globalThis.setTimeout = fn => timers.push(fn);
+  registerJolt();
+  hooks.chatMessage(null, "/jolt me");
+  const [first] = connected;
+  assert.ok(first);
+  hooks.chatMessage(null, "/jolt me");
+  assert.ok(!connected.has(first));
+  timers[0]();
+  assert.equal(connected.size, 1);
+  timers[1]();
+  assert.equal(connected.size, 0);
+});
+
+test("the drone ends before the reboot and all sound stops before the scene returns", () => {
+  const { context, starts, stops } = audioFixture();
+  const length = joltSound(context, context.gainNode);
+  const off = context.currentTime + 0.86 * JOLT_MS / 1000;
+  const reboot = context.currentTime + 0.92 * JOLT_MS / 1000;
+  assert.ok(stops.includes(off));
+  assert.equal(Math.min(...starts.filter(at => at > off)), reboot);
   assert.ok(length < JOLT_MS / 1000);
   assert.ok(Math.max(...stops) - context.currentTime <= length + 1e-9);
 });
