@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { JOLT_MS, joltCommand, joltSound, registerJolt } from "../scripts/hardwipe-jolt.js";
+import { JOLT_MS, joltCommand, playJolt, registerJolt } from "../scripts/hardwipe-jolt.js";
 
 test("only /jolt and /jolt me are the command", () => {
   assert.equal(joltCommand("/jolt"), "all");
@@ -20,14 +20,14 @@ function world({ gm }) {
     style: { setProperty(name, value) { this[name] = value; } },
     querySelector: () => ({ getContext: () => null }),
     setAttribute() {},
-    remove() { this.gone = true; },
+    remove() { this.isConnected = false; },
     showPopover() { this.shown = true; }
   });
   globalThis.Hooks = { on: (key, fn) => hooks[key] = fn, once: (key, fn) => hooks[key] = fn };
   globalThis.document = {
-    getElementById: () => null,
+    getElementById: id => played.find(element => element.isConnected && element.id === id),
     createElement: () => { const element = node(); played.push(element); return element; },
-    body: { append() {} }
+    body: { append(element) { element.isConnected = true; } }
   };
   globalThis.setTimeout = () => 0;
   globalThis.game = {
@@ -81,58 +81,54 @@ test("a player can neither send a jolt nor fake one from the GM", async t => {
   assert.equal(player.played.length, 1);
 });
 
-function audioFixture() {
-  const starts = [], stops = [];
-  const param = () => ({ value: 0, setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {} });
-  const connected = new Set();
-  const audioNode = extra => ({
-    connect(next) { if (next === context.gainNode) connected.add(this); return next; },
-    disconnect() { connected.delete(this); },
-    start(at) { starts.push(at); },
-    stop(at) { stops.push(at); },
-    ...extra
-  });
-  const context = {
-    gainNode: {},
-    state: "running",
-    currentTime: 10,
-    sampleRate: 8000,
-    createGain: () => audioNode({ gain: param() }),
-    createOscillator: () => audioNode({ frequency: param() }),
-    createBiquadFilter: () => audioNode({ frequency: param() }),
-    createBuffer: (_channels, length) => ({ getChannelData: () => new Float32Array(length) }),
-    createBufferSource: () => audioNode({})
-  };
-  return { context, starts, stops, connected };
-}
-
-test("replaying cuts the old reboot audio without letting its timer mute the new one", t => {
+function audioFixture(t) {
   const timeout = globalThis.setTimeout;
   t.after(() => { globalThis.setTimeout = timeout; });
-  const { hooks } = world({ gm: true });
-  const { context, connected } = audioFixture();
-  game.audio = { interface: context };
-  const timers = [];
-  globalThis.setTimeout = fn => timers.push(fn);
-  registerJolt();
-  hooks.chatMessage(null, "/jolt me");
-  const [first] = connected;
-  assert.ok(first);
-  hooks.chatMessage(null, "/jolt me");
-  assert.ok(!connected.has(first));
-  timers[0]();
-  assert.equal(connected.size, 1);
-  timers[1]();
-  assert.equal(connected.size, 0);
+  world({ gm: true });
+  const sources = [];
+  const context = {
+    currentTime: 1,
+    state: "running",
+    gainNode: {},
+    createBufferSource() {
+      const source = {
+        connect(node) { this.output = node; },
+        start(when, offset) { this.offset = offset; },
+        stop() { this.stopped = true; }
+      };
+      sources.push(source);
+      return source;
+    }
+  };
+  const buffer = { duration: JOLT_MS / 1000 };
+  game.audio = { interface: context, create: () => ({ load: async () => ({ buffer }) }) };
+  return { context, sources };
+}
+
+test("a replay stops the previous sound and uses the Interface mixer", async t => {
+  const { sources, context } = audioFixture(t);
+  const first = playJolt();
+  await Promise.resolve();
+  assert.equal(sources[0].output, context.gainNode);
+  assert.equal(sources[0].offset, 0);
+  playJolt();
+  await Promise.resolve();
+  assert.equal(first.isConnected, false);
+  assert.equal(sources[0].stopped, true);
+  assert.equal(sources.length, 2);
+  assert.equal(sources[1].offset, 0);
 });
 
-test("the drone ends before the reboot and all sound stops before the scene returns", () => {
-  const { context, starts, stops } = audioFixture();
-  const length = joltSound(context, context.gainNode);
-  const off = context.currentTime + 0.86 * JOLT_MS / 1000;
-  const reboot = context.currentTime + 0.92 * JOLT_MS / 1000;
-  assert.ok(stops.includes(off));
-  assert.equal(Math.min(...starts.filter(at => at > off)), reboot);
-  assert.ok(length < JOLT_MS / 1000);
-  assert.ok(Math.max(...stops) - context.currentTime <= length + 1e-9);
+test("a late sound load skips stale frames and cannot restart a dismissed impact", async t => {
+  const { sources, context } = audioFixture(t);
+  playJolt();
+  playJolt();
+  context.currentTime += 0.6;
+  await Promise.resolve();
+  assert.equal(sources.length, 1);
+  assert.ok(Math.abs(sources[0].offset - 0.6) < 1e-6);
+  playJolt();
+  context.currentTime += JOLT_MS / 1000 + 1;
+  await Promise.resolve();
+  assert.equal(sources.length, 1);
 });

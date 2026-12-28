@@ -10,15 +10,10 @@ import { MODULE_ID } from "./hardwipe-state.js";
 
 /** Length of the whole cut. styles/jolt.css runs every animation over the same time. */
 export const JOLT_MS = 8000;
-// Match the stare and the power transitions in styles/jolt.css.
-const ON = 0.25;
-const FADE = 0.70;
-const OFF = 0.86;
-const REBOOT = 0.92;
 const ID = "hardwipe-jolt";
 
 let socket = null;
-let activeOutput = null;
+let activeSource = null;
 
 /** What a line typed in chat asks for: "all", "me", or null when it is not the command. */
 export function joltCommand(text) {
@@ -29,6 +24,10 @@ export function joltCommand(text) {
 export function registerJolt() {
   registerSocket();
   Hooks.once("socketlib.ready", registerSocket);
+  Hooks.once("ready", () => {
+    // The interface context is created only after the first user gesture.
+    game.audio.unlock.then(() => loadJoltSound(game.audio.interface)).catch(warnSound);
+  });
   Hooks.on("chatMessage", (_log, text) => {
     const target = joltCommand(text);
     if (!target || !game.user.isGM) return;
@@ -74,115 +73,53 @@ export function playJolt() {
     <canvas class="hardwipe-jolt-glass"></canvas>
     <div class="hardwipe-jolt-dark"></div>
     <div class="hardwipe-jolt-signal"></div>
+    <div class="hardwipe-jolt-boot"></div>
     <div class="hardwipe-jolt-eyes"></div>
-    <div class="hardwipe-jolt-pale"></div>`;
+    <div class="hardwipe-jolt-pale"></div>
+    <svg width="0" height="0" aria-hidden="true">
+      <defs>
+        <filter id="hw-jolt-split" color-interpolation-filters="sRGB">
+          <feOffset in="SourceGraphic" dx="-14" result="left"/>
+          <feColorMatrix in="left" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+          <feOffset in="SourceGraphic" dx="10"/>
+          <feColorMatrix values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+          <feBlend in2="red" mode="screen"/>
+        </filter>
+      </defs>
+    </svg>`;
   drawWindshield(root.querySelector("canvas"));
   document.body.append(root);
   // The top layer sits above every window and tooltip, whatever their z-index.
   try { root.popover = "manual"; root.showPopover(); } catch { /* the stylesheet's z-index still covers the page */ }
-  // A replay must not let the previous reboot sound during the new blackout.
-  activeOutput?.disconnect();
-  activeOutput = null;
-  let output;
-  setTimeout(() => {
-    root.remove();
-    if (output && output === activeOutput) {
-      output.disconnect();
-      activeOutput = null;
-    }
-  }, JOLT_MS + 100);
-  try {
-    const context = globalThis.game?.audio?.interface;
-    if (context?.gainNode && context.state === "running") {
-      output = activeOutput = context.createGain();
-      output.connect(context.gainNode);
-      joltSound(context, output);
-    }
-  } catch (error) {
-    console.warn("Hardwipe Ruleset | Jolt sound", error);
-  }
+  setTimeout(() => root.remove(), JOLT_MS + 100);
+  playJoltSound(root).catch(warnSound);
   return root;
 }
 
-/** Schedule the impact, power loss, stare and restart on the client's Interface mixer. */
-export function joltSound(context, output, start = context.currentTime) {
-  const seconds = JOLT_MS / 1000;
-  const on = start + ON * seconds;
-  const off = start + OFF * seconds;
-  const reboot = start + REBOOT * seconds;
-  const master = context.createGain();
-  master.gain.value = 0.8;
-  master.connect(output);
+function warnSound(error) {
+  console.warn("Hardwipe Ruleset | Jolt sound", error);
+}
 
-  function sweep(at, from, to, duration, volume, type = "sine") {
-    const source = context.createOscillator();
-    const gain = context.createGain();
-    source.type = type;
-    source.frequency.setValueAtTime(from, at);
-    source.frequency.exponentialRampToValueAtTime(to, at + duration);
-    gain.gain.setValueAtTime(0, at);
-    gain.gain.linearRampToValueAtTime(volume, at + 0.005);
-    gain.gain.exponentialRampToValueAtTime(0.001, at + duration);
-    source.connect(gain).connect(master);
-    source.start(at);
-    source.stop(at + duration);
-  }
+function loadJoltSound(context) {
+  return game.audio.create({ src: `modules/${MODULE_ID}/assets/jolt/optics.mp3`, context }).load();
+}
 
-  sweep(start, 92, 26, 0.5, 0.95);
-  sweep(start + 0.06 * seconds, 1250, 60, 0.55, 0.115, "sawtooth");
-  sweep(start + 0.11 * seconds, 185, 30, 0.28, 0.46);
-
-  const length = Math.floor(context.sampleRate * 0.48);
-  const buffer = context.createBuffer(1, length, context.sampleRate);
-  const samples = buffer.getChannelData(0);
-  // Short, staggered snaps follow the first impact as the cracks travel.
-  for (const delay of [0, 0.035, 0.081, 0.092, 0.16, 0.23, 0.34]) {
-    const offset = Math.floor(context.sampleRate * delay);
-    for (let i = offset; i < length; i++) {
-      const age = (i - offset) / context.sampleRate;
-      samples[i] += (Math.random() * 2 - 1) * Math.exp(-age * (delay ? 90 : 23) - delay * 6);
-    }
-  }
-  const crack = context.createBufferSource();
-  const crackFilter = context.createBiquadFilter();
-  const crackGain = context.createGain();
-  crack.buffer = buffer;
-  crackFilter.type = "highpass";
-  crackFilter.frequency.value = 1700;
-  crackGain.gain.value = 0.3;
-  crack.connect(crackFilter).connect(crackGain).connect(master);
-  crack.start(start);
-
-  const drone = context.createGain();
-  const droneFilter = context.createBiquadFilter();
-  droneFilter.type = "lowpass";
-  droneFilter.frequency.value = 230;
-  drone.gain.setValueAtTime(0, start);
-  drone.gain.setValueAtTime(0, on);
-  drone.gain.linearRampToValueAtTime(0.34, on + 0.06);
-  drone.gain.setValueAtTime(0.34, start + FADE * seconds);
-  drone.gain.linearRampToValueAtTime(0, off);
-  droneFilter.connect(drone).connect(master);
-  // Two saws a fraction apart beat slowly against each other.
-  for (const frequency of [49, 49.6]) {
-    const saw = context.createOscillator();
-    saw.type = "sawtooth";
-    saw.frequency.value = frequency;
-    saw.connect(droneFilter);
-    saw.start(on);
-    saw.stop(off);
-  }
-  const whine = context.createOscillator();
-  const whineGain = context.createGain();
-  whine.frequency.value = 3150;
-  whineGain.gain.value = 0.035;
-  whine.connect(whineGain).connect(drone);
-  whine.start(on);
-  whine.stop(off);
-
-  // A narrow electrical rise and a short relay click as the scene locks back in.
-  sweep(reboot, 280, 2400, 0.42, 0.16, "triangle");
-  sweep(reboot + 0.18, 1850, 3000, 0.14, 0.04);
-  sweep(reboot + 0.38, 690, 65, 0.12, 0.24, "triangle");
-  return reboot + 0.5 - start;
+async function playJoltSound(root) {
+  activeSource?.stop();
+  activeSource = null;
+  const context = globalThis.game?.audio?.interface;
+  if (context?.state !== "running") return;
+  const start = context.currentTime;
+  const { buffer } = await loadJoltSound(context);
+  // A cold load can finish after a replay or dismissal. Never play a late impact.
+  const elapsed = context.currentTime - start;
+  if (!root.isConnected || !buffer || elapsed >= buffer.duration) return;
+  const source = context.createBufferSource();
+  source.buffer = buffer;
+  source.connect(context.gainNode);
+  source.onended = () => {
+    if (activeSource === source) activeSource = null;
+  };
+  activeSource = source;
+  source.start(0, elapsed);
 }

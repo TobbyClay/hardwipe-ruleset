@@ -1,4 +1,4 @@
-// Draw once on impact. CSS reveals the fracture from its strike point and shakes the pane.
+// Draw the entire fracture before mounting the overlay so it appears in one frame.
 export function drawWindshield(canvas) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
