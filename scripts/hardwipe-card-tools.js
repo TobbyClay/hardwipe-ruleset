@@ -1,4 +1,5 @@
 import { compactReadout, waitingOnCard } from "./card-readout.js";
+import { dodgeSnapshot, isDancerDodge } from "./hardwipe-dancer-dodge.js";
 import { MODULE_ID } from "./hardwipe-state.js";
 import { applyTextSize, foldDelayMs, QUICK_FOLD_MS } from "./hardwipe-attack-cards.js";
 import { usesOf } from "./hardwipe-implant-cards.js";
@@ -180,6 +181,10 @@ function snapshot(message) {
   const update = {};
   if (message.type === "usage") {
     const item = message.getAssociatedItem?.();
+    if (isDancerDodge(item)) {
+      const dodge = dodgeSnapshot(item.actor ?? message.getAssociatedActor?.());
+      if (dodge) update[`flags.${MODULE_ID}.dancerDodge`] = dodge;
+    }
     const uses = item ? usesOf(item, message.getAssociatedActivity?.()) : null;
     if (uses) update[`flags.${MODULE_ID}.uses`] = uses;
   }

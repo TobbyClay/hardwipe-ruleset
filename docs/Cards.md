@@ -181,6 +181,19 @@ One card per use: the item with the doses left (a vial each up to three; past th
 
 ## Class features
 
+### Character looks
+
+On an owned Hardwipe character sheet, click **Looks** on the portrait. Upload several portraits together or add existing paths. Each look has a name, a portrait and an optional token. Uploading requires Foundry's file upload permission. Files are stored in the world folder immediately and remain there when you remove a look or cancel.
+
+Choose a thumbnail or **Shuffle**, then **Save & apply**. Leave automatic changes off to stay manual. Dodge, turn start, short rest and long rest each support Off, Random, or a specific look. Random skips the current look when another is available.
+
+- **Dodge card only** keeps the selection for future Dancer Dodge cards without changing the sheet or map. Select **Current sheet portrait** to follow the actor again.
+- **Portrait + matching token** changes the actor portrait. Paired token art updates the prototype and linked tokens on the active scene. An empty token field leaves token art alone. Unlinked copies and tokens on other scenes are unchanged.
+
+**Dancer Dodge** is a Feature Type for a dedicated Dodge feat. Using its activity keeps the normal D&D5e costs, effects and chat controls. The Turn panel's standard Dodge button also posts the card for actors with that feat, using the panel's own action and status handling.
+
+Each use randomly picks Offbeat, Pirouette or Can't Touch This. Chat keeps the actor name, portrait path and design. Transparent portraits give the clearest afterimages. If the browser cannot sample the portrait or it has no strong colors, the design uses its default colors. New cards briefly animate the afterimages, ice rings or heart. Enable reduced motion in your operating system to keep them still.
+
 Features that heal, buff, force a save or just engage use the same one-card layout as consumables, in the feature's orange, with their uses left and when they come back (**0/1 · SR**) in the bar. Features that attack keep the attack card. **Action Surge** reads **+1 Action · this turn**, and on your own turn in combat the Turn tab gives the action back (with a fresh Attack action).
 
 <table>
