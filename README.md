@@ -8,7 +8,7 @@ Hardwipe is a Foundry VTT module for running a Cyberpunk-flavoured game on the D
 
 [Design a special item or feature](docs/GM.md#design-a-special-card) · [Run Gantry and fit the Kagemusha limbs](docs/Compendium.md#gantry-and-the-kagemusha-frame)
 
-> **Hardwipe 0.7.65** pairs with **Ready Set Midi 14.0.10.6**. The [release](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest) carries both modules. [Jolt](docs/RELEASE-0.7.65.md)
+> **Hardwipe 0.7.65** pairs with **Ready Set Midi 14.0.10.6**. [Jolt GM macros](docs/GM.md#jolt) · [Release notes](docs/RELEASE-0.7.65.md) · [Latest public installer](https://github.com/TobbyClay/hardwipe-ruleset/releases/latest)
 
 ## Your body is your loadout
 
