@@ -1,6 +1,8 @@
 import { dodgeLook, switchLook } from "./hardwipe-looks.js";
 import { arrivalWindow } from "./hardwipe-attack-cards.js";
 import { MODULE_ID } from "./hardwipe-state.js";
+import { idolName, idolLogo } from "./player-art.js";
+import { isIdolName } from "./player-repertoire.js";
 
 const TYPE = "dancerDodge";
 const names = ["Offbeat", "Pirouette", "Can’t Touch This"];
@@ -63,7 +65,7 @@ export function portraitPalette(pixels) {
   return [`hsl(${primary * 15} 95% 74%)`, `hsl(${secondary * 15} 90% 60%)`];
 }
 
-function matchPortrait(svg, url) {
+function matchPortrait(frame, url) {
   const image = new Image();
   image.crossOrigin = "anonymous";
   image.onload = () => {
@@ -74,8 +76,8 @@ function matchPortrait(svg, url) {
     ctx.drawImage(image, 0, 0, 48, 48);
     const colors = portraitPalette(ctx.getImageData(0, 0, 48, 48).data);
     if (!colors) return;
-    svg.style.setProperty("--hw-dodge-a", colors[0]);
-    svg.style.setProperty("--hw-dodge-b", colors[1]);
+    frame.style.setProperty("--hw-dodge-a", colors[0]);
+    frame.style.setProperty("--hw-dodge-b", colors[1]);
   };
   // Cross-origin portraits without CORS still display with the design's default palette.
   image.src = url;
@@ -89,20 +91,25 @@ export function renderDodge(target, data, message) {
   if (!["https:", "http:"].includes(url.protocol)) return;
   const template = document.createElement("template");
   template.innerHTML = card(i, "hwDodge" + foundry.utils.randomID());
-  const svg = template.content.firstElementChild;
-  svg.style.cssText = "width:100%;height:auto;display:block;pointer-events:none";
+  const frame = template.content.firstElementChild;
+  const svg = frame.querySelector("svg");
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", data.name + " — Dodge — " + names[i] + ". " + svg.querySelector(".rules").textContent);
+  const idol = isIdolName(data.name);
+  svg.setAttribute("aria-label", (idol ? idolName : data.name) + " — Dodge — " + names[i]);
   const label = svg.querySelector(".actor-name");
-  const name = Array.from(data.name.toUpperCase());
-  label.textContent = name.length > 28 ? name.slice(0, 27).join("") + "…" : name.join("");
-  if (name.length > 13) {
-    label.setAttribute("textLength", "390");
-    label.setAttribute("lengthAdjust", "spacingAndGlyphs");
+  if (idol) {
+    label.outerHTML = `<g class="actor-name" transform="translate(86 24) scale(1.23)">${idolLogo}</g>`;
+  } else {
+    const name = Array.from(data.name.toUpperCase());
+    label.textContent = name.length > 28 ? name.slice(0, 27).join("") + "…" : name.join("");
+    if (name.length > 13) {
+      label.setAttribute("textLength", "390");
+      label.setAttribute("lengthAdjust", "spacingAndGlyphs");
+    }
   }
   const portrait = svg.querySelector("image");
   const original = Array.from(target.childNodes);
-  portrait.addEventListener("error", () => svg.replaceWith(...original), { once: true });
+  portrait.addEventListener("error", () => frame.replaceWith(...original), { once: true });
   const duration = 2100;
   const remaining = arrivalWindow(message, "dancerDodge", duration);
   if (remaining > 0) {
@@ -110,14 +117,14 @@ export function renderDodge(target, data, message) {
     svg.style.setProperty("--hw-dodge-duration", duration + "ms");
     svg.style.setProperty("--hw-dodge-delay", (remaining - duration) + "ms");
   }
-  target.replaceChildren(svg);
+  target.replaceChildren(frame);
   portrait.setAttribute("href", url.href);
-  matchPortrait(svg, url.href);
+  matchPortrait(frame, url.href);
 }
 
 function card(i, id) {
-  const a = `var(--hw-dodge-a, ${["#43f5ff", "#9efff4", "#ff68bb"][i]})`;
-  const b = `var(--hw-dodge-b, ${["#fa2fb8", "#578aff", "#ac5aff"][i]})`;
+  const a = "var(--hw-dodge-a)";
+  const b = "var(--hw-dodge-b)";
   let seed = 43;
   function rand() {
     seed = (seed * 16807) % 2147483647;
@@ -129,11 +136,12 @@ function card(i, id) {
   const t = [
     "translate(234 74) rotate(9 240 300) scale(1.15)",
     "translate(127 91) rotate(-13 200 300) scale(1.10)",
-    "translate(40 60) rotate(21 310 340) scale(1.85)",
+    "translate(62 96) rotate(17 310 340) scale(1.60)",
   ][i];
   const ring = (y, r, angle) =>
     `<g class="hw-dodge-ring" transform="translate(369 ${y}) rotate(${angle})" fill="none" stroke="${a}"><ellipse rx="${r}" ry="66" stroke-width="6" style="filter:drop-shadow(0 0 10px ${a})"/><ellipse rx="${r + 24}" ry="74"/><ellipse rx="${r - 12}" ry="61" stroke="white" stroke-width="2"/></g>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="750" height="992" viewBox="0 0 750 992">
+  return `<div class="hw-dodge-card" style="--hw-dodge-a:${["#43f5ff", "#9efff4", "#ff68bb"][i]};--hw-dodge-b:${["#fa2fb8", "#578aff", "#ac5aff"][i]}">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 838">
 <defs>
 <image id="${id}" preserveAspectRatio="xMidYMin slice" width="439" height="668"/>
 <radialGradient id="bg${id}" cx="54%" cy="38%" r="54%"><stop stop-color="${b}"/><stop offset=".55" stop-color="#252456"/><stop offset="1" stop-color="#070b21"/></radialGradient>
@@ -157,17 +165,17 @@ ${i === 1 ? ring(530, 345, -19) + Array.from({ length: 20 }, () => `<path transf
 <path d="M0 84H505L528 66H750" stroke="${a}" fill="none" stroke-width="3"/>
 <g font-family="Arial" font-weight="bold" fill="white">
 ${star(53, 48, 23, a)}
-<text class="actor-name" x="86" y="57" font-size="26" letter-spacing="5"></text>
-<text x="705" y="48" text-anchor="end" font-size="20" letter-spacing="3" fill="${a}">DODGE / 0${i + 1}</text>
+<text class="actor-name" x="86" y="57" font-size="31" letter-spacing="4"></text>
+<text x="720" y="46" text-anchor="end" font-size="28" letter-spacing="2" fill="${a}">DODGE / 0${i + 1}</text>
 <g transform="translate(48 693) rotate(-6.7) skewX(-11)">
 <text font-size="23" letter-spacing="5" fill="${a}">DODGE</text>
-<text x="-4" y="106" font-family="Impact" font-weight="400" font-size="${[121, 114, 83][i]}" textLength="647" lengthAdjust="spacingAndGlyphs">${names[i].toUpperCase()}</text></g>
-<path d="M44 818H706" stroke="${a}" opacity=".55"/>
-<g class="rules" font-size="26" font-family="Segoe UI" font-weight="400" fill="#e9efff">
-<text x="45" y="857">Until your next turn, attack rolls against you have</text>
-<text x="45" y="892"><tspan fill="${a}" font-weight="700">disadvantage</tspan> if you can see the attacker. You</text>
-<text x="45" y="927">have <tspan fill="${a}" font-weight="700">advantage</tspan> on Dexterity saving throws.</text><text x="45" y="961" font-size="22" fill="#c0cce9">Ends if you’re incapacitated or your speed drops to 0.</text></g>
+<text x="-4" y="106" font-family="Impact" font-weight="400" font-size="${[121, 114, 95][i]}" textLength="647" lengthAdjust="spacingAndGlyphs">${names[i].toUpperCase()}</text></g>
 </g>
-<rect x="10" y="10" width="730" height="972" fill="none" stroke="url(#g${id})" stroke-width="3"/>
-</svg>`;
+</svg>
+<div class="hw-dodge-rules">
+  Until your next turn, attack rolls against you have <strong>disadvantage</strong> if you can see the attacker.
+  You have <strong>advantage</strong> on Dexterity saving throws.
+  <small>Ends if you’re incapacitated or your speed drops to 0.</small>
+</div>
+</div>`;
 }

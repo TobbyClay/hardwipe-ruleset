@@ -1,5 +1,7 @@
+import { keepPlayerCard } from "./player-repertoire.js";
 import { canChangeLooks } from "./hardwipe-looks.js";
 import { openLooks } from "./hardwipe-looks-dialog.js";
+import { dressSheet, dressItem } from "./player-cards.js";
 import { MODULE_ID, EdgeManager, StrikesManager, DownedManager, canControlActor, isCharacter, plainActivityLabel } from "./hardwipe-state.js";
 import { awardEdge, openEdgePicker, stabilize } from "./hardwipe-edge.js";
 import { ShieldManager } from "./hardwipe-shields.js";
@@ -259,6 +261,7 @@ export class HardwipeSheet {
       async _renderHTML(context, options) {
         const parts = await super._renderHTML(context, options);
         if (!this.actor.limited) {
+          dressSheet(this.actor, parts, reportError);
           if (parts.sidebar) {
             if (canChangeLooks(this.actor)) {
               const button = parts.sidebar.ownerDocument.createElement("button");
@@ -295,6 +298,7 @@ export class HardwipeSheet {
       // Modify detached parts before native DOM/scroll synchronization, with fresh values each render.
       async _renderHTML(context, options) {
         const parts = await super._renderHTML(context, options);
+        if (!this.actor.limited) dressSheet(this.actor, parts, reportError);
         if (!this.actor.limited && parts.inventory) {
           HardwipeSheet._renderShields(this.actor, parts.inventory);
           HardwipeSheet._renderCyberwareInventory(this.actor, parts.inventory);
@@ -336,6 +340,7 @@ export class HardwipeSheet {
       }
     });
     Hooks.on("preUpdateItem", guardCoverUpdate);
+    Hooks.on("preUpdateItem", keepPlayerCard);
     Hooks.on("renderItemSheet5e", (app, html) => {
       const item = app.item ?? app.document;
       const element = asElement(html ?? app.element);
@@ -346,6 +351,7 @@ export class HardwipeSheet {
       if (this._isShield(item)) this._renderShieldItem(item, element);
       if (cyberware) this._renderCyberwareItem(item, element);
       renderItemPage(app, element, reportError);
+      if (item) dressItem(app, item, element);
     });
   }
 

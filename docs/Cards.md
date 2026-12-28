@@ -181,6 +181,24 @@ One card per use: the item with the doses left (a vial each up to three; past th
 
 ## Class features
 
+### Player cards
+
+Open **Features → Feature cards** on a Hardwipe sheet. Each button posts a reference using the current chat visibility setting. It spends nothing. Use the normal activity on the sheet or Turn tab to pay a cost, roll or request a save. Spell items keep their normal program cards and icons. The animated Dodge keeps its own layout.
+
+The seven crew profiles match sheet names, ignoring case, accents and repeated spaces. Z♥ey also accepts the heart used in the original sheet. The heart on her cards is drawn independently of installed fonts. Renaming a character beyond those differences returns it to the standard layout.
+
+Z♥ey’s feature cards use her selected look or current portrait. Starshine’s Transformation alone uses her sheet portrait, with separate Justice and Protection treatments. It ignores card-only Looks. Both characters snapshot the relevant portrait path when posting. Changing the portrait affects future posts. The other crew prints ignore portrait paths, including those in older messages. Campaign portraits stay in the world.
+
+Each ability has a print within its character’s theme. Frederick has menus and kitchen tickets, D38t has robot displays, Yarrow has Trauma Team HR and accounting forms, Starshine has superhero action panels, John has ammunition and equipment cards, and Ryōko has street fights and Japanese prints. The [art and font credits](../assets/crew/Sources.md) ship with the local assets. The module applies color and framing at display time.
+
+Custom item covers take priority. Alternate names and icons on the sheet are display changes. When you rename a recognized feature with this version active, the same edit saves its design key in the item's Hardwipe flags. Its new title appears with the original print and rules reminder. This supports cosmetic renames. Changing the mechanics of a feature requires updating the reminder separately. Unknown items keep the standard layout.
+
+On the Features tab, **GM · Review feature updates** lists the proposed Hardwipe names. Name-only edits retain the original activities, item IDs and advancement links. On the level 3 Dancer and Devotion sheets the review also lists feature replacements and additions. Confirming initiates an actor export before applying the batch. Keep a copy of the export for rollback. No changes run at world startup. The Dancer's initiative, Aura and unarmored defense use the values already configured on the sheet.
+
+* **Dancer** — Use Opening Act to choose the opening. Spend from Leadership Dice for normal orders. Choose Dancer follow-up for one eligible free die after Dodge. Battlefield Presence attacks granted through Dodge still cost a die. Pass the Mic always costs dice. On its public card, eligible crew can roll the bonus themselves. The table checks hits, recipients, die limits, timing, movement and initiative swaps. Add damage, healing and temporary HP from the support rolls when they apply.
+* **Devotion** — Call for Help uses the former Divine Sense pool. First Responder draws five points from Lay on Hands for a five-point heal. Check for death before healing and track the protected interval for further Strikes. Choose Justice or Protection for Transformation. Back Off requests a Wisdom save using the character's spellcasting DC. Choose its no-charge option only when ending an active Transformation. The GM resolves sensing, glow, extra attacks, weapon and shield modifiers, mode duration, forced behavior, repeat saves and the drop on a failure by ten.
+* **Like a Dragon** — The separate reference group posts moves without granting them, changing the monk subclass or spending mission Heat.
+
 ### Character looks
 
 On an owned Hardwipe character sheet, click **Looks** on the portrait. Upload several portraits together or add existing paths. Each look has a name, a portrait and an optional token. Uploading requires Foundry's file upload permission. Files are stored in the world folder immediately and remain there when you remove a look or cancel.
