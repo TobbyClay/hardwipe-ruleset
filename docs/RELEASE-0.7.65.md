@@ -1,10 +1,10 @@
 # Hardwipe 0.7.65 · Jolt
 
-The GM can interrupt every connected screen for eight seconds. A windshield cracks instantly over the scene. The colors split and the image collapses to a point. A pair of red eyes holds still with faint Pale circuits in the corners. A quiet low drone fades out with the eyes before the lens refocuses.
+The GM can interrupt every connected screen for eight seconds. A windshield cracks instantly over the scene. The colors split and the image collapses to a point. A pair of red eyes holds still with faint Pale circuits in the corners. A low mechanical drone fades out with the eyes before the lens refocuses.
 
 ## Use it
 
-Type `/jolt` in chat as GM. Every connected client plays the same short interruption with sound, then the table comes back. Type `/jolt me` to play it on your own screen first. The command stays out of the chat log. Nothing in the world is changed or stored.
+Open **Compendium Packs → Hardwipe → Hardwipe · Macros** as GM. Drag **Jolt — Preview** to a free hotbar slot to play it for yourself or **Jolt — Everyone** to play it for the whole table. Click the macro to start immediately. Playback leaves the scene unchanged.
 
 - The sound follows each client's **Interface** volume.
 - Reduced motion replaces the impact, glitch and reboot animations with fades.

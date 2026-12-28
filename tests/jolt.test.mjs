@@ -1,12 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { JOLT_MS, joltCommand, playJolt, registerJolt } from "../scripts/hardwipe-jolt.js";
+import { readFileSync } from "node:fs";
+import { JOLT_MS, playJolt, registerJolt } from "../scripts/hardwipe-jolt.js";
 
-test("only /jolt and /jolt me are the command", () => {
-  assert.equal(joltCommand("/jolt"), "all");
-  assert.equal(joltCommand("<p>/JOLT</p>"), "all");
-  assert.equal(joltCommand("  /jolt   me "), "me");
-  for (const text of ["/jolt everyone", "/jolted", "jolt", "say /jolt", "", null]) assert.equal(joltCommand(text), null);
+test("the GM pack distinguishes a private preview from the table macro", () => {
+  const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+  const pack = read("../module.json").packs.find(p => p.name === "macros");
+  assert.equal(pack.type, "Macro");
+  assert.equal(pack.ownership.PLAYER, "NONE");
+  const preview = read("../packs/_source/macros/jolt-preview.json");
+  const everyone = read("../packs/_source/macros/jolt-everyone.json");
+  assert.equal(preview.type, "script");
+  assert.equal(everyone.type, "script");
+  assert.notEqual(preview._id, everyone._id);
+  assert.equal(preview.command, "return game.hardwipe.jolt.play({ me: true });");
+  assert.equal(everyone.command, "return game.hardwipe.jolt.play();");
 });
 
 // The module registers its socket once per page load, so every world below shares these handlers.
@@ -46,22 +54,22 @@ function world({ gm }) {
   return { hooks, played, sent, receive: userId => handlers.jolt.call({ socketdata: { userId } }) };
 }
 
-test("the GM's command plays here and on the other clients, and stays out of chat", async t => {
+test("the GM can preview, broadcast or select recipients without a chat command", async t => {
   const timeout = globalThis.setTimeout;
   t.after(() => { globalThis.setTimeout = timeout; });
   const { hooks, played, sent } = world({ gm: true });
   registerJolt();
-  assert.equal(hooks.chatMessage(null, "hello"), undefined);
+  assert.equal(hooks.chatMessage, undefined);
   assert.equal(played.length, 0);
 
-  assert.equal(hooks.chatMessage(null, "/jolt me"), false);
+  assert.equal(await game.hardwipe.jolt.play({ me: true }), true);
   assert.equal(played.length, 1);
   assert.ok(played[0].shown);
   assert.equal(played[0].style["--jolt-time"], `${JOLT_MS}ms`);
   assert.equal(played[0].className, "hardwipe-jolt");
   assert.deepEqual(sent, []);
 
-  assert.equal(hooks.chatMessage(null, "/jolt"), false);
+  assert.equal(await game.hardwipe.jolt.play(), true);
   await game.hardwipe.jolt.play({ users: ["a", "gm"] });
   assert.equal(played.length, 3);
   assert.deepEqual(sent, [["others", "jolt"], ["users", "jolt", ["a"]]]);
@@ -72,7 +80,7 @@ test("a player can neither send a jolt nor fake one from the GM", async t => {
   t.after(() => { globalThis.setTimeout = timeout; });
   const player = world({ gm: false });
   registerJolt();
-  assert.equal(player.hooks.chatMessage(null, "/jolt"), undefined);
+  assert.equal(await game.hardwipe.jolt.play({ me: true }), false);
   assert.equal(await game.hardwipe.jolt.play(), false);
   player.receive("player");
   assert.equal(player.played.length, 0);

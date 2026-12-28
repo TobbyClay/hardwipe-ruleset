@@ -2,8 +2,7 @@
  * Jolt: the windshield fractures, the optics fail, and a pair of eyes fades away before reboot.
  * Nothing in the world changes and nothing is stored.
  *
- * GM only. Type /jolt in chat for everyone, or /jolt me to see it alone first. A macro can call
- * game.hardwipe.jolt.play() for everyone, play({ me: true }) for the GM alone, or play({ users: [ids] }).
+ * GM only. The Hardwipe macros call game.hardwipe.jolt.play() for everyone or play({ me: true }) for preview.
  */
 import { drawWindshield } from "./jolt-glass.js";
 import { MODULE_ID } from "./hardwipe-state.js";
@@ -15,12 +14,6 @@ const ID = "hardwipe-jolt";
 let socket = null;
 let activeSource = null;
 
-/** What a line typed in chat asks for: "all", "me", or null when it is not the command. */
-export function joltCommand(text) {
-  const match = /^\/jolt(?:\s+(me))?$/i.exec(String(text ?? "").replace(/<[^>]*>/g, "").trim());
-  return match ? (match[1] ? "me" : "all") : null;
-}
-
 export function registerJolt() {
   registerSocket();
   Hooks.once("socketlib.ready", registerSocket);
@@ -28,14 +21,8 @@ export function registerJolt() {
     // The interface context is created only after the first user gesture.
     game.audio.unlock.then(() => loadJoltSound(game.audio.interface)).catch(warnSound);
   });
-  Hooks.on("chatMessage", (_log, text) => {
-    const target = joltCommand(text);
-    if (!target || !game.user.isGM) return;
-    void sendJolt({ me: target === "me" });
-    return false;
-  });
   game.hardwipe ??= {};
-  game.hardwipe.jolt = { play: options => sendJolt(options) };
+  game.hardwipe.jolt = { play: sendJolt };
 }
 
 function registerSocket() {

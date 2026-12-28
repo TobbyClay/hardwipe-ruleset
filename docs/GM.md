@@ -250,9 +250,14 @@ Consumable cards and the Turn tab read any Active Effect, including your own, so
 
 ## Jolt
 
-Type `/jolt` in chat as GM to play an eight-second interruption with sound on every connected screen. The windshield fractures instantly. The picture glitches and collapses to a point. Red eyes stare out of the dark, with faint Pale circuits in the corners. A quiet low drone fades out with the eyes, then the lens opens and refocuses. Your own screen plays it too. `/jolt me` plays it on your screen alone, so you can see it before the table does. The command never appears in chat, and nothing in the world changes.
+In **Compendium Packs → Hardwipe → Hardwipe · Macros**, drag either GM macro onto a free hotbar slot. Both run immediately when clicked.
 
-The sound follows each client's **Interface** volume. Reduced motion uses gentle fades and skips the impact, glitch and lens animations. From a macro, `game.hardwipe.jolt.play()` reaches everyone and `game.hardwipe.jolt.play({ users: [ids] })` reaches the listed users and you. Reaching other clients needs socketlib.
+- **Jolt — Preview** (eye) plays only on your screen.
+- **Jolt — Everyone** (lightning) plays on every connected screen, including yours.
+
+The windshield fractures instantly. The picture glitches and collapses to a point. Red eyes stare out of the dark, with faint Pale circuits in the corners. A low mechanical drone fades with the eyes, then the lens opens and refocuses. Playback lasts eight seconds and leaves the scene unchanged.
+
+The sound follows each client's **Interface** volume. Reduced motion uses gentle fades and skips the impact, glitch and lens animations. To reach selected players and yourself, use a script macro with `game.hardwipe.jolt.play({ users: [ids] })`. Reaching other clients needs socketlib.
 
 ## When something looks wrong
 

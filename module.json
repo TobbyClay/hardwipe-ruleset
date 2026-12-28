@@ -188,6 +188,18 @@
         "ASSISTANT": "OWNER"
       },
       "flags": {}
+    },
+    {
+      "name": "macros",
+      "label": "Hardwipe · Macros",
+      "path": "packs/macros",
+      "type": "Macro",
+      "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
     }
   ],
   "packFolders": [
@@ -202,7 +214,8 @@
         "tier0",
         "weapons",
         "npcs",
-        "kagemusha"
+        "kagemusha",
+        "macros"
       ]
     }
   ],

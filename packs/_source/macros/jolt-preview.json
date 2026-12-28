@@ -1,0 +1,16 @@
+{
+  "_id": "HwJoltPreview001",
+  "name": "Jolt — Preview",
+  "type": "script",
+  "author": null,
+  "img": "icons/svg/eye.svg",
+  "scope": "global",
+  "command": "return game.hardwipe.jolt.play({ me: true });",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_key": "!macros!HwJoltPreview001"
+}
