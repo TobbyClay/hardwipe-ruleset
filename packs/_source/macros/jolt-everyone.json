@@ -1,0 +1,16 @@
+{
+  "_id": "HwJoltEveryone01",
+  "name": "Jolt — Everyone",
+  "type": "script",
+  "author": null,
+  "img": "icons/svg/lightning.svg",
+  "scope": "global",
+  "command": "return game.hardwipe.jolt.play();",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_key": "!macros!HwJoltEveryone01"
+}

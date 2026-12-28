@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+  <defs>
+    <radialGradient id="spill" cx="0" cy="0" r="1">
+      <stop stop-color="#72ffb8" stop-opacity=".23"/>
+      <stop offset=".62" stop-color="#33df86" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#29ff93" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="copper" x2=".85" y2=".54">
+      <stop stop-color="#72ecac"/>
+      <stop offset=".55" stop-color="#81ffbd"/>
+      <stop offset="1" stop-color="#5bf6ac" stop-opacity=".18"/>
+    </linearGradient>
+    <g id="via">
+      <circle r="3.6" fill="#041f19" stroke="#89ffbe" stroke-width="1.4"/>
+      <circle r="1.15" fill="#d5ffe9"/>
+    </g>
+    <g id="pads" stroke="#8effc3" stroke-width="3">
+      <path d="M0 0h8m-8 6h8m-8 6h8m-8 6h8m-8 6h8m-8 6h8"/>
+    </g>
+  </defs>
+  <rect width="400" height="260" fill="url(#spill)"/>
+  <g fill="none" stroke="url(#copper)" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M0 13h101l21 21h47l29 29h57l17 17h40 M0 19h98l21 21h46l30 30h17
+             M0 25h94l21 21h47l31 31h11l22 22h31 M0 31h89l22 22h38l41 41v20"/>
+    <path d="M115 0l25 25h37l30 30h88l19 -19h57 M128 0l18 18h34l31 31h79l20 -20h25
+             M145 0l11 11h31l30 30h39l21 -21h27 M201 0l22 22h22l22 -22" opacity=".47"/>
+    <path d="M0 48h23l25 25v54l38 38v30 M0 56h20l21 21v52l37 37v20
+             M0 64h17l17 17v51l37 37v43l26 26 M0 72h14l13 13v49l37 37v31"/>
+    <path d="M0 101h10l9 9v27l37 37v28l-17 17v33 M0 140h12l35 35v17l-15 15v24
+             M0 149h11l29 29v11 M0 158h10l16 16v12l-12 12v37" opacity=".48"/>
+    <path d="M37 0v6h58l15 -15 M0 38h36l13 13h13 M58 39h25l18 18v9 M0 86h11l7 7v6
+             M107 66v-6h33l38 38v21l21 21h32 M107 74h29l35 35v31l25 25h18
+             M107 80h25l31 31v15 M107 86h22l25 25v34l26 26v24 M107 92h18l20 20"/>
+    <path d="M101 104l36 36v20l16 16 M95 104v4l34 34v21l15 15v43 M89 104v6l32 32v36
+             M83 104v9l31 31v56l28 28 M77 104v12l29 29v53 M71 104v16l28 28v23
+             M56 80h-2v42l38 38v20 M56 74l-6 -6"/>
+  </g>
+  <g opacity=".8">
+    <use href="#pads" x="54" y="68"/>
+    <use href="#pads" x="105" y="68"/>
+    <use href="#pads" transform="translate(98 54) rotate(90)"/>
+    <use href="#pads" transform="translate(98 105) rotate(90)"/>
+    <rect x="62" y="62" width="43" height="43" rx="3" stroke="#69eda8" fill="#04150e"/>
+    <path d="M67 67h25l8 8v25H67Z" fill="#164532" stroke="#387c5b"/>
+    <circle cx="72" cy="72" r="2" fill="#b5ffce"/>
+  </g>
+  <use href="#via" x="312" y="80"/><use href="#via" x="212" y="70"/>
+  <use href="#via" x="257" y="99"/><use href="#via" x="190" y="114"/>
+  <use href="#via" x="231" y="140"/><use href="#via" x="163" y="126"/>
+  <use href="#via" x="86" y="195"/><use href="#via" x="64" y="202"/>
+  <use href="#via" x="106" y="198"/><use href="#via" x="121" y="178"/>
+  <g opacity=".52">
+    <use href="#via" x="180" y="195"/><use href="#via" x="144" y="221"/>
+    <use href="#via" x="97" y="238"/><use href="#via" x="371" y="36"/>
+    <use href="#via" x="335" y="29"/><use href="#via" x="214" y="165"/>
+  </g>
+</svg>

@@ -35,13 +35,17 @@ test("every pack in module.json has JSON sources", () => {
 });
 
 test("ids are 16 characters, unique, and match their keys and file sets", () => {
-  for (const [name, entries] of Object.entries(packs)) {
+  for (const { name, type } of manifest.packs) {
+    const entries = packs[name];
     const ids = new Set();
     for (const { file, doc } of entries) {
       assert.ok(!ids.has(doc._id), `${name}/${file}: duplicate id ${doc._id}`);
       ids.add(doc._id);
       if (isFolder(doc)) { assert.match(doc._id, ID); continue; }
-      if (doc.type === "npc") {
+      if (type === "Macro") {
+        assert.match(doc._id, ID, `${name}/${file}`);
+        assert.equal(doc._key, `!macros!${doc._id}`, `${name}/${file}`);
+      } else if (type === "Actor") {
         assert.match(doc._id, ID, `${name}/${file}`);
         assert.equal(doc._key, `!actors!${doc._id}`, `${name}/${file}`);
         for (const item of doc.items) checkItem(item, `!actors.items!${doc._id}.`, `${name}/${file} → ${item.name}`);

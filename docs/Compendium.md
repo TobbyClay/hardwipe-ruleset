@@ -2,7 +2,11 @@
 
 [← Overview](../README.md) · [Cyberware](Cyberware.md) · [GM guide](GM.md)
 
-The **Hardwipe** folder holds seven packs. Players can browse **Hardwipe · Feats**, **Hardwipe Cyberware**, **Hardwipe · Tier 0 Chrome** and **Hardwipe Weapons**. **Hardwipe · Pale Touched**, **Hardwipe NPCs** and **Hardwipe · Kagemusha** are for the GM.
+The **Hardwipe** folder holds eight packs. Players can browse **Hardwipe · Feats**, **Hardwipe Cyberware**, **Hardwipe · Tier 0 Chrome** and **Hardwipe Weapons**. **Hardwipe · Pale Touched**, **Hardwipe NPCs**, **Hardwipe · Kagemusha** and **Hardwipe · Macros** are for the GM.
+
+## Macros
+
+Drag **Jolt — Preview** (eye) or **Jolt — Everyone** (lightning) from **Hardwipe · Macros** onto a free hotbar slot. Preview plays only on your screen. Everyone plays immediately on all connected screens. See [Jolt in the GM guide](GM.md#jolt) for audio, accessibility and targeting.
 
 ## Feats
 

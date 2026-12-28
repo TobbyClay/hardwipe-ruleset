@@ -36,6 +36,7 @@ import { registerRequests } from "./hardwipe-requests.js";
 import { registerComms } from "./hardwipe-comms.js";
 import { registerLooks } from "./hardwipe-looks.js";
 import { registerDancerDodge } from "./hardwipe-dancer-dodge.js";
+import { registerJolt } from "./hardwipe-jolt.js";
 import { CrewManager } from "./hardwipe-crew.js";
 import { registerEdgePlays } from "./hardwipe-edge.js";
 import { registerAreaReposition } from "./hardwipe-area-reposition.js";
@@ -104,6 +105,7 @@ Hooks.once("init", async () => {
   CrewManager.register();
   registerDancerDodge();
   registerLooks();
+  registerJolt();
   registerEdgePlays();
   registerAreaReposition();
   registerMigrations();

@@ -2278,6 +2278,7 @@
   "HARDWIPE.Comms.Setting.Limit.3rows": "3, the rest under more",
   "HARDWIPE.Comms.Setting.Limit.5rows": "5, the rest under more",
   "HARDWIPE.Comms.Setting.Limit.all": "All",
+  "HARDWIPE.Jolt.NoSocket": "Jolt needs socketlib to reach the players.",
   "HARDWIPE.Migrations.Done": "Hardwipe: world data brought up to {version} ({changed} documents changed).",
   "HARDWIPE.Migrations.Failed": "Hardwipe: the world data upgrade to {version} stopped at {step}: {error}. It retries at the next load; see the console."
 }

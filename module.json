@@ -77,6 +77,7 @@
     "styles/roll-tracker.css",
     "styles/braindance.css",
     "styles/edge.css",
+    "styles/jolt.css",
     "styles/chat.css",
     "styles/eye.css",
     "styles/manufacturers.css",
@@ -188,6 +189,18 @@
         "ASSISTANT": "OWNER"
       },
       "flags": {}
+    },
+    {
+      "name": "macros",
+      "label": "Hardwipe · Macros",
+      "path": "packs/macros",
+      "type": "Macro",
+      "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
     }
   ],
   "packFolders": [
@@ -202,7 +215,8 @@
         "tier0",
         "weapons",
         "npcs",
-        "kagemusha"
+        "kagemusha",
+        "macros"
       ]
     }
   ],
