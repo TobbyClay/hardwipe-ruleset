@@ -194,7 +194,7 @@
   98.5%, 100% { opacity: 0; transform: scale(0.52); }
 }
 
-/* The stare stays still and silent. */
+/* Keep the stare still. The drone fades with the eyes from 70% to 86%. */
 @keyframes hardwipe-jolt-focus {
   0%, 20% { opacity: 0; }
   25%, 70% { opacity: 1; animation-timing-function: ease-in-out; }

@@ -1,6 +1,6 @@
 # Hardwipe 0.7.65 · Jolt
 
-The GM can interrupt every connected screen for eight seconds. A windshield cracks instantly over the scene. The colors split and the image collapses to a point. A pair of red eyes holds still in silence with faint Pale circuits in the corners. The eyes fade and the lens opens and refocuses.
+The GM can interrupt every connected screen for eight seconds. A windshield cracks instantly over the scene. The colors split and the image collapses to a point. A pair of red eyes holds still with faint Pale circuits in the corners. A quiet low drone fades out with the eyes before the lens refocuses.
 
 ## Use it
 
