@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { styleFor, entryFor, playerEntry, keepPlayerCard, styles } from "../scripts/player-repertoire.js";
-import { renderPlayerCard, snapshotPlayer, cardHTML } from "../scripts/player-cards.js";
+import { dressSheet, renderPlayerCard, snapshotPlayer, cardHTML } from "../scripts/player-cards.js";
 import { planSheet, planUpdates, updateOperations } from "../scripts/player-features.js";
 import { iconURL } from "../scripts/player-art.js";
 import { generalMoveOf } from "../scripts/hardwipe-turn.js";
@@ -39,6 +39,30 @@ test("match exact roster, including variants in the exports, without branding un
   assert.equal(playerEntry(feature("Ki"), { ...character("Ryoko Yamada"), limited: true }), undefined);
   assert.equal(entryFor("constructor", "name"), undefined);
   assert.equal(entryFor("idol", "__proto__"), undefined);
+});
+
+test("only a GM editing a sheet gets the deck, while feature icons work in every mode", t => {
+  const user = { isGM: false };
+  const previous = globalThis.game;
+  globalThis.game = { user };
+  t.after(() => { globalThis.game = previous; });
+  const item = feature("First Responder");
+  const actor = { ...character("Starshine"), isOwner: true, items: [item] };
+  actor.items.get = id => id === item.id ? item : undefined;
+  const doc = { createElement: () => ({ ownerDocument: doc, append() {}, addEventListener() {} }) };
+  for (const isGM of [false, true]) for (const isEditMode of [false, true]) {
+    user.isGM = isGM;
+    const icon = { localName: "img" };
+    const row = { dataset: { itemId: item.id }, matches: () => false, querySelector: () => icon };
+    const decks = [];
+    const features = {
+      ownerDocument: doc, querySelectorAll: () => [row],
+      querySelector: () => decks[0], prepend: node => decks.push(node)
+    };
+    for (let i = 0; i < 2; i++) dressSheet({ actor, isEditMode }, { features }, assert.fail);
+    assert.equal(icon.src, iconURL(playerEntry(item, actor)));
+    assert.deepEqual(decks.map(d => d.className), isGM && isEditMode ? ["hw-pc-deck"] : []);
+  }
 });
 
 test("crew names on the sheet keep the same card, activities and identifiers across setup runs", () => {
