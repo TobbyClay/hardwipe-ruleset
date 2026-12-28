@@ -1,10 +1,11 @@
 /**
- * Jolt: the GM cuts every connected screen to black for about four seconds, with sound, and then the table is back.
+ * Jolt: a windshield fractures, the view cuts to black, and red optics light up in the dark.
  * Nothing in the world changes and nothing is stored.
  *
  * GM only. Type /jolt in chat for everyone, or /jolt me to see it alone first. A macro can call
  * game.hardwipe.jolt.play() for everyone, play({ me: true }) for the GM alone, or play({ users: [ids] }).
  */
+import { drawWindshield } from "./jolt-glass.js";
 import { MODULE_ID } from "./hardwipe-state.js";
 
 /** Length of the whole cut. styles/jolt.css runs every animation over the same time. */
@@ -65,7 +66,13 @@ export function playJolt() {
   root.id = ID;
   root.className = "hardwipe-jolt";
   root.setAttribute("aria-hidden", "true");
-  root.innerHTML = '<i class="hardwipe-jolt-line"></i><span class="hardwipe-jolt-eyes"><i></i><i></i></span>';
+  root.style.setProperty("--jolt-time", `${JOLT_MS}ms`);
+  root.innerHTML = `
+    <canvas class="hardwipe-jolt-glass"></canvas>
+    <div class="hardwipe-jolt-dark"></div>
+    <div class="hardwipe-jolt-eyes"></div>
+    <div class="hardwipe-jolt-pale"></div>`;
+  drawWindshield(root.querySelector("canvas"));
   document.body.append(root);
   // The top layer sits above every window and tooltip, whatever their z-index.
   try { root.popover = "manual"; root.showPopover(); } catch { /* the stylesheet's z-index still covers the page */ }
@@ -102,10 +109,17 @@ export function joltSound(context, output, start = context.currentTime) {
   thump.start(start);
   thump.stop(start + 0.55);
 
-  const length = Math.floor(context.sampleRate * 0.14);
+  const length = Math.floor(context.sampleRate * 0.48);
   const buffer = context.createBuffer(1, length, context.sampleRate);
   const samples = buffer.getChannelData(0);
-  for (let i = 0; i < length; i++) samples[i] = (Math.random() * 2 - 1) * (1 - i / length) ** 2;
+  // Short, staggered snaps follow the first impact as the cracks travel.
+  for (const delay of [0, 0.035, 0.081, 0.092, 0.16, 0.23, 0.34]) {
+    const offset = Math.floor(context.sampleRate * delay);
+    for (let i = offset; i < length; i++) {
+      const age = (i - offset) / context.sampleRate;
+      samples[i] += (Math.random() * 2 - 1) * Math.exp(-age * (delay ? 90 : 23) - delay * 6);
+    }
+  }
   const crack = context.createBufferSource();
   const crackFilter = context.createBiquadFilter();
   const crackGain = context.createGain();

@@ -1,10 +1,8 @@
-/* Jolt: a few seconds of black over the whole client, sent by the GM. See scripts/hardwipe-jolt.js. */
+/* The transparent pane sits over the actual scene until the blackout. */
 .hardwipe-jolt {
-  --jolt-red: #ff2118;
   position: fixed;
   inset: 0;
   z-index: 2147483647;
-  /* Shown through the popover API to reach the top layer, so the browser's own popover box is reset here. */
   width: 100vw;
   height: 100vh;
   max-width: none;
@@ -15,107 +13,111 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #000;
+  background: transparent;
   cursor: none;
-  animation: hardwipe-jolt-screen 4200ms linear both;
+  animation: hardwipe-jolt-return var(--jolt-time) linear both;
 }
 
-/* The picture collapsing to a line, the way a tube set dies. */
-.hardwipe-jolt-line {
+.hardwipe-jolt > * {
   position: absolute;
-  top: 50%;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: 0.5vmin;
-  margin-top: -0.25vmin;
-  background: #fff;
-  box-shadow: 0 0 2vmin 0.6vmin rgb(255 255 255 / 0.55);
-  transform-origin: 50% 50%;
-  animation: hardwipe-jolt-line 4200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  height: 100%;
+  animation: var(--jolt-time) linear both;
+}
+
+.hardwipe-jolt-glass {
+  background: radial-gradient(ellipse at 44% 41%, #e2fbffad, #b9edff12 15%, #03111a1f 49%, #01070cc9);
+  animation-name: hardwipe-jolt-impact;
+}
+
+.hardwipe-jolt-dark {
+  background: black;
+  animation-name: hardwipe-jolt-blackout;
 }
 
 .hardwipe-jolt-eyes {
-  position: relative;
-  display: flex;
-  gap: 8vmin;
-  animation: hardwipe-jolt-eyes 4200ms linear both;
+  --art-size: min(98vw, 126vh) auto;
+  animation-name: hardwipe-jolt-focus;
 }
 
-/* A soft bloom and a thin lens streak behind the pair, so they sit in the dark and not on it. */
-.hardwipe-jolt-eyes::before {
-  content: "";
-  position: absolute;
-  inset: -18vmin -30vmin;
-  background:
-    linear-gradient(to right, transparent 18%, rgb(255 40 28 / 0.3) 38%, rgb(255 40 28 / 0.3) 62%, transparent 82%) center / 100% 0.22vmin no-repeat,
-    radial-gradient(closest-side, rgb(255 20 12 / 0.2), rgb(255 0 0 / 0.06) 55%, transparent);
-  pointer-events: none;
-}
-
-/* The glow belongs to the wrapper: a clip-path on the same element would cut it off. */
-.hardwipe-jolt-eyes i {
-  position: relative;
-  display: block;
-  width: 7.4vmin;
-  height: 2.5vmin;
-  filter: drop-shadow(0 0 0.8vmin var(--jolt-red)) drop-shadow(0 0 3.2vmin rgb(255 12 0 / 0.8));
-}
-
-.hardwipe-jolt-eyes i:last-child {
-  transform: scaleX(-1);
-}
-
-.hardwipe-jolt-eyes i::before,
-.hardwipe-jolt-eyes i::after {
+.hardwipe-jolt-eyes::before,
+.hardwipe-jolt-eyes::after {
   content: "";
   position: absolute;
   inset: 0;
-  clip-path: polygon(0 30%, 22% 0, 100% 40%, 94% 84%, 60% 100%, 8% 84%);
+  background: url("../assets/jolt/optics.svg") center / var(--art-size) no-repeat;
 }
 
-.hardwipe-jolt-eyes i::before {
-  background: radial-gradient(ellipse at 54% 56%, #fff 0, #ffd2c4 13%, var(--jolt-red) 40%, #a30500 100%);
+.hardwipe-jolt-eyes::before {
+  background-image: url("../assets/jolt/silhouette.svg");
+  animation: hardwipe-jolt-reflection var(--jolt-time) ease-in-out both;
 }
 
-/* Scanlines on the lenses only: these are optics, not a face. */
-.hardwipe-jolt-eyes i::after {
-  background: repeating-linear-gradient(to bottom, transparent 0 0.3vmin, rgb(0 0 0 / 0.42) 0.3vmin 0.44vmin);
+.hardwipe-jolt-pale {
+  background: url("../assets/jolt/pale.svg") center / 100% 100% no-repeat;
+  animation-name: hardwipe-jolt-leak;
 }
 
-@keyframes hardwipe-jolt-screen {
-  0%, 93% { opacity: 1; }
+@keyframes hardwipe-jolt-impact {
+  0% { clip-path: circle(6% at 44% 41%); transform: scale(1.08) translate(1%, -2%); }
+  1% { transform: scale(1.06) translate(-2%, 1%); }
+  2.5% { clip-path: circle(48% at 44% 41%); transform: scale(1.04) translate(1%, -0.7%); }
+  4% { transform: scale(1.03) translate(-0.6%, 0.4%); }
+  6% { clip-path: circle(90% at 44% 41%); transform: scale(1.02); }
+  16% { opacity: 1; transform: scale(1); }
+  17%, 100% { opacity: 0; }
+}
+
+@keyframes hardwipe-jolt-blackout {
+  0%, 15% { opacity: 0; }
+  16%, 100% { opacity: 1; }
+}
+
+/* A relay kicks in, then the lenses settle and lock. Sound follows 36% to 84%. */
+@keyframes hardwipe-jolt-focus {
+  0%, 35.9% { opacity: 0; transform: scale(0.91); }
+  36% { opacity: 1; }
+  38% { opacity: 0.44; }
+  41% { opacity: 1; transform: scale(0.94); }
+  62% { transform: scale(0.98); }
+  64% { transform: scale(1.04); }
+  83.9% { opacity: 1; transform: scale(1.08); }
+  84%, 100% { opacity: 0; transform: scale(1.08); }
+}
+
+@keyframes hardwipe-jolt-leak {
+  0%, 46% { opacity: 0; transform: scale(1.22); }
+  70% { opacity: 0.78; transform: scale(1.05); }
+  84% { opacity: 1; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(1.08); }
+}
+
+@keyframes hardwipe-jolt-return {
+  0%, 91% { opacity: 1; }
   100% { opacity: 0; }
 }
 
-@keyframes hardwipe-jolt-line {
-  0% { transform: scale(1, 9); opacity: 1; }
-  3% { transform: scale(1, 1); opacity: 1; }
-  6.5% { transform: scale(0.012, 1); opacity: 1; }
-  8.5%, 100% { transform: scale(0.012, 1); opacity: 0; }
-}
-
-/* 0 to 36%: nothing. 36%: on. 62%: they narrow once. 84%: off. */
-@keyframes hardwipe-jolt-eyes {
-  0%, 35.9% { opacity: 0; transform: scale(0.94, 0.04); }
-  36% { opacity: 1; transform: scale(0.94, 0.04); }
-  38% { opacity: 1; transform: scale(0.95, 1.25); }
-  40% { opacity: 1; transform: scale(0.95, 1); }
-  47% { opacity: 0.82; }
-  49% { opacity: 1; }
-  61% { opacity: 1; transform: scale(1, 1); }
-  63% { opacity: 1; transform: scale(1.01, 0.55); }
-  68% { opacity: 1; transform: scale(1.02, 0.55); }
-  70% { opacity: 1; transform: scale(1.02, 1); }
-  83.9% { opacity: 1; transform: scale(1.05, 1); }
-  84%, 100% { opacity: 0; transform: scale(1.05, 1); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hardwipe-jolt-line { animation: none; opacity: 0; }
-  .hardwipe-jolt-eyes { animation-name: hardwipe-jolt-eyes-still; }
+  .hardwipe-jolt-glass { display: none; }
+  .hardwipe-jolt-dark { animation-name: hardwipe-jolt-fade; }
+  .hardwipe-jolt-eyes, .hardwipe-jolt-pale { animation-name: hardwipe-jolt-still; }
+  .hardwipe-jolt-eyes::before { animation: none; opacity: 0.25; }
 }
 
-@keyframes hardwipe-jolt-eyes-still {
+@keyframes hardwipe-jolt-reflection {
+  0%, 42% { opacity: 0; }
+  62% { opacity: 0.29; }
+  73% { opacity: 0.21; }
+  83%, 100% { opacity: 0; }
+}
+
+@keyframes hardwipe-jolt-fade {
+  0% { opacity: 0; }
+  16%, 100% { opacity: 1; }
+}
+
+@keyframes hardwipe-jolt-still {
   0%, 30% { opacity: 0; }
   42%, 76% { opacity: 1; }
   88%, 100% { opacity: 0; }

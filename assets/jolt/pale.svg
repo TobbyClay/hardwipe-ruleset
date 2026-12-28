@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="light">
+      <stop stop-color="#bdffde" stop-opacity=".86"/>
+      <stop offset=".26" stop-color="#8fffc8" stop-opacity=".42"/>
+      <stop offset=".6" stop-color="#52f898" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#50ffb2" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="drift" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .024" numOctaves="4" seed="23"/>
+      <feDisplacementMap in="SourceGraphic" scale="106" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <g id="edge" fill="url(#light)">
+      <ellipse rx="310" ry="192"/>
+      <ellipse cx="38" cy="21" rx="204" ry="16" transform="rotate(25)"/>
+      <ellipse cx="33" cy="6" rx="106" ry="10" transform="rotate(69)"/>
+      <ellipse cx="127" cy="2" rx="210" ry="6" transform="rotate(10)"/>
+    </g>
+  </defs>
+  <use href="#edge" filter="url(#drift)"/>
+  <use href="#edge" transform="translate(960 540) scale(-.75)" opacity=".68" filter="url(#drift)"/>
+</svg>

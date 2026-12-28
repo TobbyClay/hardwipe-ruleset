@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="241 0 287 183">
+  <defs>
+    <radialGradient id="bloom">
+      <stop stop-color="#ff0036" stop-opacity=".94"/>
+      <stop offset=".2" stop-color="#ff0030" stop-opacity=".46"/>
+      <stop offset=".49" stop-color="#dc0025" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#b50019" stop-opacity="0"/>
+    </radialGradient>
+    <g id="lens">
+      <ellipse rx="16" ry="13" fill="url(#bloom)"/>
+      <ellipse rx="22" ry=".53" fill="url(#bloom)"/>
+      <circle r="2.55" fill="#ed002c"/>
+      <circle r="1.77" fill="#ff3347"/>
+      <circle r=".86" fill="#ffab9b"/>
+    </g>
+  </defs>
+  <use href="#lens" x="361" y="91"/>
+  <use href="#lens" x="408" y="92"/>
+</svg>

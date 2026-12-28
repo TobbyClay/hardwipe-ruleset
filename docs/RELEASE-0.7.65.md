@@ -1,13 +1,13 @@
 # Hardwipe 0.7.65 · Jolt
 
-The GM can cut every connected screen to black for about four seconds.
+The GM can interrupt every connected screen for about four seconds. A windshield fractures over the scene, then the screen cuts to black. Red eyes appear in the dark and Pale green creeps in at the corners before the scene returns.
 
 ## Use it
 
 Type `/jolt` in chat as GM. Every connected client plays the same short interruption with sound, then the table comes back. Type `/jolt me` to play it on your own screen first. The command stays out of the chat log. Nothing in the world is changed or stored.
 
 - The sound follows each client's **Interface** volume.
-- Reduced motion replaces the cut with a fade.
+- Reduced motion skips the impact animation and fades the image in and out.
 - A macro can call `game.hardwipe.jolt.play()`, or pass `{ users: [ids] }` to reach only some players.
 
 Players cannot send a jolt. Reaching other clients needs socketlib, which Hardwipe already requires.

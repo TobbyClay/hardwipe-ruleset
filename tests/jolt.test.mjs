@@ -16,7 +16,13 @@ function world({ gm }) {
   const hooks = {};
   const played = [];
   const sent = [];
-  const node = () => ({ setAttribute() {}, remove() { this.gone = true; }, showPopover() { this.shown = true; } });
+  const node = () => ({
+    style: { setProperty(name, value) { this[name] = value; } },
+    querySelector: () => ({ getContext: () => null }),
+    setAttribute() {},
+    remove() { this.gone = true; },
+    showPopover() { this.shown = true; }
+  });
   globalThis.Hooks = { on: (key, fn) => hooks[key] = fn, once: (key, fn) => hooks[key] = fn };
   globalThis.document = {
     getElementById: () => null,
@@ -51,6 +57,7 @@ test("the GM's command plays here and on the other clients, and stays out of cha
   assert.equal(hooks.chatMessage(null, "/jolt me"), false);
   assert.equal(played.length, 1);
   assert.ok(played[0].shown);
+  assert.equal(played[0].style["--jolt-time"], `${JOLT_MS}ms`);
   assert.equal(played[0].className, "hardwipe-jolt");
   assert.deepEqual(sent, []);
 
