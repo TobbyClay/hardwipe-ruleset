@@ -1,3 +1,4 @@
+import { renderPlayerCard, snapshotPlayer } from "./player-cards.js";
 import { compactReadout, waitingOnCard } from "./card-readout.js";
 import { dodgeSnapshot, isDancerDodge } from "./hardwipe-dancer-dodge.js";
 import { MODULE_ID } from "./hardwipe-state.js";
@@ -154,7 +155,10 @@ export function registerCardTools() {
     followRoll(message, element);
   });
   // After the card renderers (registered at setup before this), so the cards are built.
-  Hooks.once("setup", () => Hooks.on("dnd5e.renderChatMessage", (message, html) => foldControl(message, html)));
+  Hooks.once("setup", () => Hooks.on("dnd5e.renderChatMessage", (message, html) => {
+    renderPlayerCard(message, html);
+    foldControl(message, html);
+  }));
   Hooks.once("ready", () => {
     // These otherwise load over the socket in sequence on the first die and skill check.
     // Use the active system's templates and Foundry's shared cache without delaying ready.
@@ -184,7 +188,7 @@ function snapshot(message) {
     if (isDancerDodge(item)) {
       const dodge = dodgeSnapshot(item.actor ?? message.getAssociatedActor?.());
       if (dodge) update[`flags.${MODULE_ID}.dancerDodge`] = dodge;
-    }
+    } else if (item) snapshotPlayer(message, item, update);
     const uses = item ? usesOf(item, message.getAssociatedActivity?.()) : null;
     if (uses) update[`flags.${MODULE_ID}.uses`] = uses;
   }

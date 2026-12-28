@@ -3919,7 +3919,36 @@ button.hardwipe-adv-btn.is-crit { --hw-adv: var(--hw-c-critical, var(--hw-cyan))
 .hardwipe-initpick.is-ncpd .form-footer button { color: #dfe9ff; background: #0a1a36; border: 1px solid rgba(var(--cop-rgb), 0.5); clip-path: none; font: 700 11.5px var(--hw-font-mono); letter-spacing: 0.12em; }
 .hardwipe-initpick.is-ncpd .form-footer button:is([autofocus], .default) { color: #fff; background: #3d8bff; border-color: #8bbcff; box-shadow: 0 0 12px rgba(var(--cop-rgb), 0.45); }
 
-/* Dancer Dodge. Leave the portrait and text fixed. SVG transforms carry the resting pose. */
+/* Scale the illustration with the chat column, but let the rules wrap independently. */
+.hw-dodge-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background: #090e24;
+  border: 1px solid var(--hw-dodge-a);
+  border-image: linear-gradient(115deg, var(--hw-dodge-a), white 54%, var(--hw-dodge-b)) 1;
+}
+.hw-dodge-card > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hw-dodge-rules {
+  margin: 0 5%;
+  padding: 8px 0 11px;
+  border-top: 1px solid color-mix(in srgb, var(--hw-dodge-a) 35%, transparent);
+  font: 400 13px/1.4 "Segoe UI", sans-serif;
+  color: #e9efff;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.hw-dodge-rules strong { color: var(--hw-dodge-a); font-weight: 700; }
+.hw-dodge-rules small { display: block; margin-top: 6px; font-size: 12px; color: #c0cce9; }
+
+/* Leave the portrait and text fixed. SVG transforms carry the resting pose. */
 @media (prefers-reduced-motion: no-preference) {
   .hw-dodge-arrival :is(.hw-dodge-stars, .hw-dodge-echo, .hw-dodge-ring, .hw-dodge-heart) {
     animation: hw-dodge-glimmer var(--hw-dodge-duration) ease-in-out var(--hw-dodge-delay) 1;

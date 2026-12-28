@@ -175,7 +175,9 @@ export function renderConsumable(message, element, panel, item, activity, { feat
   }
 
   // Targets of a save: pinned in the blast (status only; hover for the name) and written out as rows below.
-  if (saveBlock && (kind === "damage" || kind === "condition")) {
+  // A pure save (e.g. Back Off) has neither damage nor an embedded effect. Its original
+  // save container is folded too, so keep the save controls in the visible rows.
+  if (saveBlock) {
     const targets = [...saveBlock.querySelectorAll(".hardwipe-save-row")];
     const art = scope.querySelector(".hardwipe-cons-art");
     targets.slice(0, PIN_SPOTS.length).forEach((target, i) => {
