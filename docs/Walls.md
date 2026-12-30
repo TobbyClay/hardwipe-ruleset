@@ -60,18 +60,20 @@ If the attack or damage roll changes while the proposal is still waiting (a rero
 
 Repeated approvals cannot apply one impact twice. Moved tokens (a change of position or of elevation on either side), changed geometry, or changed durability make a proposal stale and stop application. Pending review remains available after reload. Direct wall approval requires the GM to view that scene.
 
+**No GM connected:** the attack or area still rolls, and the attacker is told the wall damage is waiting for a GM. Nothing changes on the walls. The review card waits in the GMs' whispers; a GM who joins later applies or ignores it as usual, if nothing has moved or changed since. An instantaneous area stays on the map until that decision, and the GM's decision removes it when Ready Set Midi's auto-remove is on, even if the caster has since left.
+
 ## Target a wall directly
 
 ![Actual Foundry wall targeting tool and selected five-foot section](media/wall-target-current.png)
 
 1. Control one character you own.
 2. Choose **Target wall** in Token Controls and click a visible wall.
-3. Use an ordinary weapon attack from the character sheet.
-4. On a hit against the wall's AC, resolve weapon damage and wait for GM Apply/Ignore.
+3. Use a weapon attack, or a spell attack that places no area, from the character sheet.
+4. On a hit against the wall's AC, resolve the damage and wait for GM Apply/Ignore.
 
-The marker identifies the five-foot section. Melee needs reach; ranged attacks respect maximum range. **Audited preview:** long range gives a source-specific disadvantage hint and leaves roll mode to the player or GM.
+The marker identifies the five-foot section. Melee needs reach; ranged attacks respect maximum range. A spell uses its own range: Touch is 5 ft, Any is unlimited, and Self or Special spells cannot target a wall. **Audited preview:** long range gives a source-specific disadvantage hint and leaves roll mode to the player or GM.
 
-Escape, movement, switching controlled characters, or changing scenes cancels selection. Creature targets are cleared for that use. An intervening intact wall blocks selecting another wall behind it; hidden secret doors and out-of-vision walls cannot be selected. Direct targeting covers ordinary weapon attacks, not spell attacks or area templates.
+Escape, movement, switching controlled characters, or changing scenes cancels selection. Creature targets are cleared for that use. An intervening intact wall blocks selecting another wall behind it; hidden secret doors and out-of-vision walls cannot be selected. Direct targeting covers weapon attacks and spell attacks; spells that place an area damage walls through their area instead.
 
 ## Area spells damage walls
 
@@ -121,7 +123,7 @@ The GM receives one private **Apply damage / Ignore** review for the cast, inclu
 
 Use this bundled implementation with standalone Walled Regions and Walled Templates disabled. Existing `walled-regions` item and Region flags remain compatible. The source and bundled licenses are in [vendor/NOTICE.md](../vendor/NOTICE.md).
 
-Area wall damage and ranged wall cover both need the Ready Set Midi companion attached to the same Hardwipe release; Hardwipe's manifest installs it. It records the placed area on the spell's card and keeps a pending instantaneous area on the map until the GM decides, and it carries Hardwipe's ranged-cover hooks. Direct non-area spell attacks against walls remain outside the wall-targeting tool's supported actions.
+Area wall damage and ranged wall cover both need the Ready Set Midi companion attached to the same Hardwipe release; Hardwipe's manifest installs it. It records the placed area on the spell's card and keeps a pending instantaneous area on the map until the GM decides, and it carries Hardwipe's ranged-cover hooks.
 
 ## Damage opens a glimpse before a breach
 

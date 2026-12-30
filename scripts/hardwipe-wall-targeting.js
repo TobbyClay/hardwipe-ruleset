@@ -7,8 +7,33 @@ const FLAG = "coverAttack";
 const copy = value => foundry.utils.deepClone(value);
 const stringify = value => JSON.stringify(value);
 const natural = roll => roll?.dice?.find(die => die.faces === 20)?.results?.find(result => result.active !== false && !result.discarded)?.result;
-const supported = activity => activity?.item?.type === "weapon" && !!activity.attack && ["mwak", "rwak"].includes(activity.actionType)
-  && !activity.target?.template?.type && activity.target?.affects?.type !== "self";
+const ATTACKS = { weapon: ["mwak", "rwak"], spell: ["msak", "rsak"] };
+const UNITS = { ft: 1, m: 1 / 0.3048, mi: 5280, km: 1000 / 0.3048 };
+
+/** Weapon attacks and spell attacks that place no area can target a wall section. */
+export function supportsWallAttack(activity) {
+  return !!activity?.attack && !!ATTACKS[activity.item?.type]?.includes(activity.actionType)
+    && !activity.target?.template?.type && activity.target?.affects?.type !== "self";
+}
+const supported = supportsWallAttack;
+
+/**
+ * Normal and long range of a wall attack, in feet. Melee attacks use reach (5 ft by default) and touch is
+ * 5 ft; "any" is unlimited. Self, special and unknown units have no distance to a wall.
+ */
+export function wallAttackRange(range = {}, actionType, evaluate = Number) {
+  const melee = ["mwak", "msak"].includes(actionType);
+  const units = range.units || "ft";
+  if (units === "any") return { normal: Infinity, long: 0 };
+  if (units === "touch") return { normal: 5, long: 0 };
+  const conversion = UNITS[units];
+  if (conversion === undefined) throw new Error("This attack needs a distance or reach before it can target a wall.");
+  const value = melee ? range.reach || range.value || 5 : range.value;
+  const normal = (typeof value === "string" ? evaluate(value) : Number(value)) * conversion;
+  const long = melee ? 0 : (Number(range.long) || 0) * conversion;
+  if (!Number.isFinite(normal) || normal <= 0) throw new Error("This attack needs a distance or reach before it can target a wall.");
+  return { normal, long };
+}
 
 function shape(token) {
   const document = token?.document ?? token;
@@ -39,7 +64,7 @@ function projection(point, wall) {
   return { x: x + dx * t, y: y + dy * t };
 }
 
-/** Local wall selection feeds a normal, targetless weapon activity. No proxy documents are created. */
+/** Local wall selection feeds a normal, targetless weapon or spell attack. No proxy documents are created. */
 export class WallTargeting {
   static _cover;
   static _initialized = false;
@@ -239,22 +264,15 @@ export class WallTargeting {
     // Prepared activity ranges promote normal range to long range in D&D5e 6.
     // The usage contract retains the original normal/long distinction.
     const range = activity.range?.override ? activity.toObject().range : activity.item.system.range;
-    const unit = range.units || "ft";
-    const conversion = { ft: 1, m: 1 / 0.3048, mi: 5280, km: 1000 / 0.3048, touch: 1 }[unit];
-    if (conversion === undefined) throw new Error("This weapon needs a distance or reach before it can attack a wall.");
-    const melee = activity.actionType === "mwak";
-    const normalValue = melee ? range.reach || range.value || 5 : range.value;
-    const normal = typeof normalValue === "string"
-      ? new Roll(normalValue, activity.getRollData()).evaluateSync().total : Number(normalValue);
-    const long = melee ? 0 : Number(range.long || 0);
-    if (!Number.isFinite(normal) || normal <= 0 || distanceFeet > Math.max(normal, long) * conversion + 1e-7) throw new Error("The wall section is outside this weapon's range or reach.");
-    return { distance: distanceFeet, disadvantage: !melee && distanceFeet > normal * conversion + 1e-7 };
+    const { normal, long } = wallAttackRange(range, activity.actionType, formula => new Roll(formula, activity.getRollData()).evaluateSync().total);
+    if (distanceFeet > Math.max(normal, long) + 1e-7) throw new Error("The wall section is outside this attack's range or reach.");
+    return { distance: distanceFeet, disadvantage: long > normal && distanceFeet > normal + 1e-7 };
   }
 
   static async _use(activity, usage, dialog, message) {
     const selected = copy(this._selection), scene = game.scenes.get(selected.sceneId);
     const attacker = scene?.tokens.get(selected.attackerId);
-    if (!attacker || activity.actor?.uuid !== attacker.actor?.uuid || !attacker.actor.isOwner) throw new Error("Use a weapon belonging to the selected attacking character.");
+    if (!attacker || activity.actor?.uuid !== attacker.actor?.uuid || !attacker.actor.isOwner) throw new Error("Use a weapon or attack spell belonging to the selected attacking character.");
     const checked = this.resolveRecord({ scene, attacker, activity, record: selected });
     const range = this._range(scene, attacker, activity, checked.current.impact);
     const wall = scene.walls.get(selected.wallId);
@@ -277,7 +295,7 @@ export class WallTargeting {
     if (!state) return;
     try {
       const scene = game.scenes.get(state.sceneId), attacker = scene?.tokens.get(state.attackerId);
-      if (!supported(workflow.activity) || !attacker?.actor?.isOwner || workflow.actor?.uuid !== attacker.actor.uuid) throw new Error("The attacking weapon or character could not be verified.");
+      if (!supported(workflow.activity) || !attacker?.actor?.isOwner || workflow.actor?.uuid !== attacker.actor.uuid) throw new Error("The attacking weapon, spell or character could not be verified.");
       this.resolveRecord({ scene, attacker, activity: workflow.activity, record: state.record });
       usage.midiOptions.proceedChecks = { ...usage.midiOptions.proceedChecks, checkTargets: false };
       workflow.hardwipeDirectWall = copy(state);
@@ -325,10 +343,11 @@ export class WallTargeting {
       flags: { [ID]: { coverReview: { sourceMessageId: message.id } } }
     });
     await message.setFlag(ID, FLAG, { ...message.getFlag(ID, FLAG), reviewPosted: true, reviewMessageId: review.id });
+    this._cover._warnWithoutGM();
   }
 
   static resolveRecord({ scene, attacker, activity, record }) {
-    if (!scene || canvas.scene?.id !== scene.id || !attacker || !supported(activity)) throw new Error("The wall attack scene or weapon is unavailable.");
+    if (!scene || canvas.scene?.id !== scene.id || !attacker || !supported(activity)) throw new Error("The wall attack scene, weapon or spell is unavailable.");
     if (record.attackerShape && stringify(shape(attacker)) !== stringify(record.attackerShape)) throw new Error("The attacker moved after selecting the wall.");
     if (![record.impact?.x, record.impact?.y].every(Number.isFinite)) throw new Error("The wall impact point is invalid.");
     const wall = scene.walls.get(record.wallId);
@@ -346,7 +365,7 @@ export class WallTargeting {
     const itemUuid = message.system?.item?.uuid ?? message.flags?.dnd5e?.item?.uuid;
     const item = itemUuid ? fromUuidSync(itemUuid) : null, activity = item?.system.activities.get(state.activityId);
     const activityUuid = message.system?.activity?.uuid ?? message.flags?.["midi-qol"]?.activityUuid;
-    if (!author || !attacker?.actor || !attacker.actor.testUserPermission(author, "OWNER") || itemUuid !== state.itemUuid || item?.actor?.uuid !== attacker.actor.uuid || !supported(activity) || (activityUuid && activityUuid !== activity.uuid)) throw new Error("The originating author, character, or weapon activity could not be verified.");
+    if (!author || !attacker?.actor || !attacker.actor.testUserPermission(author, "OWNER") || itemUuid !== state.itemUuid || item?.actor?.uuid !== attacker.actor.uuid || !supported(activity) || (activityUuid && activityUuid !== activity.uuid)) throw new Error("The originating author, character, or attack activity could not be verified.");
     if (message.speaker.scene !== scene.id || message.speaker.token !== attacker.id || (message.system?.targets?.length ?? 0) !== 0) throw new Error("The originating wall attack has a different speaker or creature targets.");
     const fromData = value => this._cover._rollFromData(value);
     const signature = value => stringify(coverRollSignatureData(fromData(value)?.toJSON()));
@@ -360,7 +379,7 @@ export class WallTargeting {
     if (natural(attack) === 1 || (attack.total < ac && !isCritical) || record.targetAC !== ac || record.attackTotal !== attack.total) throw new Error("The originating attack did not hit this wall's current AC.");
     this.resolveRecord({ scene, attacker, activity, record });
     const damage = this._cover._sumDamage(damages);
-    if (!damage) throw new Error("The originating weapon has no positive damage.");
+    if (!damage) throw new Error("The originating attack has no positive damage.");
     return { workflowId: state.workflowId, scene, attacker, activity, records: [record], damage, message, direct: true };
   }
 
