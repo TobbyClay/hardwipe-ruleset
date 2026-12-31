@@ -255,7 +255,7 @@ In **Compendium Packs → Hardwipe → Hardwipe · Macros**, drag either GM macr
 - **Jolt — Preview** (eye) plays only on your screen.
 - **Jolt — Everyone** (lightning) plays on every connected screen, including yours.
 
-The windshield fractures instantly. The picture glitches and collapses to a point. Red eyes stare out of the dark, with faint Pale circuits in the corners. A low mechanical drone fades with the eyes, then the lens opens and refocuses. Playback lasts eight seconds and leaves the scene unchanged.
+The windshield fractures instantly. The picture glitches and collapses to a point. A face stares out of the dark with only its red lights coming through, and faint Pale circuits sit in the corners. A low mechanical drone fades with that stare, then the lens opens and refocuses. Playback lasts eight seconds and leaves the scene unchanged.
 
 The sound follows each client's **Interface** volume. Reduced motion uses gentle fades and skips the impact, glitch and lens animations. To reach selected players and yourself, use a script macro with `game.hardwipe.jolt.play({ users: [ids] })`. Reaching other clients needs socketlib.
 

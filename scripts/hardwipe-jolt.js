@@ -1,5 +1,5 @@
 /**
- * Jolt: the windshield fractures, the optics fail, and a pair of eyes fades away before reboot.
+ * Jolt: the windshield fractures, the optics fail, and a red-lit face fades away before reboot.
  * Nothing in the world changes and nothing is stored.
  *
  * GM only. The Hardwipe macros call game.hardwipe.jolt.play() for everyone or play({ me: true }) for preview.

@@ -103,21 +103,15 @@
 }
 
 .hardwipe-jolt-eyes {
-  --art-size: min(98vw, 126vh) auto;
   animation: hardwipe-jolt-focus var(--jolt-time) step-end both;
 }
 
-.hardwipe-jolt-eyes::before,
-.hardwipe-jolt-eyes::after {
+.hardwipe-jolt-eyes::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("../assets/jolt/optics.svg") center / var(--art-size) no-repeat;
-}
-
-.hardwipe-jolt-eyes::before {
-  background-image: url("../assets/jolt/silhouette.svg");
-  opacity: 0.25;
+  background: url("../assets/jolt/smasher-red.png") center / auto min(96vh, 108vw) no-repeat;
+  filter: drop-shadow(0 0 18px #ff003688);
 }
 
 .hardwipe-jolt-pale {
@@ -194,7 +188,7 @@
   98.5%, 100% { opacity: 0; transform: scale(0.52); }
 }
 
-/* Keep the stare still. The drone fades with the eyes from 70% to 86%. */
+/* Keep the stare still. The drone fades with the red frame from 70% to 86%. */
 @keyframes hardwipe-jolt-focus {
   0%, 20% { opacity: 0; }
   25%, 70% { opacity: 1; animation-timing-function: ease-in-out; }
